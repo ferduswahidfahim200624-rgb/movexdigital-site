@@ -755,6 +755,12 @@ def optimize_performance_html(content: str, inline_css: dict[str, str]) -> str:
     ):
         robots_meta = '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'
         content = content.replace("</head>", f"  {robots_meta}\n</head>", 1)
+        
+    # 12. Inject Bing Webmaster Tools verification meta tag
+    if "msvalidate.01" not in content and "</head>" in content:
+        bing_meta = '<meta name="msvalidate.01" content="1B28EA15F93BB9D1BF9CDBFCF28C4C01">'
+        content = content.replace("</head>", f"  {bing_meta}\n</head>", 1)
+
     return content
 
 
