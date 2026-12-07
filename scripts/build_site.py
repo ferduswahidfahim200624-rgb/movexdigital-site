@@ -671,6 +671,8 @@ def _minify_css_str(raw: str) -> str:
 def optimize_performance_html(content: str, inline_css: dict[str, str]) -> str:
     content = content.replace("https://www.movexdigital.site", "https://movexagency.com")
     content = content.replace("https://movexdigital.site", "https://movexagency.com")
+    content = content.replace("ferdouswahidfahim24@gmail.com", "fahim@movexagency.com")
+
 
     
 
@@ -956,7 +958,7 @@ def build() -> None:
         f"- [Growth & Build]({urljoin(ORIGIN, 'growth-build/')})",
         "",
         "## Contact",
-        "- Email: ferdouswahidfahim24@gmail.com",
+        "- Email: fahim@movexagency.com",
         "- WhatsApp: +880 1521-724734",
         "",
         "## Published Guides & Insights",
