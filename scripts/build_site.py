@@ -532,6 +532,164 @@ def add_service_enquiries(filename: str, content: str) -> str:
     return content[:insertion] + "\n" + service_enquiry_markup(filename) + "\n" + content[insertion:]
 
 
+GUIDES_HUB_RULES: dict[str, tuple[str, str, list[str], int]] = {
+    "index.html": (
+        "Featured Technical Guides",
+        "Actionable playbooks on SEO, AI search, paid acquisition, and server-side attribution.",
+        [],
+        6,
+    ),
+    "seo.html": (
+        "Featured Technical Guides",
+        "Deep-dive checklists on Google indexation, AI citations, and search attribution.",
+        [
+            "discovered-currently-not-indexed",
+            "get-cited-perplexity",
+            "ga4-google-ads-conversion-mismatch",
+        ],
+        3,
+    ),
+    "google-ads.html": (
+        "Featured Technical Guides",
+        "Playbooks on contractor CPC benchmarks, negative keyword hygiene, and conversion tracking.",
+        [
+            "google-ads-negative-keyword-list",
+            "google-ads-cost-roofing-hvac",
+            "ga4-google-ads-conversion-mismatch",
+        ],
+        3,
+    ),
+    "analytics-tracking.html": (
+        "Featured Technical Guides",
+        "Implementation guides on server-side GTM hosting, Meta CAPI deduplication, and GA4 reconciliation.",
+        [
+            "stape-vs-google-cloud",
+            "meta-pixel-capi-deduplication",
+            "ga4-google-ads-conversion-mismatch",
+        ],
+        3,
+    ),
+    "paid-social.html": (
+        "Featured Technical Guides",
+        "Technical guides on Meta Pixel + CAPI event_id deduplication, server-side GTM, and attribution.",
+        [
+            "meta-pixel-capi-deduplication",
+            "stape-vs-google-cloud",
+            "ga4-google-ads-conversion-mismatch",
+        ],
+        3,
+    ),
+    "ai-search-geo.html": (
+        "Featured Technical Guides",
+        "Checklists to earn citations in Perplexity and ChatGPT, fix indexation gaps, and track AI traffic.",
+        [
+            "get-cited-perplexity",
+            "discovered-currently-not-indexed",
+            "ga4-google-ads-conversion-mismatch",
+        ],
+        3,
+    ),
+}
+
+GUIDES_HUB_CSS = (
+    '<style data-movex-guides-css="1">'
+    ".mx-guides-hub{padding:clamp(44px,6vw,72px) 0;background:#f7f9f7;border-top:1px solid #dbe4de}"
+    ".mx-guides-hub .mx-guides-wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}"
+    ".mx-guides-hub .mx-guides-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:26px}"
+    ".mx-guides-hub .mx-guides-kicker{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0f6c39;margin-bottom:8px}"
+    ".mx-guides-hub .mx-guides-head h2{margin:0;font-size:clamp(26px,3.6vw,38px);line-height:1.1;letter-spacing:-.03em;color:#07152d}"
+    ".mx-guides-hub .mx-guides-sub{margin:8px 0 0;max-width:64ch;color:#334155;font-size:16px;line-height:1.55}"
+    ".mx-guides-hub .mx-guides-all{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:999px;background:#0f6c39;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}"
+    ".mx-guides-hub .mx-guides-all:hover,.mx-guides-hub .mx-guides-all:focus-visible{background:#0a522b;outline:2px solid #07152d;outline-offset:2px}"
+    ".mx-guides-hub .mx-guides-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}"
+    ".mx-guides-hub .mx-guide-card{display:flex;flex-direction:column;background:#ffffff;border:1px solid #dbe4de;border-radius:18px;overflow:hidden;text-decoration:none;color:#07152d;box-shadow:0 10px 26px rgba(7,21,45,.05);transition:transform .18s ease,border-color .18s ease}"
+    ".mx-guides-hub .mx-guide-card:hover,.mx-guides-hub .mx-guide-card:focus-visible{transform:translateY(-2px);border-color:#0f6c39;outline:2px solid #0f6c39;outline-offset:2px}"
+    ".mx-guides-hub .mx-guide-thumb{aspect-ratio:16/9;background:#eaf4ed;overflow:hidden}"
+    ".mx-guides-hub .mx-guide-thumb img{width:100%;height:100%;object-fit:cover;display:block}"
+    ".mx-guides-hub .mx-guide-body{display:flex;flex-direction:column;flex:1 1 auto;padding:18px 20px 20px}"
+    ".mx-guides-hub .mx-guide-meta{font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:#0f6c39;margin-bottom:8px}"
+    ".mx-guides-hub .mx-guide-body h3{margin:0 0 8px;font-size:18px;line-height:1.3;letter-spacing:-.02em;color:#07152d}"
+    ".mx-guides-hub .mx-guide-body p{margin:0 0 14px;font-size:14px;line-height:1.55;color:#334155;flex:1 1 auto}"
+    ".mx-guides-hub .mx-guide-cta{font-size:14px;font-weight:750;color:#0f6c39}"
+    "@media(max-width:960px){.mx-guides-hub .mx-guides-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}"
+    "@media(max-width:640px){.mx-guides-hub .mx-guides-grid{grid-template-columns:1fr}}"
+    "</style>"
+)
+
+
+def inject_guides_hub(filename: str, content: str, posts: list[dict]) -> str:
+    if filename not in GUIDES_HUB_RULES or not posts or 'data-movex-guides-hub="1"' in content:
+        return content
+    heading, subtitle, prefixes, limit = GUIDES_HUB_RULES[filename]
+    selected: list[dict] = []
+    seen_slugs: set[str] = set()
+    if prefixes:
+        for pref in prefixes:
+            for post in posts:
+                if post["slug"] not in seen_slugs and pref in post["slug"]:
+                    selected.append(post)
+                    seen_slugs.add(post["slug"])
+                    break
+        if len(selected) < limit:
+            for post in posts:
+                if post["slug"] not in seen_slugs:
+                    selected.append(post)
+                    seen_slugs.add(post["slug"])
+                    if len(selected) >= limit:
+                        break
+    else:
+        selected = posts[:limit]
+    if not selected:
+        return content
+
+    cards: list[str] = []
+    for post in selected[:limit]:
+        slug = esc(post["slug"])
+        title = esc(post["title"])
+        excerpt = esc(post["excerpt"])
+        category = esc(post["category"])
+        read_mins = int(post.get("read_minutes", 6))
+        raw_img = str(post["image"]).strip()
+        img = esc(raw_img if raw_img.startswith(("http://", "https://", "/")) else f"/{raw_img}")
+        alt = esc(post["image_alt"])
+        cards.append(
+            f'<a class="mx-guide-card" href="/insights/{slug}/">'
+            f'<div class="mx-guide-thumb"><img src="{img}" alt="{alt}" width="1200" height="675" loading="lazy" decoding="async"></div>'
+            f'<div class="mx-guide-body">'
+            f'<span class="mx-guide-meta">{category} · {read_mins} min read</span>'
+            f"<h3>{title}</h3>"
+            f"<p>{excerpt}</p>"
+            f'<span class="mx-guide-cta">Read guide <span aria-hidden="true">↗</span></span>'
+            f"</div></a>"
+        )
+
+    section_html = (
+        '<section class="mx-guides-hub" data-movex-guides-hub="1" aria-labelledby="mx-guides-hub-title">'
+        '<div class="mx-guides-wrap">'
+        '<div class="mx-guides-head">'
+        '<div><span class="mx-guides-kicker">MoveX Media · Technical Library</span>'
+        f'<h2 id="mx-guides-hub-title">{esc(heading)}</h2>'
+        f'<p class="mx-guides-sub">{esc(subtitle)}</p></div>'
+        '<a class="mx-guides-all" href="/our-media/">View all guides <span aria-hidden="true">→</span></a>'
+        "</div>"
+        f'<div class="mx-guides-grid">{"".join(cards)}</div>'
+        "</div></section>"
+    )
+
+    if "data-movex-guides-css" not in content:
+        head_close = re.search(r"</head\s*>", content, re.I)
+        if head_close:
+            content = content[:head_close.start()] + GUIDES_HUB_CSS + "\n" + content[head_close.start():]
+
+    main_close = re.search(r"</main\s*>", content, re.I)
+    if main_close:
+        return content[:main_close.start()] + "\n" + section_html + "\n" + content[main_close.start():]
+    footer_open = re.search(r'<footer\b[^>]*id=["\']movex-global-footer["\']', content, re.I)
+    if footer_open:
+        return content[:footer_open.start()] + "\n" + section_html + "\n" + content[footer_open.start():]
+    return content
+
+
 def render_market_page(market: tuple[str, str, str, str], header: str, footer: str) -> str:
     slug, country, audience, intro = market
     market_context, market_checks = MARKET_CONTEXT[slug]
@@ -674,7 +832,7 @@ def optimize_performance_html(content: str, inline_css: dict[str, str]) -> str:
     content = content.replace("ferdouswahidfahim24@gmail.com", "fahim@movexagency.com")
 
 
-    
+
 
 
     # 1. Logo images: header eager, footer lazy
@@ -763,7 +921,7 @@ def optimize_performance_html(content: str, inline_css: dict[str, str]) -> str:
     ):
         robots_meta = '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'
         content = content.replace("</head>", f"  {robots_meta}\n</head>", 1)
-        
+
     # 12. Inject Bing Webmaster Tools verification meta tag
     if "msvalidate.01" not in content and "</head>" in content:
         bing_meta = '<meta name="msvalidate.01" content="1B28EA15F93BB9D1BF9CDBFCF28C4C01">'
@@ -825,6 +983,7 @@ def build() -> None:
             '<script src="assets/movex-inbox-config.js"></script><script src="assets/movex-footer.js"',
         )
         content = add_service_enquiries(page.name, content)
+        content = inject_guides_hub(page.name, content, posts)
         content = rewrite_pretty_urls(content)
         content = ensure_page_metadata(page, content, pretty_url(page))
         page.write_text(content, encoding="utf-8")
