@@ -43,7 +43,7 @@ GTM_NOSCRIPT = (
     "<!-- End Google Tag Manager (noscript) -->"
 )
 CONTENT = ROOT / "content" / "articles"
-ORIGIN = "https://www.movexdigital.site/"
+ORIGIN = "https://movexagency.com/"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 ROUTE_ALIASES = {"about": "about-us", "services": "what-we-do", "insights": "our-media"}
 
@@ -669,6 +669,12 @@ def _minify_css_str(raw: str) -> str:
 
 
 def optimize_performance_html(content: str, inline_css: dict[str, str]) -> str:
+    content = content.replace("https://www.movexdigital.site", "https://movexagency.com")
+    content = content.replace("https://movexdigital.site", "https://movexagency.com")
+
+    
+
+
     # 1. Logo images: header eager, footer lazy
     logo_seen = [0]
 
