@@ -693,107 +693,104 @@ def inject_guides_hub(filename: str, content: str, posts: list[dict]) -> str:
 PROFILES_STRIP_CSS = (
     '<style data-movex-profiles-css="1">'
     ".mxp-section,.mxp-section *{box-sizing:border-box}"
-    ".mxp-section{padding:72px 20px;background:#f8fafc}"
-    ".mxp-box{max-width:1220px;margin:0 auto;border-radius:28px;padding:52px 44px;position:relative;overflow:hidden;background:radial-gradient(circle at 12% 10%,rgba(0,138,46,0.24) 0%,transparent 42%),radial-gradient(circle at 90% 85%,rgba(255,169,0,0.14) 0%,transparent 45%),linear-gradient(145deg,#07182f 0%,#0b2242 55%,#061326 100%);border:1px solid rgba(255,255,255,0.10);box-shadow:0 28px 70px rgba(7,24,47,0.22)}"
+    ".mxp-section{padding:32px 20px;background:#f8fafc}"
+    ".mxp-box{max-width:1180px;margin:0 auto;border-radius:22px;padding:26px 28px 24px;position:relative;overflow:hidden;background:radial-gradient(circle at 12% 10%,rgba(0,138,46,0.24) 0%,transparent 42%),radial-gradient(circle at 90% 85%,rgba(255,169,0,0.14) 0%,transparent 45%),linear-gradient(145deg,#07182f 0%,#0b2242 55%,#061326 100%);border:1px solid rgba(255,255,255,0.10);box-shadow:0 24px 56px rgba(7,24,47,0.20)}"
     '.mxp-box::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.07) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}'
-    '.mxp-box::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#008a2e 0%,#34d399 45%,#ffa900 78%,#ff4b0b 100%);pointer-events:none}'
+    '.mxp-box::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#008a2e 0%,#34d399 45%,#ffa900 78%,#ff4b0b 100%);pointer-events:none}'
     ".mxp-inner{position:relative;z-index:1}"
-    ".mxp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}"
-    ".mxp-head-left{max-width:650px;flex:1 1 420px}"
-    ".mxp-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(0,138,46,0.18);border:1px solid rgba(52,211,153,0.36);color:#6ee798;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 24px rgba(0,138,46,0.28)}"
-    ".mxp-dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;flex-shrink:0}"
-    ".mxp-head h2{margin:16px 0 10px;font-size:clamp(28px,3.2vw,38px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:#ffffff}"
-    ".mxp-head-sub{margin:0;color:#cbd5e1;font-size:16px;line-height:1.58}"
-    ".mxp-stats{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap}"
-    ".mxp-stat{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:14px 18px;min-width:128px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}"
-    ".mxp-stat strong{display:block;font-size:22px;font-weight:800;line-height:1.1;color:#ffffff;letter-spacing:-.02em}"
-    ".mxp-stat span{display:block;margin-top:4px;font-size:12px;font-weight:600;color:#cbd5e1;white-space:nowrap}"
-    ".mxp-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}"
-    ".mxp-card{display:flex;flex-direction:column;text-decoration:none;background:radial-gradient(circle at 10% 0%,var(--glow) 0%,transparent 55%),linear-gradient(165deg,rgba(255,255,255,0.085) 0%,rgba(255,255,255,0.025) 100%);border:1px solid rgba(255,255,255,0.14);border-radius:20px;padding:24px 22px 20px;color:#ffffff;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}"
-    ".mxp-card--hero{grid-column:span 3;min-height:245px}"
-    ".mxp-card--std{grid-column:span 2;min-height:230px}"
-    ".mxp-card:hover,.mxp-card:focus-visible{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 22px 44px rgba(4,12,26,0.48),0 0 28px color-mix(in srgb,var(--accent) 28%,transparent);outline:2px solid #6ee798;outline-offset:2px}"
-    ".mxp-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}"
-    ".mxp-icon{width:52px;height:52px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(255,255,255,0.16);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 10px 24px rgba(0,0,0,0.32)}"
-    ".mxp-badge{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.03em;color:#e2e8f0;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);white-space:nowrap}"
-    ".mxp-title{margin:0;font-size:20px;font-weight:700;line-height:1.24;color:#ffffff}"
-    ".mxp-sub{margin:7px 0 0;font-size:14px;line-height:1.5;color:#cbd5e1}"
-    ".mxp-handle{display:inline-block;align-self:flex-start;max-width:100%;margin:12px 0 18px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.10);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.35;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
-    ".mxp-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,0.10);display:flex;align-items:center;justify-content:space-between;gap:8px}"
-    ".mxp-cta{font-size:13.5px;font-weight:700;color:#6ee798}"
-    ".mxp-arrow{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:#ffffff;font-size:14px;font-weight:700;flex-shrink:0;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}"
-    ".mxp-card:hover .mxp-arrow,.mxp-card:focus-visible .mxp-arrow{background:#008a2e;border-color:#008a2e;color:#ffffff;transform:translate(2px,-2px)}"
-    "@media(max-width:1040px){.mxp-box{padding:40px 28px}}"
-    "@media(max-width:768px){.mxp-section{padding:48px 14px}.mxp-box{padding:28px 20px;border-radius:22px}.mxp-grid{grid-template-columns:1fr}.mxp-card--hero,.mxp-card--std{grid-column:span 1;min-height:0}}"
+    ".mxp-head{margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}"
+    ".mxp-head-left{min-width:0}"
+    ".mxp-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(0,138,46,0.18);border:1px solid rgba(110,231,152,0.34);color:#86efac;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}"
+    ".mxp-dot{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}"
+    ".mxp-head h2{font-size:clamp(20px,2.2vw,25px);font-weight:800;line-height:1.2;color:#ffffff;margin:6px 0 0;letter-spacing:-0.015em}"
+    ".mxp-stat-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);font-size:12.5px;color:#cbd5e1;white-space:nowrap}"
+    ".mxp-stat-pill strong{color:#ffffff;font-weight:700}"
+    ".mxp-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}"
+    ".mxp-card--row1{grid-column:span 4}"
+    ".mxp-card--row2{grid-column:span 3}"
+    ".mxp-card{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:14px;text-decoration:none;border:1px solid rgba(255,255,255,0.12);background:radial-gradient(circle at 0% 50%,var(--glow) 0%,transparent 58%),rgba(255,255,255,0.045);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;min-width:0}"
+    ".mxp-card:hover,.mxp-card:focus-visible{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 26px rgba(0,0,0,0.32);outline:none}"
+    ".mxp-icon{width:38px;height:38px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 14px rgba(0,0,0,0.28)}"
+    ".mxp-meta{flex:1;min-width:0}"
+    ".mxp-title{display:block;font-size:15px;font-weight:700;line-height:1.2;color:#ffffff;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    ".mxp-sub{display:block;font-size:12px;line-height:1.3;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    ".mxp-arrow{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(110,231,152,0.14);color:#6ee798;font-size:13px;font-weight:700;transition:background .2s ease,color .2s ease,transform .2s ease}"
+    ".mxp-card:hover .mxp-arrow,.mxp-card:focus-visible .mxp-arrow{background:#008a2e;color:#ffffff;transform:translate(1px,-1px)}"
+    "@media (max-width:860px){.mxp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mxp-card--row1,.mxp-card--row2{grid-column:span 1}.mxp-box{padding:22px 18px}}"
+    "@media (max-width:540px){.mxp-grid{grid-template-columns:1fr}.mxp-section{padding:24px 14px}}"
     "</style>"
 )
 
-
 PROFILES_STRIP_ITEMS = [
     (
-        "mxp-card--hero",
+        "mxp-card--row1",
         "LinkedIn",
-        "Official Page",
-        "Follow founder-led Google Ads, Meta Ads &amp; AI search playbooks and live agency updates.",
-        "@movexagency",
-        "Follow on LinkedIn",
+        "Official Page · @movexagency",
         "https://www.linkedin.com/company/movexagency/",
         "#38bdf8",
-        "rgba(10,102,194,0.28)",
+        "rgba(10,102,194,0.26)",
         "#0A66C2",
-        '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none"><path fill="#ffffff" d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.21 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>',
+        '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path fill="#fff" d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A1.96 1.96 0 1 0 5.25 7.42A1.96 1.96 0 1 0 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>',
     ),
     (
-        "mxp-card--hero",
+        "mxp-card--row1",
         "Clutch",
-        "B2B Directory",
-        "Independent B2B agency profile covering PPC, Technical SEO, Paid Social &amp; Analytics.",
-        "/profile/movex-digital-0",
-        "View Clutch listing",
+        "B2B Directory · movex-digital-0",
         "https://clutch.co/profile/movex-digital-0",
         "#fb7185",
-        "rgba(239,67,53,0.24)",
+        "rgba(239,67,53,0.22)",
         "#17313B",
-        '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M19.8 18.6A7.5 7.5 0 1 1 19.8 9.4" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/><circle cx="15.2" cy="14" r="2.7" fill="#EF4335"/></svg>',
+        '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15.4 16.4A5.5 5.5 0 1 1 15.4 7.6" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="15.2" cy="12" r="2.2" fill="#EF4335"/></svg>',
     ),
     (
-        "mxp-card--std",
+        "mxp-card--row1",
         "GoodFirms",
-        "Directory",
-        "Verified agency profile &amp; service breakdown.",
-        "/company/movex-digital",
-        "View listing",
+        "Agency Profile · movex-digital",
         "https://www.goodfirms.co/company/movex-digital",
         "#60a5fa",
-        "rgba(37,99,235,0.26)",
-        "#1D4ED8",
-        '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2.5" y="4.5" width="23" height="19" rx="4.5" stroke="#ffffff" stroke-width="2"/><text x="14" y="17.8" text-anchor="middle" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="-0.4">GF</text></svg>',
+        "rgba(37,99,235,0.24)",
+        "#2563EB",
+        '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="15" rx="3" stroke="#fff" stroke-width="2"/><text x="12" y="14.5" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="8.5" font-weight="700">GF</text></svg>',
     ),
     (
-        "mxp-card--std",
+        "mxp-card--row2",
+        "Facebook",
+        "Official Page · /movexdigital",
+        "https://www.facebook.com/movexdigital/",
+        "#60a5fa",
+        "rgba(24,119,242,0.24)",
+        "#1877F2",
+        '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path fill="#fff" d="M14.2 20.5v-7.6h2.55l.38-2.96H14.2V8.05c0-.86.24-1.44 1.47-1.44h1.57V3.96c-.27-.04-1.2-.12-2.29-.12-2.27 0-3.82 1.38-3.82 3.93v2.17H8.56v2.96h2.57v7.6h3.07z"/></svg>',
+    ),
+    (
+        "mxp-card--row2",
+        "Instagram",
+        "@movexdigital.co",
+        "https://www.instagram.com/movexdigital.co/",
+        "#f472b6",
+        "rgba(221,42,123,0.24)",
+        "linear-gradient(135deg,#f58529,#dd2a7b,#8134af)",
+        '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4.5" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.6" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.15" fill="#fff"/></svg>',
+    ),
+    (
+        "mxp-card--row2",
         "Medium",
-        "Editorial",
-        "Deep-dive growth &amp; paid media essays.",
-        "@admin.movexdigital",
-        "Read essays",
+        "Growth Essays · @admin.movexdigital",
         "https://medium.com/@admin.movexdigital",
         "#34d399",
-        "rgba(0,138,46,0.26)",
-        "#111827",
-        '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="8.2" cy="14" r="4.7" fill="#ffffff"/><ellipse cx="16.8" cy="14" rx="2.6" ry="4.4" fill="#ffffff"/><ellipse cx="22.1" cy="14" rx="1.15" ry="4" fill="#ffffff"/></svg>',
+        "rgba(0,138,46,0.24)",
+        "#0F172A",
+        '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><ellipse cx="7.2" cy="12" rx="4.2" ry="4.4" fill="#fff"/><ellipse cx="14.5" cy="12" rx="2.1" ry="4.1" fill="#fff"/><ellipse cx="19.2" cy="12" rx="1" ry="3.6" fill="#fff"/></svg>',
     ),
     (
-        "mxp-card--std",
+        "mxp-card--row2",
         "Dev.to",
-        "Tech Guides",
-        "Server-side GTM, GA4 &amp; technical SEO guides.",
-        "@movex_digital",
-        "Read guides",
+        "Tech Guides · @movex_digital",
         "https://dev.to/movex_digital",
         "#fbbf24",
-        "rgba(245,158,11,0.22)",
+        "rgba(245,158,11,0.20)",
         "#0F172A",
-        '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="5" width="24" height="18" rx="4" fill="#ffffff"/><text x="14" y="17.5" text-anchor="middle" fill="#0F172A" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="900" letter-spacing="-0.3">DEV</text></svg>',
+        '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.8" fill="#fff"/><text x="12" y="14.4" text-anchor="middle" fill="#0F172A" font-family="Arial,sans-serif" font-size="7.4" font-weight="800">DEV</text></svg>',
     ),
 ]
 
@@ -802,29 +799,22 @@ def inject_profiles_strip(filename: str, content: str) -> str:
     if filename not in {"index.html", "about.html"} or 'data-movex-profiles-strip="1"' in content:
         return content
     cards_html = "".join(
-        f'<a href="{url}" target="_blank" rel="noopener noreferrer me" class="mxp-card {tier_cls}" style="--accent:{accent};--glow:{glow}">'
-        f'<div class="mxp-card-top"><span class="mxp-icon" style="background:{icon_bg}">{svg}</span><span class="mxp-badge">{badge}</span></div>'
-        f'<h3 class="mxp-title">{label}</h3>'
-        f'<p class="mxp-sub">{sub}</p>'
-        f'<span class="mxp-handle">{handle}</span>'
-        f'<div class="mxp-foot"><span class="mxp-cta">{cta}</span><span class="mxp-arrow" aria-hidden="true">↗</span></div>'
+        f'<a href="{url}" target="_blank" rel="noopener noreferrer me" class="mxp-card {row_cls}" style="--accent:{accent};--glow:{glow}">'
+        f'<span class="mxp-icon" style="background:{icon_bg}">{svg}</span>'
+        f'<span class="mxp-meta"><span class="mxp-title">{label}</span><span class="mxp-sub">{subline}</span></span>'
+        f'<span class="mxp-arrow" aria-hidden="true">↗</span>'
         f"</a>"
-        for tier_cls, label, badge, sub, handle, cta, url, accent, glow, icon_bg, svg in PROFILES_STRIP_ITEMS
+        for row_cls, label, subline, url, accent, glow, icon_bg, svg in PROFILES_STRIP_ITEMS
     )
     section_html = (
         '<section class="mxp-section" data-movex-profiles-strip="1" aria-labelledby="mxp-title">'
         '<div class="mxp-box"><div class="mxp-inner">'
         '<div class="mxp-head">'
         '<div class="mxp-head-left">'
-        '<span class="mxp-pill"><span class="mxp-dot" aria-hidden="true"></span>VERIFIED AGENCY FOOTPRINT · 2026</span>'
-        '<h2 id="mxp-title">Verified Across Trusted B2B &amp; Technical Platforms</h2>'
-        '<p class="mxp-head-sub">Audit our agency listings, founder-led tracking guides, and official company updates in one click.</p>'
+        '<span class="mxp-pill"><span class="mxp-dot" aria-hidden="true"></span>VERIFIED FOOTPRINT</span>'
+        '<h2 id="mxp-title">Verified Across 7 Official Platforms</h2>'
         "</div>"
-        '<div class="mxp-stats">'
-        '<div class="mxp-stat"><strong>5</strong><span>Verified Channels</span></div>'
-        '<div class="mxp-stat"><strong>500+</strong><span>Global Clients</span></div>'
-        '<div class="mxp-stat"><strong>10+</strong><span>Countries Served</span></div>'
-        "</div>"
+        '<div class="mxp-stat-pill"><strong>7</strong> Platforms · <strong>500+</strong> Clients · <strong>10+</strong> Countries</div>'
         "</div>"
         f'<div class="mxp-grid">{cards_html}</div>'
         "</div></div></section>"
@@ -1086,6 +1076,8 @@ OFFICIAL_SAME_AS = [
     "https://www.linkedin.com/company/movexagency/",
     "https://clutch.co/profile/movex-digital-0",
     "https://www.goodfirms.co/company/movex-digital",
+    "https://www.facebook.com/movexdigital/",
+    "https://www.instagram.com/movexdigital.co/",
     "https://medium.com/@admin.movexdigital",
     "https://dev.to/movex_digital",
 ]
