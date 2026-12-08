@@ -690,6 +690,107 @@ def inject_guides_hub(filename: str, content: str, posts: list[dict]) -> str:
     return content
 
 
+PROFILES_STRIP_CSS = (
+    '<style data-movex-profiles-css="1">'
+    ".mx-profiles-strip,.mx-profiles-strip *{box-sizing:border-box}"
+    ".mx-profiles-strip{padding:64px 0;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}"
+    ".mx-profiles-strip .mx-profiles-wrap{width:min(1200px,calc(100% - 40px));margin:0 auto}"
+    ".mx-profiles-strip .mx-profiles-head{margin-bottom:28px}"
+    ".mx-profiles-strip .mx-profiles-pill{display:inline-block;padding:6px 12px;border-radius:999px;background:#e8f6ec;color:#006e24;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}"
+    ".mx-profiles-strip .mx-profiles-head h2{margin:14px 0 8px;font-size:clamp(26px,3.2vw,34px);line-height:1.15;letter-spacing:-.025em;color:#07182f}"
+    ".mx-profiles-strip .mx-profiles-sub{margin:0;color:#33485a;font-size:16px;line-height:1.55;max-width:68ch}"
+    ".mx-profiles-strip .mx-profiles-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}"
+    ".mx-profiles-strip .mx-profile-card{display:flex;flex-direction:column;gap:12px;padding:20px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;text-decoration:none;color:#07182f;box-shadow:0 8px 22px rgba(7,24,47,.05);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}"
+    ".mx-profiles-strip .mx-profile-card:hover,.mx-profiles-strip .mx-profile-card:focus-visible{transform:translateY(-3px);border-color:#008a2e;box-shadow:0 14px 30px rgba(7,24,47,.09);outline:2px solid #006e24;outline-offset:2px}"
+    ".mx-profiles-strip .mx-profile-badge{width:48px;height:48px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}"
+    ".mx-profiles-strip .mx-profile-name{margin:0;font-size:17px;font-weight:700;line-height:1.25;color:#07182f}"
+    ".mx-profiles-strip .mx-profile-sub{margin:0;font-size:13.5px;line-height:1.45;color:#475569}"
+    ".mx-profiles-strip .mx-profile-cta{margin-top:auto;padding-top:4px;font-size:13.5px;font-weight:600;color:#006e24}"
+    "@media(max-width:980px){.mx-profiles-strip .mx-profiles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}"
+    "@media(max-width:560px){.mx-profiles-strip .mx-profiles-grid{grid-template-columns:1fr}}"
+    "</style>"
+)
+
+PROFILES_STRIP_ITEMS = [
+    (
+        "LinkedIn",
+        "Official Company Page",
+        "View profile ↗",
+        "https://www.linkedin.com/company/movexagency/",
+        "#0A66C2",
+        '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none"><path fill="#ffffff" d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.21 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>',
+    ),
+    (
+        "Clutch",
+        "B2B Agency Directory",
+        "View listing ↗",
+        "https://clutch.co/profile/movex-digital-0",
+        "#17313B",
+        '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M19.8 18.6A7.5 7.5 0 1 1 19.8 9.4" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/><circle cx="15.2" cy="14" r="2.7" fill="#EF4335"/></svg>',
+    ),
+    (
+        "GoodFirms",
+        "Agency Profile",
+        "View listing ↗",
+        "https://www.goodfirms.co/company/movex-digital",
+        "#1D4ED8",
+        '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2.5" y="4.5" width="23" height="19" rx="4.5" stroke="#ffffff" stroke-width="2"/><text x="14" y="17.8" text-anchor="middle" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="-0.4">GF</text></svg>',
+    ),
+    (
+        "Medium",
+        "Growth &amp; Ads Essays",
+        "Read articles ↗",
+        "https://medium.com/@admin.movexdigital",
+        "#07182F",
+        '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="8.2" cy="14" r="4.7" fill="#ffffff"/><ellipse cx="16.8" cy="14" rx="2.6" ry="4.4" fill="#ffffff"/><ellipse cx="22.1" cy="14" rx="1.15" ry="4" fill="#ffffff"/></svg>',
+    ),
+    (
+        "Dev.to",
+        "Tracking &amp; SEO Guides",
+        "Read guides ↗",
+        "https://dev.to/movex_digital",
+        "#0F172A",
+        '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="5" width="24" height="18" rx="4" fill="#ffffff"/><text x="14" y="17.5" text-anchor="middle" fill="#0F172A" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="900" letter-spacing="-0.3">DEV</text></svg>',
+    ),
+]
+
+
+def inject_profiles_strip(filename: str, content: str) -> str:
+    if filename not in {"index.html", "about.html"} or 'data-movex-profiles-strip="1"' in content:
+        return content
+    cards_html = "".join(
+        f'<a class="mx-profile-card" href="{url}" target="_blank" rel="noopener noreferrer me">'
+        f'<span class="mx-profile-badge" style="background:{bg}">{svg}</span>'
+        f'<h3 class="mx-profile-name">{label}</h3>'
+        f'<p class="mx-profile-sub">{sub}</p>'
+        f'<span class="mx-profile-cta">{cta}</span>'
+        f"</a>"
+        for label, sub, cta, url, bg, svg in PROFILES_STRIP_ITEMS
+    )
+    section_html = (
+        '<section class="mx-profiles-strip" data-movex-profiles-strip="1" aria-labelledby="mx-profiles-strip-title">'
+        '<div class="mx-profiles-wrap">'
+        '<div class="mx-profiles-head">'
+        '<span class="mx-profiles-pill">Verified Agency Profiles</span>'
+        '<h2 id="mx-profiles-strip-title">Verified Agency Profiles &amp; Official Channels</h2>'
+        '<p class="mx-profiles-sub">Verify our agency listings, technical engineering guides, and official company updates across trusted platforms.</p>'
+        "</div>"
+        f'<div class="mx-profiles-grid">{cards_html}</div>'
+        "</div></section>"
+    )
+    if "data-movex-profiles-css" not in content:
+        head_close = re.search(r"</head\s*>", content, re.I)
+        if head_close:
+            content = content[:head_close.start()] + PROFILES_STRIP_CSS + "\n" + content[head_close.start():]
+    main_close = re.search(r"</main\s*>", content, re.I)
+    if main_close:
+        return content[:main_close.start()] + "\n" + section_html + "\n" + content[main_close.start():]
+    footer_open = re.search(r'<footer\b[^>]*id=["\']movex-global-footer["\']', content, re.I)
+    if footer_open:
+        return content[:footer_open.start()] + "\n" + section_html + "\n" + content[footer_open.start():]
+    return content
+
+
 def render_market_page(market: tuple[str, str, str, str], header: str, footer: str) -> str:
     slug, country, audience, intro = market
     market_context, market_checks = MARKET_CONTEXT[slug]
@@ -1068,6 +1169,7 @@ def build() -> None:
         )
         content = add_service_enquiries(page.name, content)
         content = inject_guides_hub(page.name, content, posts)
+        content = inject_profiles_strip(page.name, content)
         content = rewrite_pretty_urls(content)
         content = ensure_page_metadata(page, content, pretty_url(page))
         page.write_text(content, encoding="utf-8")
