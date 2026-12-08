@@ -781,7 +781,7 @@ PROFILES_STRIP_ITEMS = [
     (
         "Medium",
         "Growth Essays",
-        "https://medium.com/@admin.movexdigital",
+        "https://medium.com/@movexdigital",
         "#008A2E",
         "rgba(0,138,46,0.22)",
         "rgba(0,138,46,0.12)",
@@ -1257,7 +1257,7 @@ OFFICIAL_SAME_AS = [
     "https://dribbble.com/movexdigital",
     "https://www.facebook.com/movexdigital/",
     "https://www.instagram.com/movexdigital.co/",
-    "https://medium.com/@admin.movexdigital",
+    "https://medium.com/@movexdigital",
     "https://dev.to/movex_digital",
 ]
 
