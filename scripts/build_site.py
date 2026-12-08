@@ -856,24 +856,20 @@ def inject_profiles_strip(filename: str, content: str) -> str:
         if 'data-movex-profiles-css="1"' not in content:
             head_close = content.rfind("</head>")
             if head_close != -1:
-                content = content[:head_close] + PROFILES_STRIP_CSS + "
-" + content[head_close:]
+                content = content[:head_close] + PROFILES_STRIP_CSS + "\n" + content[head_close:]
 
         toolkit_idx = content.find("THE MOVEX TOOLKIT")
         sec_end = content.find("</section>", toolkit_idx) if toolkit_idx != -1 else -1
         if sec_end != -1:
             insert_at = sec_end + len("</section>")
-            return content[:insert_at] + "
-" + section_html + content[insert_at:]
+            return content[:insert_at] + "\n" + section_html + content[insert_at:]
 
         main_close = content.rfind("</main>")
         if main_close != -1:
-            return content[:main_close] + section_html + "
-" + content[main_close:]
+            return content[:main_close] + section_html + "\n" + content[main_close:]
         footer_open = re.search(r"<footer\b", content, re.I)
         if footer_open:
-            return content[:footer_open.start()] + section_html + "
-" + content[footer_open.start():]
+            return content[:footer_open.start()] + section_html + "\n" + content[footer_open.start():]
         return content
 
     if filename == "about.html":
@@ -906,22 +902,18 @@ def inject_profiles_strip(filename: str, content: str) -> str:
         if 'data-movex-profiles-about-css="1"' not in content:
             head_close = content.rfind("</head>")
             if head_close != -1:
-                content = content[:head_close] + PROFILES_ABOUT_CSS + "
-" + content[head_close:]
+                content = content[:head_close] + PROFILES_ABOUT_CSS + "\n" + content[head_close:]
 
         cta_idx = content.rfind('<section class="cta">')
         if cta_idx != -1:
-            return content[:cta_idx] + about_html + "
-" + content[cta_idx:]
+            return content[:cta_idx] + about_html + "\n" + content[cta_idx:]
 
         main_close = content.rfind("</main>")
         if main_close != -1:
-            return content[:main_close] + about_html + "
-" + content[main_close:]
+            return content[:main_close] + about_html + "\n" + content[main_close:]
         footer_open = re.search(r"<footer\b", content, re.I)
         if footer_open:
-            return content[:footer_open.start()] + about_html + "
-" + content[footer_open.start():]
+            return content[:footer_open.start()] + about_html + "\n" + content[footer_open.start():]
         return content
 
     return content
