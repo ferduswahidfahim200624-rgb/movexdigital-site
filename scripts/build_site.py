@@ -918,6 +918,97 @@ def inject_profiles_strip(filename: str, content: str) -> str:
 
     return content
 
+WORK_CASES_CSS = """<style data-movex-work-cases-css="1">
+.mxw-section{padding:64px 0;background:#f8fafc;border-top:1px solid #eef2f6;border-bottom:1px solid #eef2f6}
+.mxw-inner{width:min(1200px,calc(100% - 48px));margin:0 auto}
+.mxw-head{max-width:740px;margin:0 0 28px}
+.mxw-eyebrow{display:inline-block;margin:0 0 10px;color:#006e24;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.mxw-head h2{margin:0 0 10px;color:#07182f;font-size:clamp(26px,3.2vw,38px);line-height:1.14;font-weight:800;letter-spacing:-.02em}
+.mxw-sub{margin:0;color:#33485a;font-size:16px;line-height:1.55}
+.mxw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mxw-card{background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;padding:24px;box-shadow:0 10px 28px rgba(7,24,47,.05);display:flex;flex-direction:column;gap:12px}
+.mxw-badge{display:inline-flex;align-self:flex-start;padding:5px 10px;border-radius:999px;background:#ecfdf3;border:1px solid #bbf7d0;color:#006e24;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.mxw-card h3{margin:0;color:#07182f;font-size:21px;line-height:1.25;font-weight:800}
+.mxw-kpis{display:flex;flex-wrap:wrap;gap:8px}
+.mxw-kpi{padding:6px 11px;border-radius:999px;background:#ecfdf3;border:1px solid #bbf7d0;color:#006e24;font-size:13px;font-weight:700;white-space:nowrap}
+.mxw-summary{margin:0;color:#33485a;font-size:15px;line-height:1.6}
+.mxw-proof{margin-top:4px}
+.mxw-proof img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #e2e8f0}
+@media (max-width:820px){.mxw-grid{grid-template-columns:1fr}.mxw-section{padding:48px 0}.mxw-card{padding:20px}}
+</style>"""
+
+
+def inject_work_case_studies(filename: str, content: str) -> str:
+    if filename != "work.html" or 'data-movex-work-cases="1"' in content:
+        return content
+    section_html = (
+        '<section class="mxw-section" id="verified-case-studies" data-movex-work-cases="1" aria-labelledby="mxw-heading">'
+        '<div class="mxw-inner">'
+        '<div class="mxw-head">'
+        '<span class="mxw-eyebrow">VERIFIED PERFORMANCE CASE STUDIES</span>'
+        '<h2 id="mxw-heading">Real Google Ads &amp; Conversion Tracking Results</h2>'
+        '<p class="mxw-sub">Audited campaign outcomes across US, UK, Canada, and international markets.</p>'
+        '</div>'
+        '<div class="mxw-grid">'
+        '<article class="mxw-card">'
+        '<span class="mxw-badge">LOCAL BUSINESS · -67% CPA DROP</span>'
+        '<h3>Cutting Cost-Per-Conversion from $83.88 Down to $27.87</h3>'
+        '<div class="mxw-kpis">'
+        '<span class="mxw-kpi">$27.87 New CPA</span>'
+        '<span class="mxw-kpi">12.93 Conversions</span>'
+        '<span class="mxw-kpi">-67% CPA Drop</span>'
+        '</div>'
+        '<p class="mxw-summary">Restructured ad groups around high-intent local queries, added a negative keyword shield, and calibrated GA4/GTM conversion signals.</p>'
+        '<div class="mxw-proof"><img src="/assets/work/case-study-cpa-drop.webp" alt="Before and After Google Ads CPA Optimization Dashboard" width="960" height="480" loading="lazy" decoding="async"></div>'
+        '</article>'
+        '<article class="mxw-card">'
+        '<span class="mxw-badge">HIGH-VOLUME SCALE · $1.47 CPA</span>'
+        '<h3>114,000 Clicks &amp; 1,200 Conversions in 30 Days</h3>'
+        '<div class="mxw-kpis">'
+        '<span class="mxw-kpi">114K Clicks</span>'
+        '<span class="mxw-kpi">1,200 Conversions</span>'
+        '<span class="mxw-kpi">$1.47 Avg. CPA</span>'
+        '</div>'
+        '<p class="mxw-summary">Scaled a 30-day campaign across $1.77K ad spend with full GA4/Google Ads conversion sync and daily search-term pacing.</p>'
+        '<div class="mxw-proof"><img src="/assets/work/case-study-growth-dashboard.webp" alt="Google Ads 114K Clicks and 1200 Conversions Growth Dashboard" width="960" height="720" loading="lazy" decoding="async"></div>'
+        '</article>'
+        '<article class="mxw-card">'
+        '<span class="mxw-badge">US HOME SERVICES · $67.7K SPEND</span>'
+        '<h3>282 Verified Conversions in 30 Days (72% Phone Calls)</h3>'
+        '<div class="mxw-kpis">'
+        '<span class="mxw-kpi">282 Leads</span>'
+        '<span class="mxw-kpi">203 Phone Calls</span>'
+        '<span class="mxw-kpi">79 Web Forms</span>'
+        '</div>'
+        '<p class="mxw-summary">Separated inbound phone calls from thank-you page forms via GTM and call tracking to eliminate double-counting across $67.7K managed spend.</p>'
+        '</article>'
+        '<article class="mxw-card">'
+        '<span class="mxw-badge">USA CAR RENTAL · 7-DAY SPRINT</span>'
+        '<h3>303 Conversions &amp; 20.42% Conversion Rate in 7 Days</h3>'
+        '<div class="mxw-kpis">'
+        '<span class="mxw-kpi">303 Conversions</span>'
+        '<span class="mxw-kpi">20.42% Conv. Rate</span>'
+        '<span class="mxw-kpi">$12.90 Avg. CPA</span>'
+        '</div>'
+        '<p class="mxw-summary">Launched geo-fenced high-intent Search campaigns across $3.91K spend with strict day-one negative exclusions and booking conversion tracking.</p>'
+        '</article>'
+        '</div>'
+        '</div>'
+        '</section>'
+    )
+    if 'data-movex-work-cases-css="1"' not in content:
+        head_close = content.rfind("</head>")
+        if head_close != -1:
+            content = content[:head_close] + WORK_CASES_CSS + "\n" + content[head_close:]
+    marker = '<section class="section" id="portfolio">'
+    pos = content.find(marker)
+    if pos != -1:
+        return content[:pos] + section_html + "\n" + content[pos:]
+    main_close = content.rfind("</main>")
+    if main_close != -1:
+        return content[:main_close] + section_html + "\n" + content[main_close:]
+    return content
+
 def render_market_page(market: tuple[str, str, str, str], header: str, footer: str) -> str:
     slug, country, audience, intro = market
     market_context, market_checks = MARKET_CONTEXT[slug]
@@ -1301,6 +1392,7 @@ def build() -> None:
         content = add_service_enquiries(page.name, content)
         content = inject_guides_hub(page.name, content, posts)
         content = inject_profiles_strip(page.name, content)
+        content = inject_work_case_studies(page.name, content)
         content = rewrite_pretty_urls(content)
         content = ensure_page_metadata(page, content, pretty_url(page))
         page.write_text(content, encoding="utf-8")
