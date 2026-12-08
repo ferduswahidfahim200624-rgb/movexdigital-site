@@ -1,15 +1,19 @@
----
-title: "Google Ads Enhanced Conversions Setup in GTM (2026 Step-by-Step Guide)"
-description: "Configure Google Ads Enhanced Conversions in Google Tag Manager without breaking hashing or consent. Includes dataLayer code, Network tab QA, and diagnostics fixes."
-date: "2026-12-08"
-author: "Ferdous Wahid Fahim"
-author_role: "Founder & Paid Media Strategist"
-category: "Analytics & Conversion Tracking"
-read_time: "8 min read"
-cover_image: "/assets/blog/google-ads-enhanced-conversions-gtm-cover.webp"
-cover_alt: "Google Ads Enhanced Conversions setup in GTM showing first-party email and phone SHA-256 hashing pipeline"
-keywords: "google ads enhanced conversions gtm, enhanced conversions setup guide, user provided data gtm, google ads diagnostics enhanced conversions"
----
++++
+title = "Google Ads Enhanced Conversions Setup in GTM (2026 Step-by-Step Guide)"
+slug = "google-ads-enhanced-conversions-gtm-setup-guide"
+author = "Ferdous Wahid Fahim — Founder & Paid Media Strategist"
+date = "2026-12-08"
+modified = "2026-12-08"
+description = "Configure Google Ads Enhanced Conversions in Google Tag Manager without breaking hashing or consent. Includes dataLayer code, Network tab QA, and diagnostics fixes."
+excerpt = "Recover 5%–18% of unattributed conversions by passing clean email and E.164 phone data through GTM's User-Provided Data variable and verifying the live em= SHA-256 hash."
+category = "Analytics & Conversion Tracking"
+topic = "tracking"
+read_minutes = 8
+image = "assets/blog/google-ads-enhanced-conversions-gtm-cover.webp"
+image_alt = "Google Ads Enhanced Conversions setup in GTM showing first-party email and phone SHA-256 hashing pipeline"
+tags = ["Google Ads", "Enhanced Conversions", "GTM", "User Provided Data", "Conversion Tracking"]
+status = "published"
++++
 
 When Safari ITP caps client-side cookies or a buyer clicks your Search ad on their phone and fills out the quote form on their laptop two days later, standard Google Ads conversion tags lose the match. **Google Ads Enhanced Conversions** fixes that attribution gap by sending hashed first-party customer data (email, phone number, or address) alongside the conversion ping so Google can match it back to the signed-in ad click.
 
