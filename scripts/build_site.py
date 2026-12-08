@@ -800,45 +800,131 @@ PROFILES_STRIP_ITEMS = [
 ]
 
 
+PROFILES_ABOUT_CSS = (
+    '<style data-movex-profiles-about-css="1">'
+    ".mxpa-section,.mxpa-section *{box-sizing:border-box}"
+    ".mxpa-section{background:#f8fafc;border-top:1px solid #e2e8f0;padding:56px 20px}"
+    ".mxpa-wrap{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:center}"
+    ".mxpa-eyebrow{display:block;font-size:11.5px;font-weight:700;color:#006e24;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}"
+    ".mxpa-left h2{font-size:clamp(24px,2.6vw,32px);font-weight:800;color:#07182f;line-height:1.18;letter-spacing:-0.02em;margin:0 0 14px}"
+    ".mxpa-copy{color:#33485a;font-size:15px;line-height:1.6;margin:0 0 16px}"
+    ".mxpa-trust{display:inline-flex;align-items:center;gap:7px;color:#006e24;font-size:13px;font-weight:600}"
+    ".mxpa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}"
+    ".mxpa-tile{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:13px;background:#ffffff;border:1px solid #e2e8f0;box-shadow:0 2px 8px rgba(7,24,47,0.03);text-decoration:none;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}"
+    ".mxpa-tile:hover,.mxpa-tile:focus-visible{border-color:var(--brand);transform:translateY(-2px);box-shadow:0 10px 22px var(--glow);outline:none}"
+    ".mxpa-icon{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}"
+    ".mxpa-meta{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.22}"
+    ".mxpa-name{font-size:14px;font-weight:700;color:#07182f;white-space:nowrap}"
+    ".mxpa-role{font-size:12px;font-weight:500;color:#475569;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    ".mxpa-arrow{font-size:13.5px;font-weight:700;color:#64748b;flex-shrink:0;transition:color .2s ease,transform .2s ease}"
+    ".mxpa-tile:hover .mxpa-arrow,.mxpa-tile:focus-visible .mxpa-arrow{color:var(--brand);transform:translate(2px,-2px)}"
+    "@media (max-width:860px){.mxpa-wrap{grid-template-columns:1fr;gap:28px}}"
+    "@media (max-width:520px){.mxpa-grid{grid-template-columns:1fr}}"
+    "</style>"
+)
+
+
 def inject_profiles_strip(filename: str, content: str) -> str:
-    if filename not in {"index.html", "about.html"} or 'data-movex-profiles-strip="1"' in content:
+    if filename == "index.html":
+        if 'data-movex-profiles-strip="1"' in content:
+            return content
+
+        def _render_pills(clone: bool) -> str:
+            attrs = ' tabindex="-1" target="_blank" rel="noopener noreferrer"' if clone else ' target="_blank" rel="noopener noreferrer me"'
+            return "".join(
+                f'<a href="{url}"{attrs} class="mxp-pill" style="--brand:{brand};--glow:{glow};--ring:{ring}">'
+                f'<span class="mxp-icon" style="background:{icon_bg}">{svg}</span>'
+                f'<span class="mxp-meta"><span class="mxp-title">{label}</span><span class="mxp-sub">{subline}</span></span>'
+                f'<span class="mxp-arrow" aria-hidden="true">↗</span>'
+                f"</a>"
+                for label, subline, url, brand, glow, ring, icon_bg, svg in PROFILES_STRIP_ITEMS
+            )
+
+        section_html = (
+            '<section class="mxp-section" data-movex-profiles-strip="1" aria-labelledby="mxp-title">'
+            '<div class="mxp-head">'
+            '<span class="mxp-eyebrow"><span class="mxp-live" aria-hidden="true"></span>VERIFIED ACROSS 8 OFFICIAL PLATFORMS</span>'
+            '<h2 id="mxp-title">Trusted Directories, Social Channels &amp; Publications</h2>'
+            "</div>"
+            '<div class="mxp-marquee"><div class="mxp-track">'
+            f'<div class="mxp-group">{_render_pills(False)}</div>'
+            f'<div class="mxp-group" aria-hidden="true">{_render_pills(True)}</div>'
+            "</div></div>"
+            "</section>"
+        )
+
+        if 'data-movex-profiles-css="1"' not in content:
+            head_close = content.rfind("</head>")
+            if head_close != -1:
+                content = content[:head_close] + PROFILES_STRIP_CSS + "
+" + content[head_close:]
+
+        toolkit_idx = content.find("THE MOVEX TOOLKIT")
+        sec_end = content.find("</section>", toolkit_idx) if toolkit_idx != -1 else -1
+        if sec_end != -1:
+            insert_at = sec_end + len("</section>")
+            return content[:insert_at] + "
+" + section_html + content[insert_at:]
+
+        main_close = content.rfind("</main>")
+        if main_close != -1:
+            return content[:main_close] + section_html + "
+" + content[main_close:]
+        footer_open = re.search(r"<footer\b", content, re.I)
+        if footer_open:
+            return content[:footer_open.start()] + section_html + "
+" + content[footer_open.start():]
         return content
 
-    def _render_pills(clone: bool) -> str:
-        attrs = ' tabindex="-1" target="_blank" rel="noopener noreferrer"' if clone else ' target="_blank" rel="noopener noreferrer me"'
-        return "".join(
-            f'<a href="{url}"{attrs} class="mxp-pill" style="--brand:{brand};--glow:{glow};--ring:{ring}">'
-            f'<span class="mxp-icon" style="background:{icon_bg}">{svg}</span>'
-            f'<span class="mxp-meta"><span class="mxp-title">{label}</span><span class="mxp-sub">{subline}</span></span>'
-            f'<span class="mxp-arrow" aria-hidden="true">↗</span>'
+    if filename == "about.html":
+        if 'data-movex-profiles-about="1"' in content:
+            return content
+
+        tiles_html = "".join(
+            f'<a href="{url}" target="_blank" rel="noopener noreferrer me" class="mxpa-tile" style="--brand:{brand};--glow:{glow}">'
+            f'<span class="mxpa-icon" style="background:{icon_bg}">{svg}</span>'
+            f'<span class="mxpa-meta"><span class="mxpa-name">{label}</span><span class="mxpa-role">{subline}</span></span>'
+            f'<span class="mxpa-arrow" aria-hidden="true">↗</span>'
             f"</a>"
             for label, subline, url, brand, glow, ring, icon_bg, svg in PROFILES_STRIP_ITEMS
         )
 
-    section_html = (
-        '<section class="mxp-section" data-movex-profiles-strip="1" aria-labelledby="mxp-title">'
-        '<div class="mxp-head">'
-        '<span class="mxp-eyebrow"><span class="mxp-live" aria-hidden="true"></span>VERIFIED ACROSS 8 OFFICIAL PLATFORMS</span>'
-        '<h2 id="mxp-title">Trusted Directories, Social Channels &amp; Publications</h2>'
-        "</div>"
-        '<div class="mxp-marquee">'
-        '<div class="mxp-track">'
-        f'<div class="mxp-group">{_render_pills(False)}</div>'
-        f'<div class="mxp-group" aria-hidden="true">{_render_pills(True)}</div>'
-        "</div></div></section>"
-    )
-    if "data-movex-profiles-css" not in content:
-        head_close = re.search(r"</head\s*>", content, re.I)
-        if head_close:
-            content = content[:head_close.start()] + PROFILES_STRIP_CSS + "\n" + content[head_close.start():]
-    main_close = re.search(r"</main\s*>", content, re.I)
-    if main_close:
-        return content[:main_close.start()] + "\n" + section_html + "\n" + content[main_close.start():]
-    footer_open = re.search(r'<footer\b[^>]*id=["\']movex-global-footer["\']', content, re.I)
-    if footer_open:
-        return content[:footer_open.start()] + "\n" + section_html + "\n" + content[footer_open.start():]
-    return content
+        about_html = (
+            '<section class="mxpa-section" data-movex-profiles-about="1" aria-labelledby="mxpa-title">'
+            '<div class="mxpa-wrap">'
+            '<div class="mxpa-left">'
+            '<span class="mxpa-eyebrow">OFFICIAL ENTITY FOOTPRINT</span>'
+            '<h2 id="mxpa-title">Verify MoveX Digital Across 8 Official Platforms</h2>'
+            '<p class="mxpa-copy">Every listing, design portfolio, and technical publication below is directly maintained by Founder Ferdous Wahid Fahim and the MoveX Digital team.</p>'
+            '<div class="mxpa-trust">✓ 8 Verified Channels · Direct Organization Schema</div>'
+            "</div>"
+            f'<div class="mxpa-grid">{tiles_html}</div>'
+            "</div>"
+            "</section>"
+        )
 
+        if 'data-movex-profiles-about-css="1"' not in content:
+            head_close = content.rfind("</head>")
+            if head_close != -1:
+                content = content[:head_close] + PROFILES_ABOUT_CSS + "
+" + content[head_close:]
+
+        cta_idx = content.rfind('<section class="cta">')
+        if cta_idx != -1:
+            return content[:cta_idx] + about_html + "
+" + content[cta_idx:]
+
+        main_close = content.rfind("</main>")
+        if main_close != -1:
+            return content[:main_close] + about_html + "
+" + content[main_close:]
+        footer_open = re.search(r"<footer\b", content, re.I)
+        if footer_open:
+            return content[:footer_open.start()] + about_html + "
+" + content[footer_open.start():]
+        return content
+
+    return content
 
 def render_market_page(market: tuple[str, str, str, str], header: str, footer: str) -> str:
     slug, country, audience, intro = market
