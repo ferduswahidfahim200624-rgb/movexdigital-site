@@ -720,7 +720,7 @@ PROFILES_STRIP_ITEMS = [
     (
         "LinkedIn",
         "Company Page",
-        "https://www.linkedin.com/company/movexagency/",
+        "https://www.linkedin.com/company/movexagency/?viewAsMember=true",
         "#0A66C2",
         "rgba(10,102,194,0.22)",
         "rgba(10,102,194,0.12)",
@@ -737,16 +737,17 @@ PROFILES_STRIP_ITEMS = [
         "#17313B",
         '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M17.2 7.2A7.5 7.5 0 1 0 17.2 16.8" stroke="#ffffff" stroke-width="4.2" stroke-linecap="butt"/><circle cx="12.2" cy="12" r="3.4" fill="#FF3D2E"/></svg>',
     ),
-    (
-        "GoodFirms",
-        "Agency Profile",
-        "https://www.goodfirms.co/company/movex-digital",
-        "#C59936",
-        "rgba(197,153,54,0.25)",
-        "rgba(197,153,54,0.14)",
-        "#FDF7E7;border:1px solid #EBD7A0",
-        '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2.2L4.2 3.2C3.6 3.3 3.2 3.8 3.2 4.4V12.2C3.2 17.1 7.1 20.5 12 22V2.2Z" fill="#CFA344"/><path d="M12 2.2L19.8 3.2C20.4 3.3 20.8 3.8 20.8 4.4V12.2C20.8 17.1 16.9 20.5 12 22V2.2Z" fill="#B38628"/><path d="M12 7.2L13.45 10.14L16.7 10.61L14.35 12.9L14.9 16.14L12 14.61L9.1 16.14L9.65 12.9L7.3 10.61L10.55 10.14L12 7.2Z" fill="#ffffff"/></svg>',
-    ),
+    # GoodFirms pending approval
+    # (
+    #     "GoodFirms",
+    #     "Agency Profile",
+    #     "https://www.goodfirms.co/company/movex-digital",
+    #     "#C59936",
+    #     "rgba(197,153,54,0.25)",
+    #     "rgba(197,153,54,0.14)",
+    #     "#FDF7E7;border:1px solid #EBD7A0",
+    #     '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2.2L4.2 3.2C3.6 3.3 3.2 3.8 3.2 4.4V12.2C3.2 17.1 7.1 20.5 12 22V2.2Z" fill="#CFA344"/><path d="M12 2.2L19.8 3.2C20.4 3.3 20.8 3.8 20.8 4.4V12.2C20.8 17.1 16.9 20.5 12 22V2.2Z" fill="#B38628"/><path d="M12 7.2L13.45 10.14L16.7 10.61L14.35 12.9L14.9 16.14L12 14.61L9.1 16.14L9.65 12.9L7.3 10.61L10.55 10.14L12 7.2Z" fill="#ffffff"/></svg>',
+    # ),
     (
         "Dribbble",
         "Design Portfolio",
@@ -842,7 +843,7 @@ def inject_profiles_strip(filename: str, content: str) -> str:
         section_html = (
             '<section class="mxp-section" data-movex-profiles-strip="1" aria-labelledby="mxp-title">'
             '<div class="mxp-head">'
-            '<span class="mxp-eyebrow"><span class="mxp-live" aria-hidden="true"></span>VERIFIED ACROSS 8 OFFICIAL PLATFORMS</span>'
+            '<span class="mxp-eyebrow"><span class="mxp-live" aria-hidden="true"></span>VERIFIED ACROSS 7 OFFICIAL PLATFORMS</span>'
             '<h2 id="mxp-title">Trusted Directories, Social Channels &amp; Publications</h2>'
             "</div>"
             '<div class="mxp-marquee"><div class="mxp-track">'
@@ -889,9 +890,9 @@ def inject_profiles_strip(filename: str, content: str) -> str:
             '<div class="mxpa-wrap">'
             '<div class="mxpa-left">'
             '<span class="mxpa-eyebrow">OFFICIAL ENTITY FOOTPRINT</span>'
-            '<h2 id="mxpa-title">Verify MoveX Digital Across 8 Official Platforms</h2>'
+            '<h2 id="mxpa-title">Verify MoveX Digital Across 7 Official Platforms</h2>'
             '<p class="mxpa-copy">Every listing, design portfolio, and technical publication below is directly maintained by Founder Ferdous Wahid Fahim and the MoveX Digital team.</p>'
-            '<div class="mxpa-trust">✓ 8 Verified Channels · Direct Organization Schema</div>'
+            '<div class="mxpa-trust">✓ 7 Verified Channels · Direct Organization Schema</div>'
             "</div>"
             f'<div class="mxpa-grid">{tiles_html}</div>'
             "</div>"
@@ -1160,7 +1161,8 @@ def optimize_performance_html(content: str, inline_css: dict[str, str]) -> str:
 OFFICIAL_SAME_AS = [
     "https://www.linkedin.com/company/movexagency/",
     "https://clutch.co/profile/movex-digital-0",
-    "https://www.goodfirms.co/company/movex-digital",
+    # GoodFirms pending approval
+    # "https://www.goodfirms.co/company/movex-digital",
     "https://dribbble.com/movexdigital",
     "https://www.facebook.com/movexdigital/",
     "https://www.instagram.com/movexdigital.co/",
