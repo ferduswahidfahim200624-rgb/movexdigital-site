@@ -1,14 +1,18 @@
 +++
 title = "Local SEO & Google Business Profile Checklist for Roofing & HVAC Contractors (2026)"
-description = "Practical 2026 Local SEO and Google Business Profile checklist to rank roofing, HVAC, and plumbing contractors in the Google 3-Pack without risking suspension."
+slug = "local-seo-google-business-profile-checklist-roofing-hvac"
+author = "Bappy — Local SEO Specialist, MoveX Digital"
 date = "2026-12-08"
-author = "Bappy"
-author_role = "Local SEO Specialist, MoveX Digital"
+modified = "2026-12-08"
+description = "Practical 2026 Local SEO and Google Business Profile checklist to rank roofing, HVAC, and plumbing contractors in the Google 3-Pack without risking suspension."
+excerpt = "Rank your roofing, HVAC, or plumbing business in the Google 3-Pack with verified GBP categories, steady review velocity, service-area landing pages, and clean NAP citations."
 category = "Local SEO & Entity Optimization"
-read_time = "7 min read"
+topic = "local-seo"
+read_minutes = 7
 image = "assets/blog/local-seo-gbp-roofing-hvac-cover.webp"
 image_alt = "Local SEO and Google Business Profile 3-Pack ranking checklist for roofing and HVAC contractors"
-keywords = "local seo checklist roofing hvac, google business profile optimization contractors, rank in google map pack 2026, hvac local seo"
+tags = ["Local SEO", "Google Business Profile", "Google Map Pack", "Roofing SEO", "HVAC SEO"]
+status = "published"
 +++
 
 When a homeowner's AC stops cooling in July or a storm tears shingles off their roof, they do not scroll to page two of Google. They search *"emergency AC repair near me"* or *"roof replacement [city]"* and call one of the **top three listings in the Google Map Pack**. Unlike Google Ads—where emergency clicks routinely cost $20 to $80+—ranking in the Google 3-Pack brings steady, high-intent phone calls with zero cost per click.
