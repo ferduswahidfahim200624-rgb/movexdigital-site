@@ -930,6 +930,90 @@ def optimize_performance_html(content: str, inline_css: dict[str, str]) -> str:
     return content
 
 
+OFFICIAL_SAME_AS = [
+    "https://www.linkedin.com/company/movexagency/",
+    "https://clutch.co/profile/movex-digital-0",
+    "https://www.goodfirms.co/company/movex-digital",
+    "https://medium.com/@admin.movexdigital",
+    "https://dev.to/movex_digital",
+]
+
+
+def _merge_org_same_as(node: object) -> bool:
+    changed = False
+    if isinstance(node, list):
+        for item in node:
+            if _merge_org_same_as(item):
+                changed = True
+        return changed
+    if isinstance(node, dict):
+        node_type = node.get("@type")
+        types = node_type if isinstance(node_type, list) else ([node_type] if isinstance(node_type, str) else [])
+        is_org = any(t in ("Organization", "ProfessionalService") for t in types)
+        node_name = str(node.get("name", "")).strip()
+        if is_org and (not node_name or "movex" in node_name.lower()):
+            existing = node.get("sameAs")
+            if isinstance(existing, str):
+                merged = [existing.strip()] if existing.strip() else []
+            elif isinstance(existing, list):
+                merged = [str(u).strip() for u in existing if str(u).strip()]
+            else:
+                merged = []
+            for url in OFFICIAL_SAME_AS:
+                if url not in merged:
+                    merged.append(url)
+            node["sameAs"] = merged
+            if not node.get("url"):
+                node["url"] = ORIGIN
+            changed = True
+        for val in node.values():
+            if isinstance(val, (dict, list)) and _merge_org_same_as(val):
+                changed = True
+    return changed
+
+
+def ensure_organization_schema(content: str, is_homepage: bool = False) -> str:
+    found_org = False
+
+    def repl_ld(match: re.Match[str]) -> str:
+        nonlocal found_org
+        raw_json = match.group(2).strip()
+        if not raw_json:
+            return match.group(0)
+        try:
+            data = json.loads(raw_json)
+        except Exception:
+            return match.group(0)
+        if _merge_org_same_as(data):
+            found_org = True
+            serialized = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+            return f"{match.group(1)}{serialized}{match.group(3)}"
+        return match.group(0)
+
+    ld_pat = re.compile(
+        r'(<script\b[^>]*\btype=["\']application/ld\+json["\'][^>]*>)([\s\S]*?)(</script>)',
+        re.IGNORECASE,
+    )
+    content = ld_pat.sub(repl_ld, content)
+
+    if is_homepage and not found_org:
+        org_schema = {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "MoveX Digital",
+            "url": ORIGIN,
+            "logo": urljoin(ORIGIN, "assets/movex-digital-logo.webp"),
+            "email": "fahim@movexagency.com",
+            "sameAs": list(OFFICIAL_SAME_AS),
+        }
+        org_json = json.dumps(org_schema, ensure_ascii=False).replace("</", "<\\/")
+        org_tag = f'<script type="application/ld+json">{org_json}</script>'
+        head_close = re.search(r"</head\s*>", content, re.I)
+        if head_close:
+            content = content[:head_close.start()] + f"  {org_tag}\n" + content[head_close.start():]
+    return content
+
+
 def optimize_dist_assets(dist_assets: Path) -> dict[str, str]:
     inline_css: dict[str, str] = {}
     for css_file in dist_assets.glob("*.css"):
@@ -1073,6 +1157,7 @@ def build() -> None:
                     content = content[:body_open.end()] + "\n" + GTM_NOSCRIPT + "\n" + content[body_open.end():]
             if "movex-data-layer.js" not in content and "</body>" in content:
                 content = content.replace("</body>", '<script src="/assets/movex-data-layer.js" defer></script></body>')
+            content = ensure_organization_schema(content, is_homepage=(page == DIST / "index.html"))
         page.write_text(content, encoding="utf-8")
 
     urls: dict[str, str | None] = {ORIGIN: None}
