@@ -433,7 +433,7 @@ def rewrite_pretty_urls(content: str) -> str:
 def legacy_redirect(path: Path) -> str:
     target = f"/{pretty_slug(path)}/"
     canonical = urljoin(ORIGIN, f"{pretty_slug(path)}/")
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="canonical" href="{esc(canonical)}"><meta http-equiv="refresh" content="0;url={target}"><title>Page moved | MoveX Digital</title><script>location.replace({json.dumps(target)}+location.search+location.hash)</script></head><body><p>This page has moved. <a href="{target}">Continue to MoveX Digital</a>.</p></body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, follow"><link rel="canonical" href="{esc(canonical)}"><meta http-equiv="refresh" content="0;url={target}"><title>Page moved | MoveX Digital</title><script>location.replace({json.dumps(target)}+location.search+location.hash)</script></head><body><p>This page has moved. <a href="{target}">Continue to MoveX Digital</a>.</p></body></html>'''
 
 
 def ensure_page_metadata(path: Path, content: str, canonical: str | None = None) -> str:
@@ -1392,7 +1392,18 @@ def build() -> None:
         content = inject_profiles_strip(page.name, content)
         content = inject_work_case_studies(page.name, content)
         content = rewrite_pretty_urls(content)
-        content = ensure_page_metadata(page, content, pretty_url(page))
+        if page.name == "service.html":
+            content = ensure_page_metadata(page, content, urljoin(ORIGIN, "seo/"))
+            content = re.sub(
+                r'<meta\b[^>]*name=["\']robots["\'][^>]*>',
+                '<meta name="robots" content="noindex, follow">',
+                content,
+                flags=re.I,
+            )
+            if 'name="robots"' not in content.lower():
+                content = content.replace("</head>", '<meta name="robots" content="noindex, follow">\n</head>', 1)
+        else:
+            content = ensure_page_metadata(page, content, pretty_url(page))
         page.write_text(content, encoding="utf-8")
 
     # Publish public pages on clean folder routes; preserve old .html URLs as
@@ -1485,7 +1496,7 @@ def build() -> None:
 
     urls: dict[str, str | None] = {ORIGIN: None}
     for page in sorted(ROOT.glob("*.html")):
-        if page.name in {"index.html", "thank-you.html"}:
+        if page.name in {"index.html", "thank-you.html", "article.html", "portfolio-item.html", "service.html"}:
             continue
         urls[pretty_url(page)] = None
     for slug, _country, _audience, _intro in MARKETS:
