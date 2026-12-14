@@ -351,7 +351,22 @@ def render_post(post: dict, header: str, footer: str) -> str:
         "description": post["description"],
         "datePublished": published,
         "dateModified": modified,
-        "author": {"@type": "Person", "name": author_name} if has_custom_author else {"@type": "Organization", "name": "MoveX Digital"},
+        "author": (
+            {
+                "@type": "Person",
+                "name": author_name,
+                **(
+                    {
+                        "url": "https://movexagency.com/ferdous-wahid-fahim/",
+                        "sameAs": ["https://www.linkedin.com/in/ferdous-wahid-fahim/"],
+                    }
+                    if "ferdous wahid fahim" in author_name.lower()
+                    else {}
+                ),
+            }
+            if has_custom_author
+            else {"@type": "Organization", "name": "MoveX Digital"}
+        ),
         "publisher": {"@type": "Organization", "name": "MoveX Digital", "url": ORIGIN},
         "mainEntityOfPage": canonical,
         "image": image_url,
@@ -385,7 +400,7 @@ def render_post(post: dict, header: str, footer: str) -> str:
 <main>
 <header class="post-shell post-top"><nav class="post-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/our-media/">MoveX Media</a><span aria-hidden="true">/</span><span>{esc(post['category'])}</span></nav>
 <span class="post-label">{esc(post['category'])} · MoveX Media</span><h1 class="post-title">{esc(post['title'])}</h1>
-<p class="post-deck">{esc(post['excerpt'])}</p><div class="post-meta"><span class="post-author">{author_avatar_html} {esc(author_name)}</span><i class="post-meta-dot"></i><time datetime="{published}">{post['published'].strftime('%B %d, %Y').replace(' 0', ' ')}</time><i class="post-meta-dot"></i><span>{int(post.get('read_minutes', 6))} min read</span></div><div class="post-topic-tags">{tag_html}</div></header>
+<p class="post-deck">{esc(post['excerpt'])}</p><div class="post-meta"><span class="post-author">{author_avatar_html} {f'<a href="/ferdous-wahid-fahim/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">{esc(author_name)}</a>' if "ferdous wahid fahim" in author_name.lower() else esc(author_name)}</span><i class="post-meta-dot"></i><time datetime="{published}">{post['published'].strftime('%B %d, %Y').replace(' 0', ' ')}</time><i class="post-meta-dot"></i><span>{int(post.get('read_minutes', 6))} min read</span></div><div class="post-topic-tags">{tag_html}</div></header>
 <figure class="post-shell post-cover"><img src="{esc(image)}" alt="{esc(post['image_alt'])}" loading="eager"><figcaption>{esc(post['image_alt'])}</figcaption></figure>
 <div class="post-shell post-layout"><article class="post-content"><p class="post-intro">{esc(post['excerpt'])}</p>{body_html}
 <section class="post-end-cta"><div class="post-cta-lead"><img class="post-cta-avatar" src="/assets/team/ferdous-wahid-fahim.webp" alt="Ferdous Wahid Fahim, Founder at MoveX Digital" width="64" height="64" loading="lazy" decoding="async"><div><h2>Put the next move into practice.</h2><p>Tell MoveX what you want to improve and we’ll help you choose a practical next step.</p></div></div><a href="/#contact">Talk with MoveX ↗</a></section>
@@ -551,11 +566,11 @@ GUIDES_HUB_RULES: dict[str, tuple[str, str, list[str], int]] = {
     ),
     "google-ads.html": (
         "Featured Technical Guides",
-        "Playbooks on contractor CPC benchmarks, negative keyword hygiene, and conversion tracking.",
+        "High-LTV Google Ads playbooks covering CPC benchmarks, local demand capture, and conversion tracking for legal, dental, and medical verticals.",
         [
-            "google-ads-negative-keyword-list",
-            "google-ads-cost-roofing-hvac",
-            "ga4-google-ads-conversion-mismatch",
+            "google-ads-cost-law-firms-personal-injury-attorneys",
+            "google-ads-local-seo-dentists-implant-clinics-2027",
+            "google-ads-ai-search-medical-clinics-psychologists-2027",
         ],
         3,
     ),
@@ -1325,6 +1340,14 @@ def ensure_organization_schema(content: str, is_homepage: bool = False) -> str:
             "url": ORIGIN,
             "logo": urljoin(ORIGIN, "assets/movex-digital-logo.webp"),
             "email": "fahim@movexagency.com",
+            "founder": {
+                "@type": "Person",
+                "name": "Ferdous Wahid Fahim",
+                "jobTitle": "Founder & Paid Media Strategist",
+                "url": "https://movexagency.com/ferdous-wahid-fahim/",
+                "image": "https://movexagency.com/assets/team/ferdous-wahid-fahim.webp",
+                "sameAs": ["https://www.linkedin.com/in/ferdous-wahid-fahim/"],
+            },
             "sameAs": list(OFFICIAL_SAME_AS),
         }
         org_json = json.dumps(org_schema, ensure_ascii=False).replace("</", "<\\/")
@@ -1458,6 +1481,12 @@ def build() -> None:
     # our performance-optimized GTM loader cleanly before </head> (never blocking LCP).
     canonical_header = rewrite_pretty_urls(header)
     canonical_footer = rewrite_pretty_urls(footer)
+    if '<a href="/about-us/">About Us</a>' in canonical_footer and '<a href="/ferdous-wahid-fahim/">Founder</a>' not in canonical_footer:
+        canonical_footer = canonical_footer.replace(
+            '<a href="/about-us/">About Us</a>',
+            '<a href="/about-us/">About Us</a><a href="/ferdous-wahid-fahim/">Founder</a>',
+            1,
+        )
     inline_css = optimize_dist_assets(DIST / "assets")
     for page in DIST.rglob("*.html"):
         if "admin" in page.relative_to(DIST).parts:
@@ -1491,6 +1520,18 @@ def build() -> None:
                     content = content[:body_open.end()] + "\n" + GTM_NOSCRIPT + "\n" + content[body_open.end():]
             if "movex-data-layer.js" not in content and "</body>" in content:
                 content = content.replace("</body>", '<script src="/assets/movex-data-layer.js" defer></script></body>')
+            if '<a href="/about-us/">About Us</a>' in content and '<a href="/ferdous-wahid-fahim/">Founder</a>' not in content:
+                content = content.replace(
+                    '<a href="/about-us/">About Us</a>',
+                    '<a href="/about-us/">About Us</a><a href="/ferdous-wahid-fahim/">Founder</a>',
+                    1,
+                )
+            if page.parent.name == "about-us" and page.name == "index.html" and "<h2>Ferdous Wahid Fahim</h2>" in content:
+                content = content.replace(
+                    "<h2>Ferdous Wahid Fahim</h2>",
+                    '<h2><a href="/ferdous-wahid-fahim/" style="color:inherit;text-decoration:none">Ferdous Wahid Fahim ↗</a></h2>',
+                    1,
+                )
             content = ensure_organization_schema(content, is_homepage=(page == DIST / "index.html"))
         page.write_text(content, encoding="utf-8")
 
