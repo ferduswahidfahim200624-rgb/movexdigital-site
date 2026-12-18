@@ -74,6 +74,8 @@
 .work-filter[aria-pressed="true"]{border-color:#168447;background:#168447;color:#fff}
 .work-filter:focus-visible{outline:3px solid #fea61a;outline-offset:3px}
 .portfolio-card[hidden]{display:none}
+.portfolio-grid.is-filtered{grid-template-columns:minmax(280px,620px);grid-template-rows:auto;justify-content:center}
+.portfolio-grid.is-filtered .portfolio-card:first-child{grid-row:auto}
 .work-filter-status{min-height:1.4em;margin:0 0 14px;color:#697789;font-size:11px}
 .mxw-section{padding:58px 0;background:#f7f8f6;border-top:1px solid #e5ebe7;border-bottom:1px solid #e5ebe7}
 .mxw-inner{width:min(1200px,calc(100% - 48px));margin:auto}
@@ -95,13 +97,15 @@
 .mxw-details summary{color:#0f6c39;font-weight:800;cursor:pointer}
 .mxw-details p{margin:8px 0 0}
 .portfolio-action{display:inline-flex;margin-top:10px;color:#0f6c39;font-size:10px;font-weight:850}
-#client-stories .story-person{display:flex;align-items:center;gap:11px}
-#client-stories .story-person img{width:42px;height:42px;flex:0 0 42px;border:2px solid #e8f0ea;border-radius:50%;object-fit:cover}
+#client-stories .story-person{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;column-gap:11px;row-gap:0}
+#client-stories .story-person img{grid-column:1;grid-row:1 / span 2;width:42px;height:42px;border:2px solid #e8f0ea;border-radius:50%;object-fit:cover}
+#client-stories .story-person b{grid-column:2;grid-row:1}
+#client-stories .story-person small{grid-column:2;grid-row:2}
 .concept-pill{background:#fff;color:#153b2a}
 .story-card blockquote{font-family:inherit;font-size:15px;line-height:1.65}
 .story-card{min-height:245px}
 @media(max-width:900px){.mxw-head{display:block}.mxw-sub{margin-top:10px}}
-@media(max-width:700px){.hero{padding:30px 0 38px}.hero-proof{gap:10px;margin-top:17px;padding-top:13px}.hero-proof strong{font-size:16px}.hero-proof span{font-size:8px}.mxw-section{padding:42px 0}.mxw-inner{width:min(100% - 34px,620px)}.mxw-grid{grid-template-columns:1fr}.mxw-card{padding:18px}.work-filters{gap:6px;margin-bottom:18px}.work-filter{min-height:34px;padding:7px 11px;font-size:10px}}
+@media(max-width:700px){.hero{padding:30px 0 38px}.hero-proof{gap:10px;margin-top:17px;padding-top:13px}.hero-proof strong{font-size:16px}.hero-proof span{font-size:8px}.mxw-section{padding:42px 0}.mxw-inner{width:min(100% - 34px,620px)}.mxw-grid{grid-template-columns:1fr}.mxw-card{padding:18px}.work-filters{gap:6px;margin-bottom:18px}.work-filter{min-height:34px;padding:7px 11px;font-size:10px}.portfolio-grid.is-filtered{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}}
 </style>
   <link rel="stylesheet" href="assets/movex-footer.css">
   <link rel="stylesheet" href="assets/movex-header.css">
@@ -147,10 +151,12 @@
   const filters = [...document.querySelectorAll('.work-filter')];
   const cards = [...document.querySelectorAll('.portfolio-card[data-category]')];
   const status = document.getElementById('work-filter-status');
-  if (!filters.length || !cards.length || !status) return;
+  const grid = document.querySelector('.portfolio-grid');
+  if (!filters.length || !cards.length || !status || !grid) return;
   filters.forEach((button) => button.addEventListener('click', () => {
     const selected = button.dataset.filter;
     filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    grid.classList.toggle('is-filtered', selected !== 'all');
     let count = 0;
     cards.forEach((card) => {
       const visible = selected === 'all' || card.dataset.category === selected;
