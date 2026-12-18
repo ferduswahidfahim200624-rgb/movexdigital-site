@@ -2,6 +2,8 @@
 
 MoveX is a GitHub-first, content-driven website. Public content is authored in the repository and GitHub Actions rebuilds and publishes the site to GitHub Pages whenever `main` changes. The deployed pages are prebuilt HTML for fast delivery and SEO; GitHub Pages itself does not run a database or server-side application. No Supabase is used.
 
+Recent implementation notes and handoff instructions are recorded in [`WORKLOG.md`](WORKLOG.md). Read it before continuing site work, especially changes to the Work page hero.
+
 ## How publishing works
 
 1. Public pages and reusable assets live in the repository root and `assets/`.
