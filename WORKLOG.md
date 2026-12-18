@@ -17,6 +17,7 @@
 - GitHub commits: `b6fd225` (cutout asset), `59f5125` (Work page integration).
 - GitHub Pages workflow run **121** completed successfully.
 - Live page: <https://movexagency.com/work/>.
+- Handoff note added as `WORKLOG.md` in commit `796f92e`; README handoff link added in `f58dacb` (Pages workflow run **123** succeeded).
 
 ### Local project state
 
