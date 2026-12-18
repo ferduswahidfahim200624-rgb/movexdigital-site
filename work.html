@@ -64,8 +64,8 @@
 <style>
 /* Work page polish: tighten the first screen and add a proof-led content rhythm. */
 .hero{padding:40px 0 48px}
-.hero-grid{grid-template-columns:1fr 1.08fr;gap:36px}
-.hero-art{transform:translateY(-12px) scale(1.04);transform-origin:center right}
+.hero-grid{grid-template-columns:1fr 1.08fr;align-items:start;gap:36px}
+.hero-art{margin-top:48px;transform:scale(1.04);transform-origin:top right}
 .hero-proof{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:16px;border-top:1px solid #dce6de;color:#46566a;font-size:11px;line-height:1.35}
 .hero-proof strong{display:block;color:var(--green-dark);font-size:18px;letter-spacing:-.04em}
 .hero-proof span{display:block;color:#6b7787;font-size:9px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
@@ -106,8 +106,8 @@
 .concept-pill{background:#fff;color:#153b2a}
 .story-card blockquote{font-family:inherit;font-size:15px;line-height:1.65}
 .story-card{min-height:245px}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr .95fr;gap:24px}.hero-art{transform:translateY(-8px) scale(1.02)}.mxw-head{display:block}.mxw-sub{margin-top:10px}}
-@media(max-width:700px){.hero{padding:30px 0 38px}.hero-art{transform:none}.hero-proof{gap:10px;margin-top:17px;padding-top:13px}.hero-proof strong{font-size:16px}.hero-proof span{font-size:8px}.mxw-section{padding:42px 0}.mxw-inner{width:min(100% - 34px,620px)}.mxw-grid{grid-template-columns:1fr}.mxw-card{padding:18px}.work-filters{gap:6px;margin-bottom:18px}.work-filter{min-height:34px;padding:7px 11px;font-size:10px}.portfolio-grid.is-filtered{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr .95fr;align-items:start;gap:24px}.hero-art{margin-top:32px;transform:scale(1.02)}.mxw-head{display:block}.mxw-sub{margin-top:10px}}
+@media(max-width:700px){.hero{padding:30px 0 38px}.hero-art{margin-top:0;transform:none}.hero-proof{gap:10px;margin-top:17px;padding-top:13px}.hero-proof strong{font-size:16px}.hero-proof span{font-size:8px}.mxw-section{padding:42px 0}.mxw-inner{width:min(100% - 34px,620px)}.mxw-grid{grid-template-columns:1fr}.mxw-card{padding:18px}.work-filters{gap:6px;margin-bottom:18px}.work-filter{min-height:34px;padding:7px 11px;font-size:10px}.portfolio-grid.is-filtered{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}}
 </style>
   <link rel="stylesheet" href="assets/movex-footer.css">
   <link rel="stylesheet" href="assets/movex-header.css">
