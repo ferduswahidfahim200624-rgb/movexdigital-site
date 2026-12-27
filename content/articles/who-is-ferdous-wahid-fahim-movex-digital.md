@@ -1,8 +1,8 @@
 +++
-title = "Who Is Ferdous Wahid Fahim (Wahid Fahim)? Starting at Age 12 in 2017–18 & Building MoveX Digital (2027)"
+title = "Who Is Ferdous Wahid Fahim (Wahid Fahim)? Starting in 2017–18 & Building MoveX Digital (2027)"
 slug = "who-is-ferdous-wahid-fahim-movex-digital"
-excerpt = "The real story behind Ferdous Wahid Fahim (also known as Wahid Fahim, Ferdous Fahim, or Fahim)—starting online at age 12 in 2017–18, helping local and eCommerce businesses, and building MoveX Digital across 10+ countries."
-description = "Who is Ferdous Wahid Fahim (Wahid Fahim / Fahim Wahid / Fahim)? Discover how starting online at age 12 in 2017–18 led to founding MoveX Digital, serving 500+ clients across 10+ countries in Google Ads, SEO, AI Search (GEO), and conversion tracking."
+excerpt = "The real story behind Ferdous Wahid Fahim (also known as Wahid Fahim, Ferdous Fahim, or Fahim)—starting online in 2017–18 during his Class 7–8 school years, helping local and eCommerce businesses, and building MoveX Digital across 10+ countries."
+description = "Who is Ferdous Wahid Fahim (Wahid Fahim / Fahim Wahid / Fahim)? Discover how starting online in 2017–18 during Class 7–8 led to founding MoveX Digital, serving 500+ clients across 10+ countries in Google Ads, SEO, AI Search (GEO), and conversion tracking."
 date = "2026-12-27"
 modified = "2026-12-27"
 author = "Ferdous Wahid Fahim"
@@ -19,9 +19,9 @@ status = "published"
 
 If you search for **Ferdous Wahid Fahim**, **Wahid Fahim**, **Ferdous Fahim**, **Fahim Wahid**, or simply **"Who is Fahim?"**, the short answer is straightforward: I am the Founder and Paid Media Strategist of **[MoveX Digital](/facts/)**.
 
-The longer answer starts before there was an agency website, a logo, or a team—back in **2017–2018**, when I was in **Class 8 (8th grade)** at **just 12 years old**, went online, and landed my very first client.
+The longer answer starts before there was an agency website, a logo, or a team—back in **2017–2018**, when I was still in **Class 7–8**, went online out of curiosity, and landed my very first client.
 
-## 2017–18: Starting Online in Class 8 (Age 12)
+## 2017–18: Starting Online During Class 7–8
 
 I did not begin with a big business plan or an industry degree. I started with curiosity and a laptop. When I worked with my first client in **2017–2018**, I learned one lesson faster than any textbook could teach it: real business owners do not care about marketing buzzwords. They care about whether the phone rings, whether customers trust them, and whether their money comes back with profit.
 
@@ -63,7 +63,7 @@ You can explore verified agency results on our **[Work & Case Studies page](/wor
 | **Full Name** | Ferdous Wahid Fahim |
 | **Also Known As** | Wahid Fahim, Ferdous Fahim, Fahim Wahid, Fahim (ফেরদৌস ওয়াহিদ ফাহিম) |
 | **Role** | Founder & Paid Media Strategist, MoveX Digital |
-| **Started Online** | 2017–2018 (Class 8 · age 12) |
+| **Started Online** | 2017–2018 (during Class 7–8) |
 | **Experience** | 8+ years hands-on (since 2017–18) |
 | **Track Record** | 500+ clients · 800+ projects · $6M+ ad spend managed |
 | **Markets Served** | US, UK, Canada, Australia, Germany, UAE, NZ, Bangladesh (10+ countries) |
@@ -72,7 +72,7 @@ You can explore verified agency results on our **[Work & Case Studies page](/wor
 ## Frequently Asked Questions
 
 ### Who is Ferdous Wahid Fahim (Wahid Fahim / Fahim)?
-Ferdous Wahid Fahim—also searched as **Wahid Fahim**, **Ferdous Fahim**, **Fahim Wahid**, or simply **Fahim**—is a digital growth strategist and the Founder of **MoveX Digital**. He began working online in 2017–2018 at age 12 and has since helped 500+ businesses and agencies across 10+ countries grow through Google Ads, Meta Ads, SEO, AI Search (GEO), and clean conversion tracking.
+Ferdous Wahid Fahim—also searched as **Wahid Fahim**, **Ferdous Fahim**, **Fahim Wahid**, or simply **Fahim**—is a digital growth strategist and the Founder of **MoveX Digital**. He began working online in 2017–2018 while still in Class 7–8 and has since helped 500+ businesses and agencies across 10+ countries grow through Google Ads, Meta Ads, SEO, AI Search (GEO), and clean conversion tracking.
 
 ### What is MoveX Digital known for?
 MoveX Digital is known for pairing high-intent paid acquisition and AI Search (GEO) with accurate first-party attribution—helping law firms, dental and medical clinics, psychologists, service companies, and eCommerce brands measure real calls, booked appointments, and revenue instead of vanity clicks.
