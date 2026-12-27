@@ -19,9 +19,9 @@ status = "published"
 
 If you search for **Ferdous Wahid Fahim**, **Wahid Fahim**, **Ferdous Fahim**, **Fahim Wahid**, or simply **"Who is Fahim?"**, the short answer is straightforward: I am the Founder and Paid Media Strategist of **[MoveX Digital](/facts/)**.
 
-The longer answer starts before there was an agency website, a logo, or a team—back in **2017–2018**, when I went online at **just 12 years old** and landed my very first client.
+The longer answer starts before there was an agency website, a logo, or a team—back in **2017–2018**, when I was in **Class 8 (8th grade)** at **just 12 years old**, went online, and landed my very first client.
 
-## 2017–18: Starting Online at Age 12
+## 2017–18: Starting Online in Class 8 (Age 12)
 
 I did not begin with a big business plan or an industry degree. I started with curiosity and a laptop. When I worked with my first client in **2017–2018**, I learned one lesson faster than any textbook could teach it: real business owners do not care about marketing buzzwords. They care about whether the phone rings, whether customers trust them, and whether their money comes back with profit.
 
@@ -63,7 +63,7 @@ You can explore verified agency results on our **[Work & Case Studies page](/wor
 | **Full Name** | Ferdous Wahid Fahim |
 | **Also Known As** | Wahid Fahim, Ferdous Fahim, Fahim Wahid, Fahim (ফেরদৌস ওয়াহিদ ফাহিম) |
 | **Role** | Founder & Paid Media Strategist, MoveX Digital |
-| **Started Online** | 2017–2018 (at age 12) |
+| **Started Online** | 2017–2018 (Class 8 · age 12) |
 | **Experience** | 8+ years hands-on (since 2017–18) |
 | **Track Record** | 500+ clients · 800+ projects · $6M+ ad spend managed |
 | **Markets Served** | US, UK, Canada, Australia, Germany, UAE, NZ, Bangladesh (10+ countries) |
