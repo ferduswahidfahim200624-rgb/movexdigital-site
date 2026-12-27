@@ -763,6 +763,16 @@ PROFILES_STRIP_ITEMS = [
         '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2.2L4.2 3.2C3.6 3.3 3.2 3.8 3.2 4.4V12.2C3.2 17.1 7.1 20.5 12 22V2.2Z" fill="#CFA344"/><path d="M12 2.2L19.8 3.2C20.4 3.3 20.8 3.8 20.8 4.4V12.2C20.8 17.1 16.9 20.5 12 22V2.2Z" fill="#B38628"/><path d="M12 7.2L13.45 10.14L16.7 10.61L14.35 12.9L14.9 16.14L12 14.61L9.1 16.14L9.65 12.9L7.3 10.61L10.55 10.14L12 7.2Z" fill="#ffffff"/></svg>',
     ),
     (
+        "DesignRush",
+        "Agency Profile",
+        "https://www.designrush.com/agency/profile/movex-digital",
+        "#1D4ED8",
+        "rgba(29,78,216,0.22)",
+        "rgba(29,78,216,0.12)",
+        "#0B2545",
+        '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 5h6.5a6.5 6.5 0 0 1 0 13H5V5zm3.2 3v7h3.3a3.5 3.5 0 0 0 0-7H8.2z" fill="#ffffff"/><path d="M16.5 14.5L20 18l-1.8 1.8-3.5-3.5 1.8-1.8z" fill="#38BDF8"/></svg>',
+    ),
+    (
         "Dribbble",
         "Design Portfolio",
         "https://dribbble.com/movexdigital",
@@ -857,7 +867,7 @@ def inject_profiles_strip(filename: str, content: str) -> str:
         section_html = (
             '<section class="mxp-section" data-movex-profiles-strip="1" aria-labelledby="mxp-title">'
             '<div class="mxp-head">'
-            '<span class="mxp-eyebrow"><span class="mxp-live" aria-hidden="true"></span>VERIFIED ACROSS 8 OFFICIAL PLATFORMS</span>'
+            '<span class="mxp-eyebrow"><span class="mxp-live" aria-hidden="true"></span>VERIFIED ACROSS 9 OFFICIAL PLATFORMS</span>'
             '<h2 id="mxp-title">Trusted Directories, Social Channels &amp; Publications</h2>'
             "</div>"
             '<div class="mxp-marquee"><div class="mxp-track">'
@@ -904,9 +914,9 @@ def inject_profiles_strip(filename: str, content: str) -> str:
             '<div class="mxpa-wrap">'
             '<div class="mxpa-left">'
             '<span class="mxpa-eyebrow">OFFICIAL ENTITY FOOTPRINT</span>'
-            '<h2 id="mxpa-title">Verify MoveX Digital Across 8 Official Platforms</h2>'
+            '<h2 id="mxpa-title">Verify MoveX Digital Across 9 Official Platforms</h2>'
             '<p class="mxpa-copy">Every listing, design portfolio, and technical publication below is directly maintained by Founder Ferdous Wahid Fahim and the MoveX Digital team.</p>'
-            '<div class="mxpa-trust">✓ 8 Verified Channels · Direct Organization Schema</div>'
+            '<div class="mxpa-trust">✓ 9 Verified Channels · Direct Organization Schema</div>'
             "</div>"
             f'<div class="mxpa-grid">{tiles_html}</div>'
             "</div>"
@@ -1542,6 +1552,12 @@ def build() -> None:
                 content = content.replace(
                     "<h2>Ferdous Wahid Fahim</h2>",
                     '<h2><a href="/ferdous-wahid-fahim/" style="color:inherit;text-decoration:none">Ferdous Wahid Fahim ↗</a></h2>',
+                    1,
+                )
+            if page.parent.name == "about-us" and page.name == "index.html" and "<h2>Tanvir Ahmed Roni</h2>" in content:
+                content = content.replace(
+                    "<h2>Tanvir Ahmed Roni</h2>",
+                    '<h2><a href="/tanvir-ahmed-roni/" style="color:inherit;text-decoration:none">Tanvir Ahmed Roni ↗</a></h2>',
                     1,
                 )
             content = ensure_organization_schema(content, is_homepage=(page == DIST / "index.html"))
