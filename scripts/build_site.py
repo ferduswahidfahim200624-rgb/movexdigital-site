@@ -705,6 +705,63 @@ def inject_guides_hub(filename: str, content: str, posts: list[dict]) -> str:
     return content
 
 
+TIER1_INDUSTRIES_CSS = (
+    '<style data-movex-tier1-css="1">'
+    ".mx-tier1-bar{margin-top:32px;padding-top:26px;border-top:1px solid #dbe4de}"
+    ".mx-tier1-kicker{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#0f6c39;margin-bottom:14px}"
+    ".mx-tier1-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}"
+    ".mx-tier1-card{display:flex;flex-direction:column;padding:18px 20px;background:#ffffff;border:1px solid #dbe4de;border-radius:16px;text-decoration:none;color:#07152d;box-shadow:0 6px 18px rgba(7,21,45,.04);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}"
+    ".mx-tier1-card:hover,.mx-tier1-card:focus-visible{transform:translateY(-2px);border-color:#0f6c39;box-shadow:0 12px 24px rgba(7,21,45,.08);outline:2px solid #0f6c39;outline-offset:2px}"
+    ".mx-tier1-tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0f6c39;margin-bottom:6px}"
+    ".mx-tier1-card h3{margin:0 0 6px;font-size:17px;line-height:1.3;letter-spacing:-.02em;color:#07152d}"
+    ".mx-tier1-card p{margin:0;font-size:13.5px;line-height:1.5;color:#334155}"
+    "@media(max-width:780px){.mx-tier1-grid{grid-template-columns:1fr}}"
+    "</style>"
+)
+
+
+def inject_tier1_links(filename: str, content: str) -> str:
+    if 'data-movex-tier1-links="1"' in content:
+        return content
+    if filename == "index.html":
+        bar_html = (
+            '<div class="mx-tier1-bar" data-movex-tier1-links="1">'
+            '<span class="mx-tier1-kicker">Dedicated Tier-1 Industry Solutions</span>'
+            '<div class="mx-tier1-grid">'
+            '<a class="mx-tier1-card" href="/law-firm-marketing/"><span class="mx-tier1-tag">Legal PPC &amp; SEO</span><h3>Law Firms &amp; Attorneys ↗</h3><p>High-intent Google Ads, intake call tracking &amp; signed-case attribution.</p></a>'
+            '<a class="mx-tier1-card" href="/dental-clinic-marketing/"><span class="mx-tier1-tag">Dental &amp; Implant Growth</span><h3>Dentists &amp; Implant Clinics ↗</h3><p>All-on-4, implant &amp; cosmetic patient booking with Map Pack SEO.</p></a>'
+            '<a class="mx-tier1-card" href="/healthcare-clinic-marketing/"><span class="mx-tier1-tag">Healthcare &amp; AI Search</span><h3>Medical Clinics &amp; Psychologists ↗</h3><p>Policy-safe patient acquisition, HIPAA-conscious sGTM &amp; AI citations.</p></a>'
+            '</div></div>'
+        )
+        if "data-movex-tier1-css" not in content:
+            head_close = re.search(r"</head\s*>", content, re.I)
+            if head_close:
+                content = content[:head_close.start()] + TIER1_INDUSTRIES_CSS + "\n" + content[head_close.start():]
+        guides_marker = 'data-movex-guides-hub="1"'
+        if guides_marker in content:
+            hub_start = content.index(guides_marker)
+            hub_end = content.find("</div></section>", hub_start)
+            if hub_end != -1:
+                return content[:hub_end] + bar_html + content[hub_end:]
+        main_close = re.search(r"</main\s*>", content, re.I)
+        if main_close:
+            fallback_sec = '<section class="mx-guides-hub" aria-label="Industry solutions"><div class="mx-guides-wrap">' + bar_html + '</div></section>'
+            return content[:main_close.start()] + "\n" + fallback_sec + "\n" + content[main_close.start():]
+        return content
+    if filename == "services.html":
+        spec_cards = (
+            '<a href="/law-firm-marketing/" data-movex-tier1-links="1"><b>Law Firms &amp; Attorneys ↗</b><small>Legal Google Ads, intake &amp; signed-case attribution</small></a>'
+            '<a href="/dental-clinic-marketing/"><b>Dentists &amp; Implant Clinics ↗</b><small>Implant &amp; cosmetic patient acquisition &amp; Map Pack</small></a>'
+            '<a href="/healthcare-clinic-marketing/"><b>Medical Clinics &amp; Psychologists ↗</b><small>Policy-safe Google Ads, sGTM &amp; AI Search visibility</small></a>'
+        )
+        spec_marker = '<div class="specialist-grid">'
+        if spec_marker in content:
+            grid_start = content.index(spec_marker)
+            grid_end = content.find("</div></div></section>", grid_start)
+            if grid_end != -1:
+                return content[:grid_end] + spec_cards + content[grid_end:]
+    return content
+
 PROFILES_STRIP_CSS = (
     '<style data-movex-profiles-css="1">'
     ".mxp-section,.mxp-section *{box-sizing:border-box}"
@@ -1428,6 +1485,7 @@ def build() -> None:
         )
         content = add_service_enquiries(page.name, content)
         content = inject_guides_hub(page.name, content, posts)
+        content = inject_tier1_links(page.name, content)
         content = inject_profiles_strip(page.name, content)
         content = inject_work_case_studies(page.name, content)
         content = rewrite_pretty_urls(content)
