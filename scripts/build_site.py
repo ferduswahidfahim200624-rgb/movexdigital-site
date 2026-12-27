@@ -1337,9 +1337,14 @@ def ensure_organization_schema(content: str, is_homepage: bool = False) -> str:
             "@context": "https://schema.org",
             "@type": "Organization",
             "name": "MoveX Digital",
+            "description": "Performance marketing, Google Ads, Meta Ads, Technical SEO, AI Search (GEO), Web Design, and Server-Side GTM tracking agency helping law firms, dental & medical clinics, and growth brands acquire customers across 10+ countries.",
             "url": ORIGIN,
             "logo": urljoin(ORIGIN, "assets/movex-digital-logo.webp"),
+            "foundingDate": "2017",
             "email": "fahim@movexagency.com",
+            "telephone": "+8801521724734",
+            "priceRange": "$1,000+",
+            "areaServed": ["United States", "United Kingdom", "Canada", "Australia", "Germany", "United Arab Emirates", "New Zealand", "Bangladesh"],
             "founder": {
                 "@type": "Person",
                 "name": "Ferdous Wahid Fahim",
@@ -1485,6 +1490,12 @@ def build() -> None:
         canonical_footer = canonical_footer.replace(
             '<a href="/about-us/">About Us</a>',
             '<a href="/about-us/">About Us</a><a href="/ferdous-wahid-fahim/">Founder</a>',
+            1,
+        )
+    if '<a href="/ferdous-wahid-fahim/">Founder</a>' in canonical_footer and '<a href="/facts/">Facts</a>' not in canonical_footer:
+        canonical_footer = canonical_footer.replace(
+            '<a href="/ferdous-wahid-fahim/">Founder</a>',
+            '<a href="/ferdous-wahid-fahim/">Founder</a><a href="/facts/">Facts</a>',
             1,
         )
     inline_css = optimize_dist_assets(DIST / "assets")
