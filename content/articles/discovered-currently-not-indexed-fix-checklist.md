@@ -1,10 +1,10 @@
 +++
-title = "How to Fix 'Discovered – Currently Not Indexed' in Google Search Console"
+title = "How to Fix \"Discovered – Currently Not Indexed\" in GSC (2027 Checklist)"
 slug = "discovered-currently-not-indexed-fix-checklist"
 author = "Tariq — Technical SEO Specialist"
 date = "2026-11-27"
-modified = "2026-11-27"
-description = "A practical 4-step triage checklist to diagnose and fix 'Discovered – currently not indexed' pages in Google Search Console for service and small business websites."
+modified = "2026-12-27"
+description = "Stuck on Discovered – currently not indexed in Google Search Console? Use this step-by-step fix checklist to diagnose crawl budget, sitemaps & internal links fast."
 excerpt = "Learn why Google discovers URLs without crawling them, how to separate priority pages from junk URLs, and how internal links and content upgrades unlock indexation."
 category = "Technical SEO & Indexation"
 topic = "search"
