@@ -1267,6 +1267,7 @@ OFFICIAL_SAME_AS = [
     "https://www.linkedin.com/company/movexagency/",
     "https://clutch.co/profile/movex-digital-0",
     "https://www.goodfirms.co/company/movex-digital",
+    "https://www.designrush.com/agency/profile/movex-digital",
     "https://dribbble.com/movexdigital",
     "https://www.facebook.com/movexdigital/",
     "https://www.instagram.com/movexdigital.co/",
