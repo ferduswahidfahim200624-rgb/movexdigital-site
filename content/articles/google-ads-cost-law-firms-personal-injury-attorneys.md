@@ -1,10 +1,10 @@
 +++
-title = "Google Ads Cost for Law Firms & Personal Injury Attorneys (2026 CPC & Budget Guide)"
+title = "Google Ads Cost for Law Firms & PI Attorneys (2027 CPC & Budget Guide)"
 slug = "google-ads-cost-law-firms-personal-injury-attorneys"
 excerpt = "What law firms actually pay for Google Ads in 2026—from $15 family law clicks to $180+ personal injury CPCs, realistic monthly budgets, and how to lower cost per signed case."
-description = "Realistic 2026 Google Ads cost benchmarks for law firms across Personal Injury, Family Law, Immigration, and Criminal Defense. Includes CPC ranges, monthly budget math, and call-tracking essentials."
+description = "Real Google Ads CPC benchmarks, LSA cost-per-lead math & monthly budget ranges for personal injury, family & immigration law firms—plus how to cut wasted clicks."
 date = "2026-12-14"
-modified = "2026-12-14"
+modified = "2026-12-27"
 author = "Ferdous Wahid Fahim"
 author_role = "Founder & Paid Media Strategist"
 category = "Google Ads & Legal Lead Gen"
