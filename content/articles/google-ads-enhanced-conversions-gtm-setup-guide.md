@@ -1,10 +1,10 @@
 +++
-title = "Google Ads Enhanced Conversions Setup in GTM (2026 Step-by-Step Guide)"
+title = "Google Ads Enhanced Conversions Setup in GTM (2027 Step-by-Step Guide)"
 slug = "google-ads-enhanced-conversions-gtm-setup-guide"
 author = "Ferdous Wahid Fahim — Founder & Paid Media Strategist"
 date = "2026-12-08"
-modified = "2026-12-08"
-description = "Configure Google Ads Enhanced Conversions in Google Tag Manager without breaking hashing or consent. Includes dataLayer code, Network tab QA, and diagnostics fixes."
+modified = "2026-12-27"
+description = "Fix lost attribution fast: set up Google Ads Enhanced Conversions in GTM with SHA-256 dataLayer variables, DevTools QA & zero duplicate conversions."
 excerpt = "Recover 5%–18% of unattributed conversions by passing clean email and E.164 phone data through GTM's User-Provided Data variable and verifying the live em= SHA-256 hash."
 category = "Analytics & Conversion Tracking"
 topic = "tracking"
