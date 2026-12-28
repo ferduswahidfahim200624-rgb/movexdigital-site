@@ -166,12 +166,15 @@ h1 em{font-style:normal;color:var(--green)}
 .faq-item h3{margin:0 0 8px;color:var(--navy);font-size:16.5px}
 .faq-item p{margin:0;color:var(--slate);font-size:14px;line-height:1.65}
 .cta-band{padding:20px 0 72px}
-.cta-box{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:36px 40px;border-radius:22px;background:linear-gradient(120deg,#07182f 0%,#0b2b4c 60%,#0a4f2c 100%);color:#fff}
-.cta-box h2{margin:0 0 8px;font-size:clamp(24px,3vw,34px);letter-spacing:-.03em}
-.cta-box p{margin:0;color:#dbe7f0;font-size:15px;max-width:620px}
-.cta-box a{padding:14px 24px;border-radius:999px;background:#fff;color:var(--green-dark);font-size:13.5px;font-weight:850;white-space:nowrap}
+.cta-box{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:34px 40px;border-radius:22px;background:linear-gradient(120deg,#07182f 0%,#0b2b4c 60%,#0a4f2c 100%);color:#fff}
+.cta-lead{display:flex;align-items:center;gap:24px;min-width:0}
+.cta-avatar{width:108px;height:108px;flex:0 0 108px;border-radius:20px;overflow:hidden;border:2.5px solid rgba(255,255,255,.3);background:linear-gradient(145deg,#07182f,#0e3a28);box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.cta-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.cta-box h2{margin:0 0 8px;font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;line-height:1.12}
+.cta-box p{margin:0;color:#dbe7f0;font-size:15px;max-width:600px}
+.cta-box a{padding:14px 24px;border-radius:999px;background:#fff;color:var(--green-dark);font-size:13.5px;font-weight:850;white-space:nowrap;flex:0 0 auto}
 @media(max-width:960px){.f-hero-grid{grid-template-columns:1fr}.f-stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){.header{height:80px!important}.header-row{width:calc(100% - 28px)!important;height:60px!important;padding:0 12px}.toggle{display:block;width:40px;height:40px;border:1px solid #e3eae5;border-radius:11px;background:#f7f9f7;color:#10223d;font-size:18px}.nav{position:absolute;display:none;top:74px;left:14px;right:14px;padding:14px 18px;border:1px solid #e3eae5;border-radius:14px;background:#fff;flex-direction:column;align-items:stretch}.nav.open{display:flex}.tier-grid,.quote-grid,.faq-list{grid-template-columns:1fr}.cta-box{flex-direction:column;align-items:flex-start;padding:28px 24px}}
+@media(max-width:700px){.header{height:80px!important}.header-row{width:calc(100% - 28px)!important;height:60px!important;padding:0 12px}.toggle{display:block;width:40px;height:40px;border:1px solid #e3eae5;border-radius:11px;background:#f7f9f7;color:#10223d;font-size:18px}.nav{position:absolute;display:none;top:74px;left:14px;right:14px;padding:14px 18px;border:1px solid #e3eae5;border-radius:14px;background:#fff;flex-direction:column;align-items:stretch}.nav.open{display:flex}.tier-grid,.quote-grid,.faq-list{grid-template-columns:1fr}.cta-box{flex-direction:column;align-items:flex-start;padding:28px 24px}.cta-lead{flex-direction:column;align-items:flex-start;gap:16px}.cta-avatar{width:84px;height:84px;flex-basis:84px}}
 </style>
 <link rel="preload" as="style" href="/assets/movex-footer.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/movex-footer.css"></noscript>
 <link rel="stylesheet" href="/assets/movex-header.css">
@@ -343,9 +346,14 @@ h1 em{font-style:normal;color:var(--green)}
 <section class="cta-band">
   <div class="shell">
     <div class="cta-box">
-      <div>
-        <h2>Google Ads spending, but unsure what’s actually converting?</h2>
-        <p>Send us your current setup through MoveX Digital and our founding team will show you what to audit first—tracking, search terms, or conversion quality.</p>
+      <div class="cta-lead">
+        <div class="cta-avatar">
+          <img src="/assets/team/tanvir-ahmed-roni.webp" alt="Tanvir Ahmed Roni — Co-Founder, MoveX Digital" width="108" height="108" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <h2>Google Ads spending, but unsure what’s actually converting?</h2>
+          <p>Send us your current setup through MoveX Digital and our founding team will show you what to audit first—tracking, search terms, or conversion quality.</p>
+        </div>
       </div>
       <a href="/#contact">Request a Free Audit ↗</a>
     </div>
