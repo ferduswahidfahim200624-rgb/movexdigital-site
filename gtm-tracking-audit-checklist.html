@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://movexagency.com/gtm-tracking-audit-checklist/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Is Your Conversion Tracking Leaking Ad Spend? | Free Check">
-<meta property="og:description" content="A simple, clean 24-point check across GA4, Google Ads, Server-Side GTM, and Meta CAPI.">
+<meta property="og:description" content="A clean, studio-crafted 24-point check across GA4, Google Ads, Server-Side GTM, and Meta CAPI.">
 <meta property="og:url" content="https://movexagency.com/gtm-tracking-audit-checklist/">
 <link rel="icon" type="image/png" href="/assets/movex-digital-logo.webp">
 <script type="application/ld+json">
@@ -59,148 +59,266 @@
 </script>
 <style>
 :root{
-  --bg:#f8faf9;--card:#ffffff;--line:#e6ebe8;--line-hover:#b8d4c2;
-  --navy:#0b192c;--text:#1e293b;--muted:#526071;--subtle:#64748b;
-  --green:#007a29;--green-hover:#006321;--green-soft:#ecf7ef;--crit:#c2410c;
-  --radius:14px;
+  --bg:#f6f8f7;--surface:#ffffff;--surface-soft:#f9fbfa;
+  --border:#e4eae6;--border-strong:#ced8d2;
+  --navy:#07182f;--ink:#111f33;--muted:#4d5e70;--subtle:#64748b;
+  --green:#008a2e;--green-dark:#006923;--green-soft:#e8f6ec;--green-glow:rgba(0,138,46,.14);
+  --amber:#d97706;--orange:#ff4b0b;--crit:#c2410c;--crit-soft:#fff4ed;
+  --shadow-card:0 1px 2px rgba(7,24,47,.04),0 6px 20px rgba(7,24,47,.035);
+  --shadow-hover:0 2px 6px rgba(7,24,47,.05),0 14px 28px rgba(7,24,47,.06);
+  --shadow-dock:0 18px 46px rgba(7,24,47,.26),0 2px 8px rgba(7,24,47,.12);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{
+  margin:0;color:var(--ink);background:var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 420px at 50% -60px, rgba(0,138,46,.09), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(7,24,47,.045) 1px, transparent 0);
+  background-size:100% 100%, 26px 26px;
+  font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",Inter,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 :is(button,a):focus-visible{outline:2px solid var(--green);outline-offset:2px}
 
-/* Minimal calm header */
-.top{height:64px;display:flex;align-items:center;justify-content:space-between;max-width:860px;margin:0 auto;padding:0 24px}
-.brand img{height:28px;width:auto;display:block}
-.back-link{font-size:13.5px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:8px;transition:.15s}
-.back-link:hover{background:#edf2ef;color:var(--navy)}
+/* Signature 2px MoveX brand hairline */
+.brand-line{height:3px;width:100%;background:linear-gradient(90deg,#008a2e 0%,#00a843 45%,#ffa900 78%,#ff4b0b 100%)}
 
-/* Single calm column */
-.wrap{max-width:760px;margin:0 auto;padding:34px 24px 120px}
+/* Minimal refined navbar */
+.nav-wrap{position:sticky;top:0;z-index:35;background:rgba(246,248,247,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(228,234,230,.85)}
+.top{height:64px;max-width:860px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand img{height:26px;width:auto;display:block}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-link{font-size:13.5px;font-weight:600;color:var(--muted);padding:7px 12px;border-radius:999px;transition:.15s}
+.nav-link:hover{color:var(--navy);background:rgba(7,24,47,.05)}
+.nav-pill{font-size:13px;font-weight:700;color:#fff;background:var(--navy);padding:8px 15px;border-radius:999px;transition:.15s}
+.nav-pill:hover{background:#0e2a4f;transform:translateY(-1px)}
 
-.hero{text-align:center;margin-bottom:36px}
-.eyebrow{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--green-soft);color:var(--green);font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:14px}
-.hero h1{margin:0 0 12px;font-size:clamp(30px,4.5vw,44px);line-height:1.12;letter-spacing:-.03em;color:var(--navy);font-weight:800}
-.hero p{margin:0 auto;max-width:540px;color:var(--muted);font-size:16.5px;line-height:1.6}
+/* Main Calm Column */
+.wrap{max-width:780px;margin:0 auto;padding:52px 24px 132px}
 
-/* Simple Progress Card */
-.progress-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:22px;box-shadow:0 2px 10px rgba(11,25,44,.03)}
-.prog-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
-.prog-score{font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.prog-score span{font-size:14px;font-weight:600;color:var(--muted);margin-left:8px;letter-spacing:0}
-.prog-status{font-size:13.5px;font-weight:700;color:var(--green)}
-.prog-track{height:8px;background:#e8eeea;border-radius:999px;overflow:hidden}
-.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#008a2e,#22c55e);border-radius:999px;transition:width .25s ease}
+/* Hero */
+.hero{text-align:center;margin-bottom:40px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;
+  background:#fff;border:1px solid #d5e6da;color:var(--green-dark);
+  font-size:12px;font-weight:700;letter-spacing:.01em;
+  box-shadow:0 2px 10px rgba(0,138,46,.07);
+  margin-bottom:18px;
+}
+.pulse{width:7px;height:7px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.45);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}70%{box-shadow:0 0 0 7px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.hero h1{
+  margin:0 0 14px;
+  font-size:clamp(34px,5.2vw,52px);
+  line-height:1.06;letter-spacing:-.04em;font-weight:850;color:var(--navy);
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(120deg,#006e24 0%,#00a843 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{margin:0 auto;max-width:560px;font-size:17px;line-height:1.62;color:var(--muted)}
+.trust-strip{
+  display:inline-flex;flex-wrap:wrap;justify-content:center;gap:18px;
+  margin-top:20px;font-size:12.5px;font-weight:600;color:var(--subtle);
+}
+.trust-strip span{display:inline-flex;align-items:center;gap:6px}
+.trust-strip i{font-style:normal;color:var(--green);font-weight:900}
 
-/* Calm underline tabs */
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid #f0f4f1}
-.tab{border:0;background:transparent;padding:8px 14px;min-height:38px;border-radius:999px;font-size:13.5px;font-weight:650;color:var(--muted);cursor:pointer;transition:.15s}
+/* Studio Progress Card */
+.hub{
+  background:var(--surface);border:1px solid var(--border);border-radius:22px;
+  padding:22px 24px 18px;margin-bottom:22px;
+  box-shadow:var(--shadow-card);
+}
+.hub-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.score-cluster{display:flex;align-items:center;gap:14px}
+.mini-ring{
+  width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:conic-gradient(var(--ring-color,#008a2e) calc(var(--pct,0)*1%),#e8eeea 0);
+  transition:background .25s;
+}
+.mini-ring-in{
+  width:40px;height:40px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;font-size:13px;font-weight:850;color:var(--navy);
+  font-variant-numeric:tabular-nums;
+}
+.score-copy b{display:block;font-size:21px;font-weight:850;color:var(--navy);letter-spacing:-.025em;line-height:1.15}
+.score-copy span{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.status-chip{
+  padding:6px 12px;border-radius:999px;font-size:12px;font-weight:750;
+  background:#f1f5f9;color:var(--muted);white-space:nowrap;border:1px solid #e2e8f0;
+}
+.status-chip.good{background:var(--green-soft);color:var(--green-dark);border-color:#b7e3c5}
+.status-chip.warn{background:#fff7ed;color:var(--crit);border-color:#fed7aa}
+.bar-track{height:7px;background:#edf2ee;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#16a34a);transition:width .3s cubic-bezier(.22,1,.36,1)}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid #f0f4f1}
+.tab{
+  border:1px solid transparent;background:transparent;padding:7px 13px;border-radius:999px;
+  font-size:13px;font-weight:650;color:var(--muted);cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:.15s;
+}
 .tab:hover{color:var(--navy);background:#f2f6f3}
-.tab.active{background:var(--navy);color:#fff}
+.tab.active{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(7,24,47,.16)}
+.tab small{font-size:11px;font-weight:700;opacity:.7;font-variant-numeric:tabular-nums}
 
-/* Airy Checklist Cards */
+/* Checklist Cards */
 .list{display:flex;flex-direction:column;gap:10px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;transition:border-color .15s,background .15s,box-shadow .15s}
-.item:hover{border-color:var(--line-hover);box-shadow:0 4px 12px rgba(11,25,44,.035)}
-.item.done{background:#f4faf6;border-color:#b6e0c3}
-.item-row{display:flex;align-items:flex-start;gap:14px;min-height:28px}
-.check-btn{width:24px;height:24px;margin-top:1px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;transition:.15s;padding:0}
-.item.done .check-btn{background:var(--green);border-color:var(--green);color:#fff}
-.check-btn svg{width:13px;height:13px;opacity:0;transition:opacity .12s}
-.item.done .check-btn svg{opacity:1}
+.item{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:16px 18px;box-shadow:var(--shadow-card);
+  transition:border-color .16s,box-shadow .16s,background .16s,transform .12s;
+}
+.item:hover{border-color:#bdd6c5;box-shadow:var(--shadow-hover);transform:translateY(-1px)}
+.item.done{background:linear-gradient(180deg,#f4fbf6 0%,#ffffff 100%);border-color:#b2dfc0}
+.item-row{display:flex;align-items:flex-start;gap:14px}
+.check-btn{
+  width:24px;height:24px;margin-top:1px;border-radius:50%;
+  border:2px solid #cbd5e1;background:#fff;
+  display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding:0;
+  transition:background .15s,border-color .15s,transform .15s;
+}
+.check-btn:hover{border-color:var(--green)}
+.item.done .check-btn{background:var(--green);border-color:var(--green);color:#fff;transform:scale(1.06)}
+.check-btn svg{width:13px;height:13px;opacity:0;transform:scale(.6);transition:.15s}
+.item.done .check-btn svg{opacity:1;transform:scale(1)}
 .item-text{flex:1 1 auto;min-width:0;cursor:pointer}
-.item-title{font-size:15.5px;font-weight:650;color:var(--navy);line-height:1.4}
-.item.done .item-title{color:var(--green)}
-.item-meta{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:12.5px;color:var(--subtle)}
-.crit-dot{display:inline-flex;align-items:center;gap:5px;color:var(--crit);font-weight:650}
-.crit-dot:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--crit)}
-.help-toggle{border:0;background:transparent;padding:4px 8px;font-size:12.5px;font-weight:650;color:var(--muted);cursor:pointer;border-radius:6px;white-space:nowrap;flex:0 0 auto}
-.help-toggle:hover{background:#f1f5f2;color:var(--navy)}
-.qa{display:none;margin:12px 0 2px 38px;padding:12px 14px;border-radius:10px;background:#f7faf8;color:var(--muted);font-size:13.5px;line-height:1.55}
-.qa code{background:#e6ece8;padding:1px 5px;border-radius:4px;font-size:12.5px;color:var(--navy)}
+.item-head{display:flex;align-items:baseline;gap:9px}
+.item-num{font:650 11.5px/1 Consolas,"SFMono-Regular",Menlo,monospace;color:#94a3b8;flex:0 0 auto}
+.item-title{font-size:15.5px;font-weight:650;color:var(--navy);line-height:1.38;letter-spacing:-.01em}
+.item.done .item-title{color:var(--green-dark)}
+.item-meta{display:flex;align-items:center;gap:10px;margin:6px 0 0 26px;font-size:12px;color:var(--subtle);font-weight:600}
+.dot-crit{display:inline-flex;align-items:center;gap:5px;color:var(--crit);background:var(--crit-soft);padding:1px 8px;border-radius:999px;font-weight:700}
+.dot-crit:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--crit)}
+.help-btn{
+  border:1px solid #e6ebe8;background:#f9fbfa;padding:6px 11px;border-radius:999px;
+  font-size:12px;font-weight:650;color:var(--muted);cursor:pointer;white-space:nowrap;flex:0 0 auto;transition:.14s;
+}
+.help-btn:hover{border-color:var(--border-strong);color:var(--navy);background:#fff}
+.item.open .help-btn{background:var(--navy);border-color:var(--navy);color:#fff}
+.qa{
+  display:none;margin:13px 0 2px 38px;padding:12px 15px;border-radius:11px;
+  background:#f7faf8;border:1px solid #e6eee9;border-left:3px solid var(--green);
+  color:var(--muted);font-size:13.5px;line-height:1.58;
+}
+.qa code{background:#e6ede8;padding:1px 6px;border-radius:5px;font-size:12px;color:var(--navy);font-family:Consolas,"SFMono-Regular",Menlo,monospace}
 .item.open .qa{display:block}
 
-/* Calm quiet footer links */
-.more-tools{margin-top:44px;padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.more-tools span{font-size:13.5px;color:var(--muted);font-weight:600}
-.more-links{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;font-weight:650;color:var(--green)}
-.more-links a:hover{text-decoration:underline;text-underline-offset:3px}
-.reset-link{border:0;background:transparent;color:var(--subtle);font-size:12.5px;font-weight:600;cursor:pointer;padding:6px 0;margin-top:14px;text-decoration:underline;text-underline-offset:3px}
-.reset-link:hover{color:var(--navy)}
+/* Calm quiet footer */
+.foot-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:42px;padding-top:26px;border-top:1px solid var(--border)}
+.foot-links{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;font-weight:650;color:var(--green-dark)}
+.foot-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.reset-btn{border:0;background:transparent;color:var(--subtle);font-size:12.5px;font-weight:600;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.reset-btn:hover{color:var(--navy)}
 
-/* Single clean sticky bottom action bar (CRO!) */
-.dock{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:min(712px,calc(100% - 28px));background:rgba(11,25,44,.95);backdrop-filter:blur(10px);color:#fff;border-radius:999px;padding:10px 12px 10px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 16px 40px rgba(11,25,44,.22);z-index:40}
-.dock-info{font-size:13.5px;font-weight:650;color:#e2e8f0;white-space:nowrap}
-.dock-info b{color:#fff;font-variant-numeric:tabular-nums}
+/* Floating Glass Action Dock */
+.dock{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  width:min(732px,calc(100% - 28px));
+  background:rgba(7,24,47,.92);backdrop-filter:blur(14px);
+  color:#fff;border-radius:999px;padding:9px 10px 9px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:var(--shadow-dock);z-index:45;
+}
+.dock-left{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#dbe4ee;font-weight:600;white-space:nowrap}
+.dock-badge{background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.4);color:#86efac;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
 .dock-btns{display:flex;align-items:center;gap:8px}
-.d-btn{height:40px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:750;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:.15s}
-.d-btn.copy{background:rgba(255,255,255,.14);color:#fff}
-.d-btn.copy:hover{background:rgba(255,255,255,.22)}
-.d-btn.cta{background:#16a34a;color:#fff}
-.d-btn.cta:hover{background:#15803d}
+.d-btn{height:40px;padding:0 17px;border-radius:999px;font-size:13px;font-weight:750;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:.15s}
+.d-btn.copy{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.12)}
+.d-btn.copy:hover{background:rgba(255,255,255,.2)}
+.d-btn.cta{background:linear-gradient(135deg,#00a843,#007a29);color:#fff;box-shadow:0 4px 14px rgba(0,138,46,.35)}
+.d-btn.cta:hover{filter:brightness(1.06);transform:translateY(-1px)}
 
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media(max-width:600px){
-  .wrap{padding:24px 16px 136px}
-  .progress-card{padding:18px}
-  .prog-top{flex-direction:column;gap:4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:640px){
+  .wrap{padding:32px 16px 142px}
+  .hub{padding:18px 18px 14px}
+  .hub-top{flex-direction:column;align-items:flex-start}
+  .item-meta{margin-left:0}
   .qa{margin-left:0}
-  .dock{border-radius:18px;padding:12px 14px;flex-direction:column;align-items:stretch;gap:10px;text-align:center}
+  .item-num{display:none}
+  .nav-link{display:none}
+  .dock{border-radius:20px;padding:12px 14px;flex-direction:column;align-items:stretch;gap:10px}
+  .dock-left{justify-content:center}
   .dock-btns{display:grid;grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
 <body>
-
-<header class="top">
-  <a class="brand" href="/" aria-label="MoveX Digital home"><img src="/assets/movex-digital-logo.webp" alt="MoveX Digital" width="110" height="31"></a>
-  <a class="back-link" href="/">← Back to site</a>
-</header>
+<div class="brand-line"></div>
+<div class="nav-wrap">
+  <header class="top">
+    <a class="brand" href="/" aria-label="MoveX Digital home"><img src="/assets/movex-digital-logo.webp" alt="MoveX Digital" width="110" height="31"></a>
+    <nav class="nav-right" aria-label="Quick navigation">
+      <a class="nav-link" href="/google-ads-roi-calculator/">ROI Calculator</a>
+      <a class="nav-link" href="/negative-keyword-library/">Negative Keywords</a>
+      <a class="nav-pill" href="/#contact">Free Audit ↗</a>
+    </nav>
+  </header>
+</div>
 
 <main class="wrap">
   <section class="hero">
-    <span class="eyebrow">Free 2-Minute Check · No signup needed</span>
-    <h1>Is your conversion tracking leaking ad spend?</h1>
-    <p>Check off what’s already working on your site. We’ll calculate your score and show which fixes matter most.</p>
+    <span class="eyebrow"><span class="pulse"></span>Free 2-Minute Check · No signup</span>
+    <h1>Is your tracking <em>leaking ad spend?</em></h1>
+    <p>Tick off what’s already working across GA4, Google Ads, Server-Side GTM, and Meta CAPI. We’ll surface what to fix first.</p>
+    <div class="trust-strip" aria-label="Tool highlights">
+      <span><i>✓</i> 24 expert checks</span>
+      <span><i>✓</i> Auto-saved privately</span>
+      <span><i>✓</i> Copyable summary</span>
+    </div>
   </section>
 
-  <section class="progress-card" aria-label="Audit progress">
-    <div class="prog-top">
-      <div class="prog-score" id="score-pct">0% <span id="score-count">0 of 24 checked</span></div>
-      <div class="prog-status" id="score-grade">Let’s get started</div>
+  <section class="hub" aria-label="Audit progress and filters">
+    <div class="hub-top">
+      <div class="score-cluster">
+        <div class="mini-ring" id="mini-ring" style="--pct:0;--ring-color:#008a2e">
+          <div class="mini-ring-in" id="ring-pct">0%</div>
+        </div>
+        <div class="score-copy">
+          <b id="score-grade">Ready to check</b>
+          <span id="score-count">0 of 24 items passed · 0/51 weighted pts</span>
+        </div>
+      </div>
+      <div class="status-chip warn" id="status-chip">8 critical open</div>
     </div>
-    <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-bar">
-      <div class="prog-fill" id="prog-fill"></div>
+    <div class="bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-bar">
+      <div class="bar-fill" id="prog-fill"></div>
     </div>
     <div class="tabs" role="tablist" aria-label="Filter by platform">
-      <button type="button" class="tab active" data-cat="all">All (24)</button>
-      <button type="button" class="tab" data-cat="ga4">GA4 &amp; GTM</button>
-      <button type="button" class="tab" data-cat="gads">Google Ads</button>
-      <button type="button" class="tab" data-cat="sgtm">Server-Side</button>
-      <button type="button" class="tab" data-cat="meta">Meta CAPI</button>
+      <button type="button" class="tab active" data-cat="all">All <small id="cnt-all">0/24</small></button>
+      <button type="button" class="tab" data-cat="ga4">GA4 &amp; GTM <small id="cnt-ga4">0/6</small></button>
+      <button type="button" class="tab" data-cat="gads">Google Ads <small id="cnt-gads">0/6</small></button>
+      <button type="button" class="tab" data-cat="sgtm">Server-Side <small id="cnt-sgtm">0/6</small></button>
+      <button type="button" class="tab" data-cat="meta">Meta CAPI <small id="cnt-meta">0/6</small></button>
     </div>
   </section>
 
   <div class="list" id="list" aria-live="polite"></div>
 
-  <div style="text-align:center">
-    <button type="button" class="reset-link" id="btn-reset">Reset checklist</button>
-  </div>
-
-  <section class="more-tools" aria-label="Related free tools">
-    <span>More free tools:</span>
-    <div class="more-links">
-      <a href="/google-ads-roi-calculator/">Google Ads ROI Calculator →</a>
-      <a href="/negative-keyword-library/">Negative Keyword Library →</a>
-      <a href="/insights/google-ads-enhanced-conversions-gtm-setup-guide/">Enhanced Conversions Guide →</a>
+  <footer class="foot-row">
+    <div class="foot-links">
+      <a href="/google-ads-roi-calculator/">ROI Calculator →</a>
+      <a href="/negative-keyword-library/">Negative Keywords →</a>
+      <a href="/insights/google-ads-enhanced-conversions-gtm-setup-guide/">Enhanced Conv. Guide →</a>
     </div>
-  </section>
+    <button type="button" class="reset-btn" id="btn-reset">Reset checklist</button>
+  </footer>
 </main>
 
-<div class="dock" aria-label="Quick actions">
-  <div class="dock-info">Score: <b id="dock-pct">0%</b> · <span id="dock-crit">8 critical open</span></div>
+<div class="dock" aria-label="Score and actions">
+  <div class="dock-left">
+    <span class="dock-badge" id="dock-pct">0%</span>
+    <span id="dock-crit">8 critical open</span>
+  </div>
   <div class="dock-btns">
     <button type="button" class="d-btn copy" id="btn-copy">Copy Summary</button>
     <a class="d-btn cta" href="/#contact">Get Free Fix Help ↗</a>
@@ -254,7 +372,7 @@ button{font-family:inherit}
   };
 
   const getGrade = (pct) => {
-    if (checked.size === 0) return "Let’s get started";
+    if (checked.size === 0) return "Ready to check";
     if (pct >= 90) return "Looking great!";
     if (pct >= 70) return "Almost solid";
     if (pct >= 40) return "Needs a few fixes";
@@ -267,8 +385,10 @@ button{font-family:inherit}
     const items = activeCat === "all" ? CHECKS : CHECKS.filter(c => c.cat === activeCat);
 
     items.forEach(item => {
+      const idx = String(CHECKS.indexOf(item) + 1).padStart(2, "0");
       const done = checked.has(item.id);
       const isOpen = openIds.has(item.id);
+
       const el = document.createElement("div");
       el.className = "item" + (done ? " done" : "") + (isOpen ? " open" : "");
 
@@ -280,7 +400,7 @@ button{font-family:inherit}
       btn.className = "check-btn";
       btn.setAttribute("aria-label", (done ? "Uncheck " : "Check ") + item.title);
       btn.setAttribute("aria-pressed", String(done));
-      btn.innerHTML = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3"/></svg>`;
+      btn.innerHTML = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3"/></svg>`;
 
       const toggleCheck = () => {
         checked.has(item.id) ? checked.delete(item.id) : checked.add(item.id);
@@ -292,13 +412,13 @@ button{font-family:inherit}
       const text = document.createElement("div");
       text.className = "item-text";
       text.addEventListener("click", toggleCheck);
-      const critTag = item.sev === "critical" ? `<span class="crit-dot">Critical</span>` : "";
-      text.innerHTML = `<div class="item-title">${item.title}</div><div class="item-meta">${critTag}<span>${CAT_LABELS[item.cat]}</span></div>`;
+      const critTag = item.sev === "critical" ? `<span class="dot-crit">Critical</span>` : "";
+      text.innerHTML = `<div class="item-head"><span class="item-num">${idx}</span><span class="item-title">${item.title}</span></div><div class="item-meta">${critTag}<span>${CAT_LABELS[item.cat]}</span><span>· ${WEIGHTS[item.sev]} pt</span></div>`;
 
       const help = document.createElement("button");
       help.type = "button";
-      help.className = "help-toggle";
-      help.textContent = isOpen ? "Hide guide" : "How to check";
+      help.className = "help-btn";
+      help.textContent = isOpen ? "Hide" : "How to check";
       help.addEventListener("click", (e) => {
         e.stopPropagation();
         openIds.has(item.id) ? openIds.delete(item.id) : openIds.add(item.id);
@@ -320,10 +440,30 @@ button{font-family:inherit}
     const pct = Math.round((gotW / totalW) * 100);
     const critOpen = CHECKS.filter(c => c.sev === "critical" && !checked.has(c.id)).length;
 
-    document.getElementById("score-pct").innerHTML = `${pct}% <span id="score-count">${checked.size} of ${CHECKS.length} checked</span>`;
+    const ring = document.getElementById("mini-ring");
+    ring.style.setProperty("--pct", pct);
+    ring.style.setProperty("--ring-color", pct >= 70 ? "#008a2e" : pct >= 40 ? "#d97706" : "#008a2e");
+    document.getElementById("ring-pct").textContent = pct + "%";
     document.getElementById("score-grade").textContent = getGrade(pct);
+    document.getElementById("score-count").textContent = `${checked.size} of ${CHECKS.length} items passed · ${gotW}/${totalW} weighted pts`;
     document.getElementById("prog-fill").style.width = pct + "%";
     document.getElementById("prog-bar").setAttribute("aria-valuenow", String(pct));
+
+    const chip = document.getElementById("status-chip");
+    if (critOpen === 0) {
+      chip.textContent = "All critical passed";
+      chip.className = "status-chip good";
+    } else {
+      chip.textContent = `${critOpen} critical open`;
+      chip.className = "status-chip warn";
+    }
+
+    document.getElementById("cnt-all").textContent = `${checked.size}/${CHECKS.length}`;
+    ["ga4","gads","sgtm","meta"].forEach(cat => {
+      const grp = CHECKS.filter(c => c.cat === cat);
+      document.getElementById("cnt-" + cat).textContent = `${grp.filter(c => checked.has(c.id)).length}/${grp.length}`;
+    });
+
     document.getElementById("dock-pct").textContent = pct + "%";
     document.getElementById("dock-crit").textContent = critOpen === 0 ? "All critical passed" : `${critOpen} critical open`;
   };
@@ -350,7 +490,7 @@ button{font-family:inherit}
     const pct = Math.round((gotW / totalW) * 100);
     const missingCrit = CHECKS.filter(c => c.sev === "critical" && !checked.has(c.id));
     const lines = [
-      `MoveX Conversion Tracking Score: ${pct}% (${checked.size}/${CHECKS.length} checked)`,
+      `MoveX Conversion Tracking Score: ${pct}% (${checked.size}/${CHECKS.length} passed)`,
       missingCrit.length ? `\nCritical fixes open:\n` + missingCrit.map(c => `- ${c.title}`).join("\n") : `\nAll Critical checks passed!`
     ];
     const text = lines.join("\n");
