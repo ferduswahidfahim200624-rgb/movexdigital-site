@@ -227,6 +227,36 @@ button,input{font-family:inherit}
 }
 .send-btn:hover{background:#007a29}
 
+.r-btn.pdf{background:var(--navy);border-color:var(--navy);color:#fff}
+.r-btn.pdf:hover{background:#0e2a4f}
+
+/* Branded Print / Save-as-PDF Executive Report */
+#pdf-report{display:none}
+@media print{
+  @page{size:A4;margin:18mm}
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important;background-image:none!important}
+  .topbar,.chat-shell{display:none!important}
+  #pdf-report{display:block!important;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+  .pr-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:2px solid #008a2e;margin-bottom:20px}
+  .pr-brand{display:flex;align-items:center;gap:10px}
+  .pr-brand img{width:28px;height:28px}
+  .pr-brand b{font-size:18px;color:#07182f}
+  .pr-brand span{display:block;font-size:12px;color:#475569}
+  .pr-date{font-size:12px;color:#475569;text-align:right}
+  .pr-score{display:flex;align-items:center;gap:20px;padding:18px 22px;border-radius:14px;background:#f4faf6;border:1px solid #b8e3c5;margin-bottom:20px}
+  .pr-pct{font-size:44px;font-weight:900;color:#006923;line-height:1}
+  .pr-score h2{margin:0 0 4px;font-size:20px;color:#07182f}
+  .pr-score p{margin:0;font-size:13px;color:#475569}
+  .pr-layers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+  .pr-lp{padding:12px;border:1px solid #e2e8e4;border-radius:10px;text-align:center}
+  .pr-lp span{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  .pr-lp b{display:block;font-size:18px;color:#07182f;margin-top:2px}
+  .pr-sec{margin-bottom:18px}
+  .pr-sec h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#07182f;border-bottom:1px solid #e2e8e4;padding-bottom:5px}
+  .pr-sec ul{margin:0;padding-left:18px;font-size:13px;line-height:1.65;color:#1e293b}
+  .pr-foot{margin-top:26px;padding-top:12px;border-top:1px solid #e2e8e4;font-size:11.5px;color:#64748b;display:flex;justify-content:space-between}
+}
+
 @media(max-width:600px){
   .tb-link{display:none}
   .chat-shell{padding:8px 10px 10px}
@@ -269,6 +299,9 @@ button,input{font-family:inherit}
     </form>
   </div>
 </main>
+
+<!-- Branded Printable / Save-as-PDF Report -->
+<section id="pdf-report" aria-hidden="true"></section>
 
 <script>
 (function(){
@@ -365,13 +398,22 @@ button,input{font-family:inherit}
     return { pct, yesCnt, missing, active };
   };
 
+  const getMilestoneLabel = (done, total) => {
+    if (!total) return "Step 1: Choose audit";
+    const ratio = done / total;
+    if (done >= total) return "Complete · Report ready";
+    if (ratio >= 0.75) return `Almost done! (${done}/${total})`;
+    if (ratio >= 0.5) return `Halfway there (${done}/${total})`;
+    return `Checking setup (${done}/${total})`;
+  };
+
   const updateHeader = () => {
     const { pct } = calcScore();
     document.getElementById("tb-score").textContent = Object.keys(responses).length ? `Score: ${pct}%` : "Ready";
     if (deck.length) {
       document.getElementById("prog-strip").classList.add("show");
       document.getElementById("prog-fill").style.width = Math.round((idx / deck.length) * 100) + "%";
-      document.getElementById("prog-lbl").textContent = `${Math.min(idx, deck.length)} / ${deck.length}`;
+      document.getElementById("prog-lbl").textContent = getMilestoneLabel(idx, deck.length);
     } else {
       document.getElementById("prog-strip").classList.remove("show");
     }
@@ -400,6 +442,9 @@ button,input{font-family:inherit}
   const askQuestion = () => {
     updateHeader();
     if (idx >= deck.length) { showResults(); return; }
+    if (deck.length >= 6 && idx === deck.length - 2) {
+      addBot(`<p><b>Almost done!</b> Just 2 quick checks left before your full score &amp; PDF report.</p>`);
+    }
     const item = deck[idx];
     const critBadge = item.sev === "critical" ? `<span class="tag crit">Critical · 3 pts</span>` : `<span class="tag">${item.sev} · ${WEIGHTS[item.sev]} pt</span>`;
     const row = addBot(
@@ -434,13 +479,43 @@ button,input{font-family:inherit}
     askQuestion();
   };
 
+  const populatePdfReport = (pct, grade, yesCnt, missing, active) => {
+    const today = new Date().toLocaleDateString("en-US", { year:"numeric", month:"long", day:"numeric" });
+    const passed = active.filter(c => responses[c.id] === "yes");
+    const layerHtml = ["ga4","gads","sgtm","meta"].map(cat => {
+      const grp = active.filter(c => c.cat === cat && responses[c.id] !== "skip");
+      if (!grp.length) return `<div class="pr-lp"><span>${CAT_LABELS[cat]}</span><b>—</b></div>`;
+      const p = Math.round((grp.filter(c => responses[c.id] === "yes").length / grp.length) * 100);
+      return `<div class="pr-lp"><span>${CAT_LABELS[cat]}</span><b>${p}%</b></div>`;
+    }).join("");
+    const fixList = missing.length
+      ? `<ul>` + missing.map(m => `<li><b>[${m.sev.toUpperCase()}]</b> ${m.title}</li>`).join("") + `</ul>`
+      : `<p style="font-size:13px;color:#006923">All applicable checks passed!</p>`;
+    const passList = passed.length
+      ? `<ul>` + passed.map(p => `<li>${p.title}</li>`).join("") + `</ul>`
+      : `<p style="font-size:13px;color:#64748b">No items marked confirmed yet.</p>`;
+
+    document.getElementById("pdf-report").innerHTML =
+      `<div class="pr-head">` +
+        `<div class="pr-brand"><img src="/assets/movex-x-mark-48.png" alt="MoveX" width="28" height="28"><div><b>MoveX Digital</b><span>Conversion Tracking Audit Report</span></div></div>` +
+        `<div class="pr-date">Generated: ${today}<br>movexagency.com</div>` +
+      `</div>` +
+      `<div class="pr-score"><div class="pr-pct">${pct}%</div><div><h2>${grade}</h2><p>${yesCnt} of ${active.length} checks confirmed · Weighted: Critical (3pt), High (2pt), Rec (1pt)</p></div></div>` +
+      `<div class="pr-layers">${layerHtml}</div>` +
+      `<div class="pr-sec"><h3>Priority Fixes Remaining (${missing.length})</h3>${fixList}</div>` +
+      `<div class="pr-sec"><h3>Confirmed Working (${passed.length})</h3>${passList}</div>` +
+      `<div class="pr-foot"><span>MoveX Digital · Google Ads, SEO, AI Search &amp; Tracking</span><span>fahim@movexagency.com · movexagency.com/#contact</span></div>`;
+  };
+
   const showResults = () => {
     document.getElementById("prog-fill").style.width = "100%";
-    document.getElementById("prog-lbl").textContent = "Done";
+    document.getElementById("prog-lbl").textContent = "Complete · Report ready";
     const { pct, yesCnt, missing, active } = calcScore();
     document.getElementById("tb-score").textContent = `Score: ${pct}%`;
     const grade = pct >= 90 ? "Enterprise Ready" : pct >= 70 ? "Tracking Solid" : pct >= 40 ? "Needs Cleanup" : "Critical Leaks Open";
     const rc = pct >= 70 ? "#008a2e" : pct >= 40 ? "#d97706" : "#c2410c";
+
+    populatePdfReport(pct, grade, yesCnt, missing, active);
 
     const layerHtml = ["ga4","gads","sgtm","meta"].map(cat => {
       const grp = active.filter(c => c.cat === cat && responses[c.id] !== "skip");
@@ -450,7 +525,7 @@ button,input{font-family:inherit}
     }).join("");
 
     const fixesHtml = missing.length
-      ? `<strong>Priority Fixes (${missing.length})</strong>` + missing.slice(0, 4).map(m => `<div>• ${m.title}</div>`).join("") + (missing.length > 4 ? `<div style="color:var(--muted);font-size:12px">+ ${missing.length - 4} more in copied summary</div>` : "")
+      ? `<strong>Priority Fixes (${missing.length})</strong>` + missing.slice(0, 4).map(m => `<div>• ${m.title}</div>`).join("") + (missing.length > 4 ? `<div style="color:var(--muted);font-size:12px">+ ${missing.length - 4} more in PDF / copied summary</div>` : "")
       : `<strong>Result</strong><div>✓ All applicable checks passed!</div>`;
 
     const card = addBot(
@@ -458,10 +533,11 @@ button,input{font-family:inherit}
       `<div class="res-head"><div class="ring" style="--pct:${pct};--rc:${rc}"><div class="ring-in">${pct}%</div></div><div><b>${grade}</b><span>${yesCnt} of ${active.length} checks confirmed</span></div></div>` +
       `<div class="layers">${layerHtml}</div>` +
       `<div class="fixes">${fixesHtml}</div>` +
-      `<div class="res-btns"><a class="r-btn primary" href="/#contact">Get Free Fix Help ↗</a><button type="button" class="r-btn" id="copy-res">Copy Summary</button><button type="button" class="r-btn" id="restart-res">Start Over</button></div>` +
+      `<div class="res-btns"><button type="button" class="r-btn pdf" id="pdf-res">Download PDF</button><a class="r-btn primary" href="/#contact">Get Free Fix Help ↗</a><button type="button" class="r-btn" id="copy-res">Copy Summary</button><button type="button" class="r-btn" id="restart-res">Start Over</button></div>` +
       `</div>`
     );
 
+    card.querySelector("#pdf-res").addEventListener("click", () => window.print());
     card.querySelector("#copy-res").addEventListener("click", async (e) => {
       const txt = [`MoveX Tracking Score: ${pct}% (${yesCnt}/${active.length} passed)`, missing.length ? "\nPriority fixes:\n" + missing.map(m => `- [${m.sev}] ${m.title}`).join("\n") : ""].join("\n");
       try { await navigator.clipboard.writeText(txt); } catch (_) {}
@@ -471,7 +547,8 @@ button,input{font-family:inherit}
     card.querySelector("#restart-res").addEventListener("click", askWelcome);
 
     setChips([
-      { label: "Start Over", cls: "primary", onClick: askWelcome },
+      { label: "Download PDF Report", cls: "primary", onClick: () => window.print() },
+      { label: "Start Over", onClick: askWelcome },
       { label: "Ask about event_id", onClick: () => handleQuery("event_id") },
       { label: "Ask about gclid", onClick: () => handleQuery("gclid") }
     ]);
