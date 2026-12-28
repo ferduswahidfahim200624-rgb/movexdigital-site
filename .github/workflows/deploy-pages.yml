@@ -55,7 +55,7 @@ jobs:
           else:
               s_req = urllib.request.Request(SITEMAP, headers={"User-Agent": "Mozilla/5.0 MoveX-IndexNow/1.0"})
               xml = urllib.request.urlopen(s_req, timeout=20).read().decode("utf-8", errors="ignore")
-          urls = sorted(set(re.findall(r"<loc>(https://[^<]+)</loc>", xml)))
+          urls = sorted(set(re.findall(r"<(?:[A-Za-z0-9_]+:)?loc>(https://[^<]+)</(?:[A-Za-z0-9_]+:)?loc>", xml)))
           print(f"Found {len(urls)} URLs in sitemap.xml")
           if not urls:
               raise SystemExit(0)
