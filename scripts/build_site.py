@@ -1512,7 +1512,7 @@ def build() -> None:
         route.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(page, route)
         page.write_text(legacy_redirect(page), encoding="utf-8")
-    for public_file in ("robots.txt",):
+    for public_file in ("robots.txt", "27d7f685f1856f9219ddfbcb279e2174.txt"):
         source = ROOT / public_file
         if source.exists():
             shutil.copy2(source, DIST / source.name)
