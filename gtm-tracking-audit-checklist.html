@@ -3,34 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Conversion Tracking Grader — Zero-Scroll Check | MoveX Digital</title>
-<meta name="description" content="Find hidden Google Ads, GA4, GTM, Server-Side GTM &amp; Meta CAPI leaks in 60 seconds. One question at a time, zero scrolling, instant weighted score and prioritized fix list.">
+<title>MoveX Tracking Assistant — Interactive GA4, GTM &amp; CAPI Audit | MoveX Digital</title>
+<meta name="description" content="Audit your GA4, GTM, Google Ads, Server-Side GTM &amp; Meta CAPI setup through a clean, zero-scroll conversational tracking assistant. Instant weighted score, Q&amp;A lookup &amp; fix list.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://movexagency.com/gtm-tracking-audit-checklist/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Is Your Conversion Tracking Leaking Ad Spend? | 60-Second Grader">
-<meta property="og:description" content="A clean, zero-scroll tracking grader for GA4, GTM, Google Ads, Server-Side GTM, and Meta CAPI.">
+<meta property="og:title" content="MoveX Tracking Assistant — Free Interactive Conversion Audit">
+<meta property="og:description" content="A clean conversational assistant that audits your GA4, GTM, Google Ads, Server-Side GTM &amp; Meta CAPI setup in under 60 seconds.">
 <meta property="og:url" content="https://movexagency.com/gtm-tracking-audit-checklist/">
-<link rel="icon" type="image/png" href="/assets/movex-digital-logo.webp">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/movex-x-mark-48.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "Free Conversion Tracking Grader — MoveX Digital",
+      "name": "MoveX Tracking Assistant",
       "url": "https://movexagency.com/gtm-tracking-audit-checklist/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "All",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "provider": { "@type": "Organization", "name": "MoveX Digital", "url": "https://movexagency.com/" },
-      "description": "Zero-scroll, step-by-step interactive conversion tracking grader for GA4, GTM, Google Ads OCI, Server-Side GTM, and Meta CAPI."
+      "description": "Conversational interactive conversion tracking assistant auditing GA4, GTM, Google Ads OCI, Server-Side GTM, and Meta CAPI with instant weighted scoring and Q&A diagnostics."
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://movexagency.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Conversion Tracking Grader", "item": "https://movexagency.com/gtm-tracking-audit-checklist/" }
+        { "@type": "ListItem", "position": 2, "name": "MoveX Tracking Assistant", "item": "https://movexagency.com/gtm-tracking-audit-checklist/" }
       ]
     },
     {
@@ -38,18 +38,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How is the tracking score calculated?",
+          "name": "How is the tracking audit score calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Each answered check is weighted by business impact: Critical checks carry 3 points, High carry 2 points, and Recommended carry 1 point. Skipped checks are excluded from the denominator so your score reflects only what applies to your setup."
+            "text": "Critical checks carry 3 points, High carry 2 points, and Recommended carry 1 point (51 total points across 24 checks). Skipped checks are excluded from the total so your score reflects only what applies to your setup."
           }
         },
         {
           "@type": "Question",
-          "name": "Do I need to enter my email to see my results?",
+          "name": "Is my tracking audit private?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Your score, layer breakdown, and prioritized fix list appear instantly with zero signup or email gate."
+            "text": "Yes. Everything runs locally in your browser with zero signup, zero email gate, and no server storage."
           }
         }
       ]
@@ -59,296 +59,219 @@
 </script>
 <style>
 :root{
-  --bg:#f5f7f6;--card:#ffffff;--border:#e2e8e4;--border-strong:#cbd5d0;
-  --navy:#07182f;--ink:#0f172a;--muted:#526171;--subtle:#64748b;
-  --green:#008a2e;--green-dark:#006923;--green-soft:#e8f6ec;--green-border:#a7e0b9;
-  --warn:#b45309;--warn-soft:#fffbeb;--warn-border:#fcd34d;
-  --crit:#c2410c;--crit-soft:#fff4ed;--crit-border:#fdba74;
-  --shadow:0 1px 3px rgba(7,24,47,.04),0 22px 48px rgba(7,24,47,.07);
+  --bg:#f4f7f5;--surface:#ffffff;--surface-soft:#f8faf9;--line:#e2e8e4;--line-strong:#cbd5d0;
+  --navy:#07182f;--ink:#0f172a;--muted:#4f6070;--subtle:#64748b;
+  --green:#008a2e;--green-dark:#006923;--green-soft:#e8f6ec;
+  --crit:#c2410c;--crit-soft:#fff4ed;
+  --shadow:0 1px 2px rgba(7,24,47,.04),0 18px 42px rgba(7,24,47,.06);
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;min-height:100%}
+html,body{margin:0;padding:0;height:100%}
 body{
-  display:flex;flex-direction:column;min-height:100dvh;
+  height:100dvh;display:flex;flex-direction:column;overflow:hidden;
   background:var(--bg);color:var(--ink);
-  background-image:
-    radial-gradient(ellipse 85% 460px at 50% -100px,rgba(0,138,46,.10),transparent 70%),
-    radial-gradient(circle at 1px 1px,rgba(7,24,47,.04) 1px,transparent 0);
-  background-size:100% 100%,26px 26px;
-  font:15.5px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",Inter,Arial,sans-serif;
+  background-image:radial-gradient(ellipse 80% 340px at 50% -60px,rgba(0,138,46,.08),transparent 70%);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",Inter,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
 a{color:inherit;text-decoration:none}
-button{font-family:inherit}
-:is(button,a):focus-visible{outline:2px solid var(--green);outline-offset:2px}
+button,input{font-family:inherit}
+:is(button,a,input):focus-visible{outline:2px solid var(--green);outline-offset:2px}
 
-.brand-line{height:3px;width:100%;flex:0 0 auto;background:linear-gradient(90deg,#008a2e 0%,#00a843 45%,#ffa900 78%,#ff4b0b 100%)}
-
-/* Slim calm top bar */
-.top{height:60px;flex:0 0 auto;width:100%;max-width:960px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
-.brand img{height:25px;width:auto;display:block}
-.top-right{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:600;color:var(--muted)}
-.top-right a:hover{color:var(--navy)}
-
-/* Centered zero-scroll stage */
-.stage{
-  flex:1 1 auto;display:flex;align-items:center;justify-content:center;
-  padding:16px 20px 32px;
+/* Minimal top bar with ONLY MoveX X mark icon */
+.topbar{
+  height:58px;flex:0 0 auto;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px;
 }
-.shell{
-  width:100%;max-width:640px;
-  background:var(--card);border:1px solid var(--border);border-radius:26px;
-  box-shadow:var(--shadow);overflow:hidden;
-  transition:transform .2s ease,opacity .2s ease;
+.tb-left{display:flex;align-items:center;gap:11px}
+.x-mark{
+  width:32px;height:32px;border-radius:9px;background:#f4faf6;border:1px solid #d7e8dc;
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.x-mark img{width:20px;height:20px;display:block}
+.tb-name{display:flex;flex-direction:column;line-height:1.15}
+.tb-name b{font-size:14px;font-weight:750;color:var(--navy);letter-spacing:-.01em}
+.tb-name span{font-size:11.5px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#16a34a}
+.tb-right{display:flex;align-items:center;gap:8px}
+.tb-link{font-size:12.5px;font-weight:650;color:var(--muted);padding:6px 11px;border-radius:999px;transition:.14s}
+.tb-link:hover{background:#eef3f0;color:var(--navy)}
+.tb-score{
+  font-size:12px;font-weight:800;color:var(--green-dark);background:var(--green-soft);
+  border:1px solid #b8e3c5;padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
 }
 
-/* Top card progress bar (visible during quiz) */
-.card-prog{height:4px;background:#edf2ee;width:100%;display:none}
-.card-prog.show{display:block}
-.card-prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#008a2e,#22c55e);transition:width .25s cubic-bezier(.22,1,.36,1)}
-
-.pane{padding:38px 36px 34px;display:none}
-.pane.active{display:block;animation:fadeUp .22s ease}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-/* Screen 1: Start */
-.eyebrow{
-  display:inline-flex;align-items:center;gap:7px;
-  padding:5px 12px;border-radius:999px;background:var(--green-soft);
-  color:var(--green-dark);font-size:12px;font-weight:700;margin-bottom:16px;
+/* Full-height calm chat workspace */
+.chat-shell{
+  flex:1 1 auto;min-height:0;width:100%;max-width:780px;margin:0 auto;
+  display:flex;flex-direction:column;padding:12px 16px 14px;
 }
-.dot{width:7px;height:7px;border-radius:50%;background:#16a34a}
-.start-h1{margin:0 0 12px;font-size:clamp(28px,4.5vw,40px);line-height:1.09;letter-spacing:-.035em;color:var(--navy);font-weight:850}
-.start-h1 em{font-style:normal;background:linear-gradient(120deg,#006e24,#00a843);-webkit-background-clip:text;background-clip:text;color:transparent}
-.start-sub{margin:0 0 24px;color:var(--muted);font-size:16px;line-height:1.58}
 
-.mode-label{font-size:11.5px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--subtle);margin-bottom:10px}
-.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
-.mode-btn{
-  text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--border);
-  background:#fbfcfb;cursor:pointer;transition:.15s;
+/* Slim progress bar inside chat frame */
+.prog-strip{
+  display:none;align-items:center;gap:10px;padding:0 6px 10px;flex:0 0 auto;
 }
-.mode-btn:hover{border-color:#a7d6b6;background:#f4faf6}
-.mode-btn.active{border-color:var(--green);background:var(--green-soft)}
-.mode-btn b{display:block;font-size:14.5px;color:var(--navy);margin-bottom:2px}
-.mode-btn span{font-size:12.5px;color:var(--muted)}
+.prog-strip.show{display:flex}
+.prog-track{flex:1 1 auto;height:5px;border-radius:999px;background:#e1e8e4;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#008a2e,#22c55e);border-radius:999px;transition:width .25s ease}
+.prog-lbl{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 
-.primary-cta{
-  width:100%;height:52px;border:0;border-radius:999px;
-  background:linear-gradient(135deg,#00a843,#007a29);color:#fff;
-  font-size:15.5px;font-weight:800;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  box-shadow:0 8px 22px rgba(0,138,46,.24);transition:.16s;
+/* Scrollable message stream ONLY inside the chat frame */
+.stream{
+  flex:1 1 auto;min-height:0;overflow-y:auto;padding:8px 6px 12px;
+  display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;
 }
-.primary-cta:hover{filter:brightness(1.05);transform:translateY(-1px)}
-.micro-trust{text-align:center;margin:14px 0 0;font-size:12.5px;color:var(--subtle)}
+.stream::-webkit-scrollbar{width:6px}
+.stream::-webkit-scrollbar-thumb{background:#d4ddd8;border-radius:999px}
 
-/* Screen 2: Single Focused Question */
-.q-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
-.q-left{display:flex;align-items:center;gap:8px}
-.q-cat{padding:4px 10px;border-radius:999px;background:#f1f5f9;color:var(--navy);font-size:12px;font-weight:700}
-.q-crit{padding:4px 10px;border-radius:999px;background:var(--crit-soft);color:var(--crit);font-size:11.5px;font-weight:750;border:1px solid #fed7aa}
-.q-step{font-size:13px;font-weight:700;color:var(--subtle);font-variant-numeric:tabular-nums}
-.q-title{margin:0 0 12px;font-size:clamp(21px,3.2vw,26px);line-height:1.25;letter-spacing:-.025em;color:var(--navy);font-weight:800;min-height:66px}
-.q-hint-row{margin-bottom:22px}
-.hint-toggle{
-  border:0;background:transparent;padding:0;color:var(--green-dark);
-  font-size:13.5px;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+.msg{display:flex;gap:10px;max-width:90%;animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.bot{align-self:flex-start}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.avatar{
+  width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center;flex:0 0 auto;margin-top:2px;box-shadow:0 1px 3px rgba(7,24,47,.05);
 }
-.hint-toggle:hover{text-decoration:underline;text-underline-offset:3px}
-.hint-box{
-  display:none;margin-top:10px;padding:12px 14px;border-radius:12px;
-  background:#f5f9f6;border:1px solid #dceae0;border-left:3px solid var(--green);
-  font-size:13.5px;color:var(--muted);line-height:1.5;
+.avatar img{width:17px;height:17px;display:block}
+.bubble{
+  padding:13px 16px;border-radius:18px;font-size:14.5px;line-height:1.55;
+  box-shadow:0 1px 3px rgba(7,24,47,.04);
 }
-.hint-box code{background:#e4ede7;padding:1px 5px;border-radius:4px;font-size:12px;color:var(--navy);font-family:Consolas,"SFMono-Regular",Menlo,monospace}
-.hint-box.open{display:block}
+.msg.bot .bubble{
+  background:var(--surface);border:1px solid var(--line);border-top-left-radius:6px;color:var(--ink);
+}
+.msg.user .bubble{
+  background:var(--navy);color:#fff;border-top-right-radius:6px;font-weight:600;
+}
+.bubble h2{margin:0 0 6px;font-size:18px;line-height:1.25;color:var(--navy);letter-spacing:-.02em}
+.bubble p{margin:0}
+.bubble p + p{margin-top:7px}
+.bubble code{background:#edf2ee;padding:1px 5px;border-radius:4px;font-size:12.5px;color:var(--navy);font-family:Consolas,"SFMono-Regular",Menlo,monospace}
+.tag-row{display:flex;align-items:center;gap:6px;margin-bottom:7px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:750;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:var(--navy)}
+.tag.crit{background:var(--crit-soft);color:var(--crit);border:1px solid #fed7aa}
+.qa-btn{
+  margin-top:9px;border:0;background:transparent;padding:0;color:var(--green-dark);
+  font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+}
+.qa-btn:hover{text-decoration:underline;text-underline-offset:3px}
+.qa-note{
+  display:none;margin-top:8px;padding:10px 12px;border-radius:10px;
+  background:#f5f9f6;border-left:3px solid var(--green);font-size:13px;color:var(--muted);
+}
+.qa-note.open{display:block}
 
-/* 3 Giant Tactile Answer Buttons (Zero Scroll!) */
-.ans-stack{display:flex;flex-direction:column;gap:10px}
-.ans-btn{
-  width:100%;height:56px;padding:0 18px;border-radius:14px;
-  border:1.5px solid var(--border);background:#fff;
-  display:flex;align-items:center;justify-content:space-between;
-  font-size:15px;font-weight:700;color:var(--navy);cursor:pointer;transition:.14s;
+/* In-chat Result Card */
+.res-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:18px;margin-top:4px;box-shadow:var(--shadow);max-width:100%;width:100%;
 }
-.ans-btn .ans-l{display:inline-flex;align-items:center;gap:12px}
-.kbd{
-  width:24px;height:24px;border-radius:6px;background:#f1f5f9;border:1px solid #cbd5e1;
-  display:grid;place-items:center;font-size:11.5px;font-weight:800;color:var(--muted);
-}
-.ans-btn.yes:hover,.ans-btn.yes.picked{background:var(--green-soft);border-color:var(--green);color:var(--green-dark)}
-.ans-btn.yes.picked .kbd{background:var(--green);border-color:var(--green);color:#fff}
-.ans-btn.no:hover,.ans-btn.no.picked{background:var(--crit-soft);border-color:#ea580c;color:var(--crit)}
-.ans-btn.no.picked .kbd{background:#ea580c;border-color:#ea580c;color:#fff}
-.ans-btn.skip:hover,.ans-btn.skip.picked{background:#f1f5f9;border-color:#94a3b8;color:var(--navy)}
-.ans-ico{font-size:16px;opacity:.75}
-
-.q-foot{display:flex;align-items:center;justify-content:space-between;margin-top:22px;padding-top:16px;border-top:1px solid #f0f4f1}
-.ghost-btn{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:650;cursor:pointer;padding:6px 10px;border-radius:8px}
-.ghost-btn:hover:not(:disabled){background:#f1f5f2;color:var(--navy)}
-.ghost-btn:disabled{opacity:.35;cursor:not-allowed}
-
-/* Screen 3: Results */
-.res-top{display:flex;align-items:center;gap:20px;margin-bottom:22px}
+.res-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .ring{
-  width:88px;height:88px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  width:68px;height:68px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
   background:conic-gradient(var(--rc,#008a2e) calc(var(--pct,0)*1%),#e8eeea 0);
 }
 .ring-in{
-  width:68px;height:68px;border-radius:50%;background:#fff;
-  display:grid;place-items:center;font-size:23px;font-weight:900;color:var(--navy);
+  width:52px;height:52px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;font-size:18px;font-weight:900;color:var(--navy);
   font-variant-numeric:tabular-nums;
 }
-.res-meta small{font-size:11.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--green-dark)}
-.res-meta h2{margin:3px 0 4px;font-size:24px;line-height:1.15;color:var(--navy);letter-spacing:-.025em}
-.res-meta p{margin:0;font-size:13.5px;color:var(--muted)}
-
-.layer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
-.layer-pill{padding:10px 8px;border-radius:12px;background:#f7faf8;border:1px solid var(--border);text-align:center}
-.layer-pill span{display:block;font-size:11.5px;font-weight:650;color:var(--muted)}
-.layer-pill b{display:block;font-size:16px;color:var(--navy);margin-top:2px;font-variant-numeric:tabular-nums}
-
-.fixes-box{background:#fbfcfb;border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:20px}
-.fixes-box h3{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--subtle)}
-.fix-item{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;color:var(--navy);padding:6px 0;border-bottom:1px solid #edf2ee}
-.fix-item:last-child{border-bottom:0}
-.fix-dot{width:7px;height:7px;border-radius:50%;background:var(--crit);margin-top:7px;flex:0 0 auto}
-.fix-ok{font-size:13.5px;color:var(--green-dark);font-weight:650;margin:0}
-
-.res-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.sec-btn{
-  height:46px;border-radius:999px;border:1px solid var(--border-strong);background:#fff;
-  color:var(--navy);font-size:13.5px;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:.14s;
+.res-head b{display:block;font-size:18px;color:var(--navy);letter-spacing:-.02em}
+.res-head span{font-size:13px;color:var(--muted)}
+.layers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.lp{padding:8px 6px;border-radius:10px;background:#f7faf8;border:1px solid var(--line);text-align:center}
+.lp span{display:block;font-size:11px;color:var(--muted);font-weight:650}
+.lp b{display:block;font-size:14.5px;color:var(--navy);font-variant-numeric:tabular-nums}
+.fixes{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fbfcfb;border:1px solid var(--line);font-size:13px}
+.fixes strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--subtle);margin-bottom:6px}
+.fixes div{padding:4px 0;color:var(--navy)}
+.res-btns{display:flex;flex-wrap:wrap;gap:8px}
+.r-btn{
+  height:38px;padding:0 15px;border-radius:999px;font-size:13px;font-weight:750;
+  border:1px solid var(--line-strong);background:#fff;color:var(--navy);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;transition:.14s;
 }
-.sec-btn:hover{background:#f5f8f6;border-color:#94a3b8}
+.r-btn.primary{background:linear-gradient(135deg,#00a843,#007a29);border:0;color:#fff}
+.r-btn:hover{filter:brightness(.97)}
 
-/* Quiet bottom links */
-.mini-foot{text-align:center;padding:0 20px 18px;font-size:12.5px;color:var(--subtle)}
-.mini-foot a{color:var(--green-dark);font-weight:650;margin:0 8px}
-.mini-foot a:hover{text-decoration:underline;text-underline-offset:3px}
+/* Anchored Bottom Composer + Quick-Reply Chips */
+.composer-area{
+  flex:0 0 auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;padding:10px 12px;box-shadow:var(--shadow);
+}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+.chip{
+  height:36px;padding:0 14px;border-radius:999px;
+  border:1.5px solid var(--line-strong);background:#fff;color:var(--navy);
+  font-size:13px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:.14s;
+}
+.chip:hover{border-color:var(--green);background:var(--green-soft);color:var(--green-dark)}
+.chip.yes{border-color:#86efac;background:var(--green-soft);color:var(--green-dark)}
+.chip.no{border-color:#fdba74;background:var(--crit-soft);color:var(--crit)}
+.chip.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.primary:hover{background:#0e2a4f;color:#fff}
+.chip.ghost{border-color:transparent;color:var(--muted);padding:0 10px;font-weight:650}
+.chip.ghost:hover{background:#f1f5f2;color:var(--navy)}
 
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media(max-width:560px){
-  .pane{padding:26px 20px 24px}
-  .mode-grid,.layer-grid,.res-actions{grid-template-columns:1fr 1fr}
-  .res-top{flex-direction:column;text-align:center}
-  .top-right a:first-child{display:none}
-  .q-title{min-height:auto}
+.input-row{display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid #f0f4f1}
+.chat-in{
+  flex:1 1 auto;border:0;background:transparent;font-size:14px;color:var(--ink);
+  padding:6px 4px;outline:none;
+}
+.chat-in::placeholder{color:#94a3b8}
+.send-btn{
+  width:36px;height:36px;border-radius:50%;border:0;background:var(--navy);color:#fff;
+  display:grid;place-items:center;cursor:pointer;font-size:15px;flex:0 0 auto;transition:.14s;
+}
+.send-btn:hover{background:#007a29}
+
+@media(max-width:600px){
+  .tb-link{display:none}
+  .chat-shell{padding:8px 10px 10px}
+  .msg{max-width:96%}
+  .layers{grid-template-columns:1fr 1fr}
+  .chip{height:38px;font-size:12.5px}
 }
 </style>
 </head>
 <body>
-<div class="brand-line"></div>
-<header class="top">
-  <a class="brand" href="/" aria-label="MoveX Digital home"><img src="/assets/movex-digital-logo.webp" alt="MoveX Digital" width="108" height="30"></a>
-  <div class="top-right">
-    <a href="/google-ads-roi-calculator/">ROI Calculator</a>
-    <a href="/negative-keyword-library/">Neg. Keywords</a>
-    <a href="/">← Site</a>
+
+<header class="topbar">
+  <a class="tb-left" href="/" aria-label="MoveX Digital home">
+    <span class="x-mark"><img src="/assets/movex-x-mark-48.png" alt="MoveX" width="20" height="20"></span>
+    <span class="tb-name">
+      <b>MoveX Tracking Assistant</b>
+      <span><i class="live-dot"></i>Free · No signup</span>
+    </span>
+  </a>
+  <div class="tb-right">
+    <a class="tb-link" href="/google-ads-roi-calculator/">ROI Calc</a>
+    <a class="tb-link" href="/negative-keyword-library/">Neg. Keywords</a>
+    <span class="tb-score" id="tb-score">Ready</span>
   </div>
 </header>
 
-<main class="stage">
-  <section class="shell" aria-label="Conversion tracking grader">
-    <div class="card-prog" id="card-prog"><div class="card-prog-fill" id="card-prog-fill"></div></div>
+<main class="chat-shell">
+  <div class="prog-strip" id="prog-strip">
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    <span class="prog-lbl" id="prog-lbl">0 / 8</span>
+  </div>
 
-    <!-- Screen 1: Start -->
-    <div class="pane active" id="pane-start">
-      <span class="eyebrow"><span class="dot"></span>Zero-Scroll · Instant Results</span>
-      <h1 class="start-h1">Is your tracking <em>leaking ad spend?</em></h1>
-      <p class="start-sub">Answer one simple question at a time. No scrolling, no signup—just your tracking score and the exact leaks to fix first.</p>
+  <div class="stream" id="stream" aria-live="polite"></div>
 
-      <div class="mode-label">Choose audit length</div>
-      <div class="mode-grid" role="group" aria-label="Audit length">
-        <button type="button" class="mode-btn active" data-mode="quick">
-          <b>Quick 8-Point Check</b>
-          <span>~45 seconds · Critical leaks only</span>
-        </button>
-        <button type="button" class="mode-btn" data-mode="full">
-          <b>Full 24-Point Audit</b>
-          <span>~2 minutes · GA4, Ads, sGTM &amp; CAPI</span>
-        </button>
-      </div>
-
-      <button type="button" class="primary-cta" id="btn-start">Start Free Check →</button>
-      <p class="micro-trust">100% free · Private in your browser · Press Y / N / S to fly through</p>
-    </div>
-
-    <!-- Screen 2: Single Focused Question -->
-    <div class="pane" id="pane-quiz">
-      <div class="q-meta">
-        <div class="q-left">
-          <span class="q-cat" id="q-cat">GA4 &amp; GTM</span>
-          <span class="q-crit" id="q-crit">Critical · 3 pts</span>
-        </div>
-        <span class="q-step" id="q-step">1 / 8</span>
-      </div>
-
-      <h2 class="q-title" id="q-title">Loading…</h2>
-
-      <div class="q-hint-row">
-        <button type="button" class="hint-toggle" id="hint-toggle">How to verify in 10 seconds ▾</button>
-        <div class="hint-box" id="hint-box"></div>
-      </div>
-
-      <div class="ans-stack">
-        <button type="button" class="ans-btn yes" data-ans="yes">
-          <span class="ans-l"><span class="kbd">Y</span>Yes, it’s set up properly</span>
-          <span class="ans-ico">✓</span>
-        </button>
-        <button type="button" class="ans-btn no" data-ans="no">
-          <span class="ans-l"><span class="kbd">N</span>No / Not sure yet</span>
-          <span class="ans-ico">!</span>
-        </button>
-        <button type="button" class="ans-btn skip" data-ans="skip">
-          <span class="ans-l"><span class="kbd">S</span>Doesn’t apply to my site</span>
-          <span class="ans-ico">→</span>
-        </button>
-      </div>
-
-      <div class="q-foot">
-        <button type="button" class="ghost-btn" id="btn-prev">← Back</button>
-        <button type="button" class="ghost-btn" id="btn-finish-now">See score now</button>
-      </div>
-    </div>
-
-    <!-- Screen 3: Results -->
-    <div class="pane" id="pane-results">
-      <div class="res-top">
-        <div class="ring" id="res-ring" style="--pct:0">
-          <div class="ring-in" id="res-pct">0%</div>
-        </div>
-        <div class="res-meta">
-          <small>Your Tracking Score</small>
-          <h2 id="res-grade">Critical Leaks Open</h2>
-          <p id="res-sub">Based on your answered checks</p>
-        </div>
-      </div>
-
-      <div class="layer-grid" id="layer-grid"></div>
-
-      <div class="fixes-box">
-        <h3 id="fixes-title">Priority Fixes</h3>
-        <div id="fixes-list"></div>
-      </div>
-
-      <a class="primary-cta" href="/#contact">Get Free Help Fixing These ↗</a>
-      <div class="res-actions">
-        <button type="button" class="sec-btn" id="btn-copy">Copy Summary</button>
-        <button type="button" class="sec-btn" id="btn-retake">Retake Check</button>
-      </div>
-    </div>
-  </section>
+  <div class="composer-area">
+    <div class="chips" id="chips"></div>
+    <form class="input-row" id="chat-form" autocomplete="off">
+      <input type="text" class="chat-in" id="chat-in" placeholder="Ask anything (e.g. event_id, gclid, consent, capi, score)…" aria-label="Ask the tracking assistant">
+      <button type="submit" class="send-btn" aria-label="Send message">↑</button>
+    </form>
+  </div>
 </main>
-
-<footer class="mini-foot">
-  Built by <a href="/">MoveX Digital</a> · <a href="/insights/google-ads-enhanced-conversions-gtm-setup-guide/">Enhanced Conversions Guide</a>
-</footer>
 
 <script>
 (function(){
-  const STORAGE_KEY = "movex_tracking_grader_v2";
   const WEIGHTS = { critical: 3, high: 2, recommended: 1 };
   const CAT_LABELS = { ga4: "GA4 & GTM", gads: "Google Ads", sgtm: "Server-Side", meta: "Meta CAPI" };
 
@@ -379,192 +302,205 @@ button{font-family:inherit}
     { id:"mt6", cat:"meta", sev:"recommended", title:"Automatic Advanced Matching & Event Setup Tool Audited", qa:"Turn off unwanted auto-detected button rules that double-fire Lead events." }
   ];
 
-  let mode = "quick";
-  let screen = "start";
+  const ANSWERS = {
+    event_id: "To prevent Meta from double-counting Browser + Server events, generate one unique <code>event_id</code> in the dataLayer and pass that exact same ID in both the Meta Pixel and Conversions API tags.",
+    gclid: "Capture the <code>gclid</code> URL parameter into a first-party cookie/hidden form field, store it in your CRM (GoHighLevel, HubSpot, Clio), and upload qualified outcomes back into Google Ads via Offline Conversion Import (OCI).",
+    consent: "Open GTM Preview → <b>Consent</b> tab and verify <code>ad_storage</code>, <code>analytics_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code> update cleanly when a visitor accepts or rejects cookies.",
+    capi: "Good Meta CAPI setups aim for <b>EMQ >= 7.0</b> on Lead/Purchase by sending hashed email, phone, <code>_fbp</code>, <code>_fbc</code>, IP address, and User-Agent alongside shared <code>event_id</code> deduplication.",
+    sgtm: "Route Web GTM hits through a first-party custom subdomain (e.g. <code>sst.yourdomain.com</code>) hosted on Stape.io or Google Cloud Run, and strip sensitive PII/health data before forwarding.",
+    ga4: "Open Chrome DevTools → Network and filter by <code>collect?v=2</code>. Make sure exactly 1 <code>page_view</code> fires per page load and form leads only fire after validated submission."
+  };
+
+  const stream = document.getElementById("stream");
+  const chipsEl = document.getElementById("chips");
+  let mode = null;
+  let deck = [];
   let idx = 0;
-  let answers = {}; // id -> "yes" | "no" | "skip"
-  let advTimer = null;
+  let responses = {}; // id -> "yes" | "no" | "skip"
 
-  const getDeck = () => mode === "quick" ? CHECKS.filter(c => c.sev === "critical") : CHECKS;
+  const scrollBottom = () => { stream.scrollTop = stream.scrollHeight; };
 
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    if (saved && saved.answers) answers = saved.answers;
-  } catch (_) {}
-
-  const save = () => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ mode, answers })); } catch (_) {}
+  const addBot = (html) => {
+    const row = document.createElement("div");
+    row.className = "msg bot";
+    row.innerHTML = `<div class="avatar"><img src="/assets/movex-x-mark-48.png" alt="" width="17" height="17"></div><div class="bubble">${html}</div>`;
+    stream.appendChild(row);
+    scrollBottom();
+    return row;
   };
 
-  const showPane = (name) => {
-    screen = name;
-    document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
-    document.getElementById("pane-" + name).classList.add("active");
-    document.getElementById("card-prog").classList.toggle("show", name === "quiz");
+  const addUser = (text) => {
+    const row = document.createElement("div");
+    row.className = "msg user";
+    row.innerHTML = `<div class="bubble">${text.replace(/</g,"&lt;")}</div>`;
+    stream.appendChild(row);
+    scrollBottom();
   };
 
-  const renderQuestion = () => {
-    const deck = getDeck();
-    const item = deck[idx];
-    if (!item) { renderResults(); return; }
-
-    document.getElementById("card-prog-fill").style.width = Math.round(((idx) / deck.length) * 100) + "%";
-    document.getElementById("q-cat").textContent = CAT_LABELS[item.cat];
-    const critEl = document.getElementById("q-crit");
-    critEl.style.display = item.sev === "critical" ? "inline-flex" : "none";
-    document.getElementById("q-step").textContent = `${idx + 1} / ${deck.length}`;
-    document.getElementById("q-title").textContent = item.title;
-
-    const hb = document.getElementById("hint-box");
-    hb.innerHTML = item.qa;
-    hb.classList.remove("open");
-    document.getElementById("hint-toggle").textContent = "How to verify in 10 seconds ▾";
-
-    document.querySelectorAll(".ans-btn").forEach(b => {
-      b.classList.toggle("picked", answers[item.id] === b.dataset.ans);
+  const setChips = (defs) => {
+    chipsEl.innerHTML = "";
+    defs.forEach(d => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip " + (d.cls || "");
+      b.textContent = d.label;
+      b.addEventListener("click", d.onClick);
+      chipsEl.appendChild(b);
     });
-    document.getElementById("btn-prev").disabled = idx === 0;
   };
 
   const calcScore = () => {
-    const deck = getDeck();
-    let totalW = 0, gotW = 0, yesCnt = 0, noCnt = 0;
+    const active = deck.length ? deck : CHECKS.filter(c => c.sev === "critical");
+    let totalW = 0, gotW = 0, yesCnt = 0;
     const missing = [];
-    deck.forEach(c => {
-      const a = answers[c.id];
+    active.forEach(c => {
+      const a = responses[c.id];
       if (a === "skip") return;
       totalW += WEIGHTS[c.sev];
       if (a === "yes") { gotW += WEIGHTS[c.sev]; yesCnt++; }
-      else { if (a === "no") noCnt++; missing.push(c); }
+      else missing.push(c);
     });
     const pct = totalW ? Math.round((gotW / totalW) * 100) : 0;
     missing.sort((a, b) => WEIGHTS[b.sev] - WEIGHTS[a.sev]);
-    return { pct, yesCnt, noCnt, missing, deck };
+    return { pct, yesCnt, missing, active };
   };
 
-  const getGrade = (pct) => {
-    if (pct >= 90) return ["Enterprise Ready", "Clean attribution across your tracking stack.", "#008a2e"];
-    if (pct >= 70) return ["Tracking Solid", "Good foundation—fix the remaining gaps below.", "#008a2e"];
-    if (pct >= 40) return ["Needs Cleanup", "Attribution gaps are likely skewing Smart Bidding.", "#d97706"];
-    return ["Critical Leaks Open", "Fix these leaks before increasing ad spend.", "#c2410c"];
-  };
-
-  const renderResults = () => {
-    showPane("results");
-    document.getElementById("card-prog-fill").style.width = "100%";
-    const { pct, yesCnt, missing, deck } = calcScore();
-    const [grade, sub, color] = getGrade(pct);
-
-    const ring = document.getElementById("res-ring");
-    ring.style.setProperty("--pct", pct);
-    ring.style.setProperty("--rc", color);
-    document.getElementById("res-pct").textContent = pct + "%";
-    document.getElementById("res-grade").textContent = grade;
-    document.getElementById("res-sub").textContent = `${yesCnt} of ${deck.length} checks confirmed · ${sub}`;
-
-    const lg = document.getElementById("layer-grid");
-    lg.innerHTML = "";
-    ["ga4","gads","sgtm","meta"].forEach(cat => {
-      const grp = deck.filter(c => c.cat === cat && answers[c.id] !== "skip");
-      if (!grp.length) {
-        lg.innerHTML += `<div class="layer-pill"><span>${CAT_LABELS[cat]}</span><b>—</b></div>`;
-        return;
-      }
-      const p = Math.round((grp.filter(c => answers[c.id] === "yes").length / grp.length) * 100);
-      lg.innerHTML += `<div class="layer-pill"><span>${CAT_LABELS[cat]}</span><b>${p}%</b></div>`;
-    });
-
-    const fl = document.getElementById("fixes-list");
-    const ft = document.getElementById("fixes-title");
-    if (!missing.length) {
-      ft.textContent = "Result";
-      fl.innerHTML = `<p class="fix-ok">✓ Every applicable check passed—your tracking looks solid!</p>`;
+  const updateHeader = () => {
+    const { pct } = calcScore();
+    document.getElementById("tb-score").textContent = Object.keys(responses).length ? `Score: ${pct}%` : "Ready";
+    if (deck.length) {
+      document.getElementById("prog-strip").classList.add("show");
+      document.getElementById("prog-fill").style.width = Math.round((idx / deck.length) * 100) + "%";
+      document.getElementById("prog-lbl").textContent = `${Math.min(idx, deck.length)} / ${deck.length}`;
     } else {
-      ft.textContent = `Top Priority Fixes (${missing.length})`;
-      fl.innerHTML = missing.slice(0, 5).map(m => `<div class="fix-item"><span class="fix-dot"></span><span>${m.title}</span></div>`).join("");
-      if (missing.length > 5) {
-        fl.innerHTML += `<div class="fix-item" style="color:var(--muted);font-size:12.5px"><span>+ ${missing.length - 5} more items included when you click Copy Summary.</span></div>`;
-      }
+      document.getElementById("prog-strip").classList.remove("show");
     }
   };
 
-  const pickAnswer = (val) => {
-    const deck = getDeck();
+  const askWelcome = () => {
+    stream.innerHTML = "";
+    mode = null; deck = []; idx = 0; responses = {};
+    updateHeader();
+    addBot(`<h2>Hi! I’m the MoveX Tracking Assistant.</h2><p>I’ll check if your GA4, Google Ads, Server-Side GTM, or Meta CAPI setup is leaking ad spend—one quick message at a time. No scrolling, no signup.</p>`);
+    setChips([
+      { label: "Quick 8-Point Check (~45s)", cls: "primary", onClick: () => startAudit("quick") },
+      { label: "Full 24-Point Audit (~2m)", onClick: () => startAudit("full") }
+    ]);
+  };
+
+  const startAudit = (selectedMode) => {
+    mode = selectedMode;
+    deck = mode === "quick" ? CHECKS.filter(c => c.sev === "critical") : CHECKS;
+    idx = 0;
+    responses = {};
+    addUser(mode === "quick" ? "Quick 8-Point Check" : "Full 24-Point Audit");
+    askQuestion();
+  };
+
+  const askQuestion = () => {
+    updateHeader();
+    if (idx >= deck.length) { showResults(); return; }
+    const item = deck[idx];
+    const critBadge = item.sev === "critical" ? `<span class="tag crit">Critical · 3 pts</span>` : `<span class="tag">${item.sev} · ${WEIGHTS[item.sev]} pt</span>`;
+    const row = addBot(
+      `<div class="tag-row"><span class="tag">${CAT_LABELS[item.cat]}</span>${critBadge}</div>` +
+      `<p><b>${idx + 1}. ${item.title}</b></p>` +
+      `<button type="button" class="qa-btn">How to verify ▾</button>` +
+      `<div class="qa-note">${item.qa}</div>`
+    );
+    const qBtn = row.querySelector(".qa-btn");
+    const qNote = row.querySelector(".qa-note");
+    qBtn.addEventListener("click", () => {
+      const open = qNote.classList.toggle("open");
+      qBtn.textContent = open ? "Hide hint ▴" : "How to verify ▾";
+      scrollBottom();
+    });
+
+    const chipDefs = [
+      { label: "✓ Yes, set up", cls: "yes", onClick: () => answer("yes", "Yes, set up") },
+      { label: "! No / Not sure", cls: "no", onClick: () => answer("no", "No / Not sure") },
+      { label: "Skip", onClick: () => answer("skip", "Skip") }
+    ];
+    if (idx > 0) chipDefs.push({ label: "See score now", cls: "ghost", onClick: showResults });
+    setChips(chipDefs);
+  };
+
+  const answer = (val, label) => {
     const item = deck[idx];
     if (!item) return;
-    answers[item.id] = val;
-    save();
-    document.querySelectorAll(".ans-btn").forEach(b => b.classList.toggle("picked", b.dataset.ans === val));
-    clearTimeout(advTimer);
-    advTimer = setTimeout(() => {
-      if (idx + 1 < deck.length) { idx++; renderQuestion(); }
-      else { renderResults(); }
-    }, 150);
+    responses[item.id] = val;
+    addUser(label);
+    idx++;
+    askQuestion();
   };
 
-  document.querySelectorAll(".mode-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      mode = btn.dataset.mode;
+  const showResults = () => {
+    document.getElementById("prog-fill").style.width = "100%";
+    document.getElementById("prog-lbl").textContent = "Done";
+    const { pct, yesCnt, missing, active } = calcScore();
+    document.getElementById("tb-score").textContent = `Score: ${pct}%`;
+    const grade = pct >= 90 ? "Enterprise Ready" : pct >= 70 ? "Tracking Solid" : pct >= 40 ? "Needs Cleanup" : "Critical Leaks Open";
+    const rc = pct >= 70 ? "#008a2e" : pct >= 40 ? "#d97706" : "#c2410c";
+
+    const layerHtml = ["ga4","gads","sgtm","meta"].map(cat => {
+      const grp = active.filter(c => c.cat === cat && responses[c.id] !== "skip");
+      if (!grp.length) return `<div class="lp"><span>${CAT_LABELS[cat]}</span><b>—</b></div>`;
+      const p = Math.round((grp.filter(c => responses[c.id] === "yes").length / grp.length) * 100);
+      return `<div class="lp"><span>${CAT_LABELS[cat]}</span><b>${p}%</b></div>`;
+    }).join("");
+
+    const fixesHtml = missing.length
+      ? `<strong>Priority Fixes (${missing.length})</strong>` + missing.slice(0, 4).map(m => `<div>• ${m.title}</div>`).join("") + (missing.length > 4 ? `<div style="color:var(--muted);font-size:12px">+ ${missing.length - 4} more in copied summary</div>` : "")
+      : `<strong>Result</strong><div>✓ All applicable checks passed!</div>`;
+
+    const card = addBot(
+      `<div class="res-card">` +
+      `<div class="res-head"><div class="ring" style="--pct:${pct};--rc:${rc}"><div class="ring-in">${pct}%</div></div><div><b>${grade}</b><span>${yesCnt} of ${active.length} checks confirmed</span></div></div>` +
+      `<div class="layers">${layerHtml}</div>` +
+      `<div class="fixes">${fixesHtml}</div>` +
+      `<div class="res-btns"><a class="r-btn primary" href="/#contact">Get Free Fix Help ↗</a><button type="button" class="r-btn" id="copy-res">Copy Summary</button><button type="button" class="r-btn" id="restart-res">Start Over</button></div>` +
+      `</div>`
+    );
+
+    card.querySelector("#copy-res").addEventListener("click", async (e) => {
+      const txt = [`MoveX Tracking Score: ${pct}% (${yesCnt}/${active.length} passed)`, missing.length ? "\nPriority fixes:\n" + missing.map(m => `- [${m.sev}] ${m.title}`).join("\n") : ""].join("\n");
+      try { await navigator.clipboard.writeText(txt); } catch (_) {}
+      e.target.textContent = "Copied ✓";
+      setTimeout(() => e.target.textContent = "Copy Summary", 1800);
     });
-  });
+    card.querySelector("#restart-res").addEventListener("click", askWelcome);
 
-  document.getElementById("btn-start").addEventListener("click", () => {
-    idx = 0;
-    showPane("quiz");
-    renderQuestion();
-  });
+    setChips([
+      { label: "Start Over", cls: "primary", onClick: askWelcome },
+      { label: "Ask about event_id", onClick: () => handleQuery("event_id") },
+      { label: "Ask about gclid", onClick: () => handleQuery("gclid") }
+    ]);
+  };
 
-  document.querySelectorAll(".ans-btn").forEach(btn => {
-    btn.addEventListener("click", () => pickAnswer(btn.dataset.ans));
-  });
-
-  document.getElementById("hint-toggle").addEventListener("click", () => {
-    const open = document.getElementById("hint-box").classList.toggle("open");
-    document.getElementById("hint-toggle").textContent = open ? "Hide hint ▴" : "How to verify in 10 seconds ▾";
-  });
-
-  document.getElementById("btn-prev").addEventListener("click", () => {
-    if (idx > 0) { clearTimeout(advTimer); idx--; renderQuestion(); }
-  });
-
-  document.getElementById("btn-finish-now").addEventListener("click", () => {
-    clearTimeout(advTimer);
-    renderResults();
-  });
-
-  document.getElementById("btn-retake").addEventListener("click", () => {
-    answers = {};
-    save();
-    idx = 0;
-    showPane("start");
-  });
-
-  document.getElementById("btn-copy").addEventListener("click", async () => {
-    const { pct, yesCnt, missing, deck } = calcScore();
-    const text = [
-      `MoveX Conversion Tracking Score: ${pct}% (${yesCnt}/${deck.length} passed)`,
-      missing.length ? `\nPriority fixes:\n` + missing.map(m => `- [${m.sev}] ${m.title}`).join("\n") : `\nAll applicable checks passed!`
-    ].join("\n");
-    const btn = document.getElementById("btn-copy");
-    try { await navigator.clipboard.writeText(text); } catch (_) {
-      const ta = document.createElement("textarea"); ta.value = text;
-      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+  const handleQuery = (raw) => {
+    const q = raw.trim().toLowerCase();
+    if (!q) return;
+    addUser(raw.trim());
+    if (q.includes("reset") || q.includes("start over") || q.includes("restart")) { askWelcome(); return; }
+    if (q.includes("score") || q.includes("result")) { showResults(); return; }
+    const hit = Object.keys(ANSWERS).find(k => q.includes(k));
+    if (hit) {
+      addBot(`<p>${ANSWERS[hit]}</p>`);
+    } else if (q.includes("enhanced") || q.includes("sha")) {
+      addBot(`<p>Google Ads Enhanced Conversions hashes lowercase email/phone with SHA-256 so Smart Bidding recovers lost cross-device attribution.</p>`);
+    } else {
+      addBot(`<p>I can answer quick questions about <code>event_id</code>, <code>gclid</code>, <code>consent</code>, <code>capi</code>, <code>sgtm</code>, or <code>ga4</code>—or tap a button below to keep going with your audit!</p>`);
     }
-    btn.textContent = "Copied ✓";
-    setTimeout(() => btn.textContent = "Copy Summary", 1800);
+  };
+
+  document.getElementById("chat-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const inp = document.getElementById("chat-in");
+    handleQuery(inp.value);
+    inp.value = "";
   });
 
-  // Keyboard shortcuts for blazing speed!
-  document.addEventListener("keydown", (e) => {
-    if (screen !== "quiz") return;
-    const k = e.key.toLowerCase();
-    if (k === "y") pickAnswer("yes");
-    else if (k === "n") pickAnswer("no");
-    else if (k === "s") pickAnswer("skip");
-    else if (e.key === "ArrowLeft" && idx > 0) { clearTimeout(advTimer); idx--; renderQuestion(); }
-  });
+  askWelcome();
 })();
 </script>
 </body>
