@@ -48,7 +48,13 @@ jobs:
           HOST = "movexagency.com"
           SITEMAP = f"https://{HOST}/sitemap.xml"
 
-          xml = urllib.request.urlopen(SITEMAP, timeout=20).read().decode("utf-8", errors="ignore")
+          import pathlib
+          local_sitemap = pathlib.Path("dist/sitemap.xml")
+          if local_sitemap.exists():
+              xml = local_sitemap.read_text(encoding="utf-8", errors="ignore")
+          else:
+              s_req = urllib.request.Request(SITEMAP, headers={"User-Agent": "Mozilla/5.0 MoveX-IndexNow/1.0"})
+              xml = urllib.request.urlopen(s_req, timeout=20).read().decode("utf-8", errors="ignore")
           urls = sorted(set(re.findall(r"<loc>(https://[^<]+)</loc>", xml)))
           print(f"Found {len(urls)} URLs in sitemap.xml")
           if not urls:
@@ -63,7 +69,7 @@ jobs:
           req = urllib.request.Request(
               "https://api.indexnow.org/IndexNow",
               data=json.dumps(payload).encode("utf-8"),
-              headers={"Content-Type": "application/json; charset=utf-8"},
+              headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": "Mozilla/5.0 MoveX-IndexNow/1.0"},
               method="POST",
           )
           try:
