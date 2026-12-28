@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tracking Audit Studio — Free GA4, GTM, sGTM &amp; Meta CAPI Audit Tool | MoveX Digital</title>
-<meta name="description" content="Free SaaS-style interactive 24-point tracking audit workspace with live weighted score, stack health bars, severity &amp; status filters, expandable DevTools QA guides, localStorage auto-save, and Markdown/PDF report export.">
+<title>Free Conversion Tracking Check — GA4, GTM, sGTM &amp; Meta CAPI | MoveX Digital</title>
+<meta name="description" content="A calm, 2-minute interactive check for GA4, GTM, Google Ads, Server-Side GTM, and Meta CAPI. See your tracking score and the exact leaks to fix first.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://movexagency.com/gtm-tracking-audit-checklist/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tracking Audit Studio — GA4, GTM, sGTM &amp; Meta CAPI | MoveX Digital">
-<meta property="og:description" content="SaaS-grade free interactive tracking audit workspace. Score your attribution setup 0–100%, filter critical leaks, and export a client-ready audit report.">
+<meta property="og:title" content="Is Your Conversion Tracking Leaking Ad Spend? | Free Check">
+<meta property="og:description" content="A simple, clean 24-point check across GA4, Google Ads, Server-Side GTM, and Meta CAPI.">
 <meta property="og:url" content="https://movexagency.com/gtm-tracking-audit-checklist/">
 <link rel="icon" type="image/png" href="/assets/movex-digital-logo.webp">
 <script type="application/ld+json">
@@ -18,23 +18,19 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "Tracking Audit Studio — MoveX Digital",
+      "name": "Free Conversion Tracking Check — MoveX Digital",
       "url": "https://movexagency.com/gtm-tracking-audit-checklist/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "All",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "provider": {
-        "@type": "Organization",
-        "name": "MoveX Digital",
-        "url": "https://movexagency.com/"
-      },
-      "description": "Free SaaS-style 24-point interactive conversion tracking audit workspace for GA4, GTM, Google Ads OCI, Server-Side GTM, and Meta CAPI."
+      "provider": { "@type": "Organization", "name": "MoveX Digital", "url": "https://movexagency.com/" },
+      "description": "Clean, customer-friendly 24-point interactive conversion tracking check for GA4, GTM, Google Ads OCI, Server-Side GTM, and Meta CAPI."
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://movexagency.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Tracking Audit Studio", "item": "https://movexagency.com/gtm-tracking-audit-checklist/" }
+        { "@type": "ListItem", "position": 2, "name": "Conversion Tracking Check", "item": "https://movexagency.com/gtm-tracking-audit-checklist/" }
       ]
     },
     {
@@ -42,18 +38,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How is the weighted tracking audit score calculated?",
+          "name": "How is the tracking score calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Critical checks carry 3 points, High checks carry 2 points, and Recommended checks carry 1 point (51 total points across 24 checks). Score equals checked points divided by 51, rounded to the nearest percentage."
+            "text": "Critical checks carry 3 points, High checks carry 2 points, and Recommended checks carry 1 point (51 total points across 24 checks). Score equals checked points divided by 51, rounded to a percentage."
           }
         },
         {
           "@type": "Question",
-          "name": "Is my audit data saved privately?",
+          "name": "Is my progress saved?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. All progress and client workspace names are saved strictly inside your browser localStorage. Zero data is transmitted to external servers."
+            "text": "Yes. Progress is saved privately in your browser localStorage with no login or email required."
           }
         }
       ]
@@ -63,575 +59,315 @@
 </script>
 <style>
 :root{
-  --bg:#f4f6f8;--surface:#ffffff;--surface-2:#f8fafc;--border:#e5e9ef;--border-strong:#cbd5e1;
-  --navy:#07182f;--ink:#0f172a;--muted:#475569;--muted-2:#64748b;
-  --green:#008a2e;--green-dark:#006e24;--green-soft:#eaf6ee;--green-ring:#22c55e;
-  --crit:#dc2626;--crit-soft:#fef2f2;--crit-border:#fecaca;
-  --high:#b45309;--high-soft:#fffbeb;--high-border:#fde68a;
-  --rec:#1d4ed8;--rec-soft:#eff6ff;--rec-border:#bfdbfe;
-  --radius:12px;--shadow-sm:0 1px 2px rgba(15,23,42,.04);--shadow-md:0 4px 14px rgba(15,23,42,.06);
+  --bg:#f8faf9;--card:#ffffff;--line:#e6ebe8;--line-hover:#b8d4c2;
+  --navy:#0b192c;--text:#1e293b;--muted:#526071;--subtle:#64748b;
+  --green:#007a29;--green-hover:#006321;--green-soft:#ecf7ef;--crit:#c2410c;
+  --radius:14px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-button,input,textarea{font-family:inherit}
+button{font-family:inherit}
+:is(button,a):focus-visible{outline:2px solid var(--green);outline-offset:2px}
 
-/* Top Product Bar */
-.topbar{position:sticky;top:0;z-index:40;height:56px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:16px}
-.tb-left{display:flex;align-items:center;gap:12px;min-width:0}
-.tb-logo{display:flex;align-items:center;gap:8px;padding-right:12px;border-right:1px solid var(--border)}
-.tb-logo img{height:24px;width:auto;display:block}
-.tb-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--navy);white-space:nowrap}
-.tb-badge{padding:2px 8px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);font-size:11px;font-weight:700;border:1px solid #bbf7d0}
-.tb-save{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap}
-.save-dot{width:7px;height:7px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
-.tb-right{display:flex;align-items:center;gap:8px}
-.tb-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--navy);font-size:12.5px;font-weight:650;cursor:pointer;white-space:nowrap;transition:.14s}
-.tb-btn:hover{background:var(--surface-2);border-color:#94a3b8}
-.tb-btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
-.tb-btn.primary:hover{background:#0f294a}
-.tb-btn.green{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
-.tb-btn.green:hover{background:#00581c}
+/* Minimal calm header */
+.top{height:64px;display:flex;align-items:center;justify-content:space-between;max-width:860px;margin:0 auto;padding:0 24px}
+.brand img{height:28px;width:auto;display:block}
+.back-link{font-size:13.5px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:8px;transition:.15s}
+.back-link:hover{background:#edf2ef;color:var(--navy)}
 
-/* 3-Pane SaaS Workspace */
-.app{display:grid;grid-template-columns:236px minmax(0,1fr) 316px;min-height:calc(100vh - 56px);max-width:1640px;margin:0 auto}
+/* Single calm column */
+.wrap{max-width:760px;margin:0 auto;padding:34px 24px 120px}
 
-/* Left Sidebar */
-.sidebar{background:var(--surface);border-right:1px solid var(--border);padding:16px 12px;display:flex;flex-direction:column;gap:18px;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto}
-.ws-box{padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
-.ws-label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);margin-bottom:4px}
-.ws-input{width:100%;border:0;background:transparent;font-size:13px;font-weight:700;color:var(--navy);padding:0;outline:none}
-.ws-input::placeholder{color:#94a3b8}
-.sb-group h3{margin:0 0 6px;padding:0 10px;font-size:10.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2)}
-.sb-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;text-align:left;transition:.12s}
-.sb-item:hover{background:var(--surface-2);color:var(--navy)}
-.sb-item.active{background:var(--green-soft);color:var(--green-dark);font-weight:700}
-.sb-count{font-size:11.5px;font-weight:700;color:var(--muted-2);font-variant-numeric:tabular-nums;background:var(--surface-2);padding:1px 7px;border-radius:999px;border:1px solid var(--border)}
-.sb-item.active .sb-count{background:#fff;color:var(--green-dark);border-color:#bbf7d0}
-.sev-pills{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 4px}
-.mini-pill{padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:11.5px;font-weight:650;cursor:pointer;text-align:center}
-.mini-pill:hover{border-color:#94a3b8}
-.mini-pill.active{background:var(--navy);border-color:var(--navy);color:#fff}
-.sb-tools{margin-top:auto;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:4px}
-.sb-link{padding:7px 10px;border-radius:8px;font-size:12.5px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;align-items:center}
-.sb-link:hover{background:var(--surface-2);color:var(--navy)}
+.hero{text-align:center;margin-bottom:36px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--green-soft);color:var(--green);font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:14px}
+.hero h1{margin:0 0 12px;font-size:clamp(30px,4.5vw,44px);line-height:1.12;letter-spacing:-.03em;color:var(--navy);font-weight:800}
+.hero p{margin:0 auto;max-width:540px;color:var(--muted);font-size:16.5px;line-height:1.6}
 
-/* Center Workspace */
-.main{padding:20px 22px 48px;min-width:0}
-.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.page-head h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
-.page-head p{margin:2px 0 0;font-size:13px;color:var(--muted)}
-.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow-sm)}
-.kpi span{display:block;font-size:11.5px;font-weight:650;color:var(--muted-2)}
-.kpi b{display:block;font-size:24px;font-weight:800;color:var(--navy);letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums;line-height:1.1}
-.kpi small{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}
-.kpi.crit b{color:var(--crit)}
-.kpi.ok b{color:var(--green-dark)}
+/* Simple Progress Card */
+.progress-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:22px;box-shadow:0 2px 10px rgba(11,25,44,.03)}
+.prog-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.prog-score{font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.prog-score span{font-size:14px;font-weight:600;color:var(--muted);margin-left:8px;letter-spacing:0}
+.prog-status{font-size:13.5px;font-weight:700;color:var(--green)}
+.prog-track{height:8px;background:#e8eeea;border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#008a2e,#22c55e);border-radius:999px;transition:width .25s ease}
 
-/* Toolbar */
-.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;box-shadow:var(--shadow-sm)}
-.search-wrap{position:relative;flex:1 1 240px;max-width:380px}
-.search-wrap input{width:100%;height:34px;padding:0 12px 0 32px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);font-size:13px;color:var(--ink);outline:none}
-.search-wrap input:focus{border-color:var(--green-dark);background:#fff}
-.search-ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:13px;pointer-events:none}
-.tb-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface-2)}
-.seg button{border:0;background:transparent;padding:6px 10px;font-size:12px;font-weight:650;color:var(--muted);cursor:pointer}
-.seg button.active{background:var(--surface);color:var(--navy);box-shadow:0 1px 2px rgba(15,23,42,.08)}
+/* Calm underline tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid #f0f4f1}
+.tab{border:0;background:transparent;padding:8px 14px;min-height:38px;border-radius:999px;font-size:13.5px;font-weight:650;color:var(--muted);cursor:pointer;transition:.15s}
+.tab:hover{color:var(--navy);background:#f2f6f3}
+.tab.active{background:var(--navy);color:#fff}
 
-/* SaaS Table Board */
-.board{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden}
-.board-head{display:grid;grid-template-columns:36px minmax(0,1fr) 96px 116px 34px;gap:12px;padding:10px 16px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2)}
-.row{border-bottom:1px solid var(--border);transition:background .12s}
-.row:last-child{border-bottom:0}
-.row-main{display:grid;grid-template-columns:36px minmax(0,1fr) 96px 116px 34px;gap:12px;align-items:center;padding:12px 16px;cursor:pointer}
-.row-main:hover{background:#f9fbfd}
-.row.done .row-main{background:#f4fbf6}
-.row.done .row-title{color:var(--green-dark);text-decoration:line-through;text-decoration-color:rgba(0,110,36,.35)}
-.chk{width:19px;height:19px;border-radius:6px;border:1.5px solid #cbd5e1;background:#fff;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;transition:.12s}
-.row.done .chk{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
-.chk svg{width:12px;height:12px;opacity:0}
-.row.done .chk svg{opacity:1}
-.row-title{font-weight:650;font-size:13.5px;color:var(--navy);line-height:1.35}
-.row-sub{font-size:11.5px;color:var(--muted-2);margin-top:2px;font-weight:500}
-.pill{display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:750;text-transform:capitalize;white-space:nowrap}
-.pill.critical{background:var(--crit-soft);color:var(--crit);border:1px solid var(--crit-border)}
-.pill.high{background:var(--high-soft);color:var(--high);border:1px solid var(--high-border)}
-.pill.recommended{background:var(--rec-soft);color:var(--rec);border:1px solid var(--rec-border)}
-.stack-tag{font-size:11.5px;font-weight:600;color:var(--muted);background:var(--surface-2);border:1px solid var(--border);padding:3px 8px;border-radius:6px;white-space:nowrap;text-align:center}
-.chev{width:28px;height:28px;border-radius:6px;border:0;background:transparent;color:var(--muted-2);cursor:pointer;display:grid;place-items:center;font-size:12px;transition:transform .16s}
-.row.open .chev{transform:rotate(180deg);color:var(--navy);background:var(--surface-2)}
-.row-drawer{display:none;padding:0 16px 14px 64px;font-size:13px;color:var(--muted);line-height:1.55;background:#fcfdfe}
-.row.open .row-drawer{display:block}
-.qa-box{padding:10px 12px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);border-left:3px solid var(--green-dark)}
-.qa-box b{color:var(--navy)}
-.qa-box code{background:#e2e8f0;padding:1px 5px;border-radius:4px;font-size:12px;color:#0f172a}
-.empty-state{padding:36px 20px;text-align:center;color:var(--muted);font-size:13.5px}
+/* Airy Checklist Cards */
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;transition:border-color .15s,background .15s,box-shadow .15s}
+.item:hover{border-color:var(--line-hover);box-shadow:0 4px 12px rgba(11,25,44,.035)}
+.item.done{background:#f4faf6;border-color:#b6e0c3}
+.item-row{display:flex;align-items:flex-start;gap:14px;min-height:28px}
+.check-btn{width:24px;height:24px;margin-top:1px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;transition:.15s;padding:0}
+.item.done .check-btn{background:var(--green);border-color:var(--green);color:#fff}
+.check-btn svg{width:13px;height:13px;opacity:0;transition:opacity .12s}
+.item.done .check-btn svg{opacity:1}
+.item-text{flex:1 1 auto;min-width:0;cursor:pointer}
+.item-title{font-size:15.5px;font-weight:650;color:var(--navy);line-height:1.4}
+.item.done .item-title{color:var(--green)}
+.item-meta{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:12.5px;color:var(--subtle)}
+.crit-dot{display:inline-flex;align-items:center;gap:5px;color:var(--crit);font-weight:650}
+.crit-dot:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--crit)}
+.help-toggle{border:0;background:transparent;padding:4px 8px;font-size:12.5px;font-weight:650;color:var(--muted);cursor:pointer;border-radius:6px;white-space:nowrap;flex:0 0 auto}
+.help-toggle:hover{background:#f1f5f2;color:var(--navy)}
+.qa{display:none;margin:12px 0 2px 38px;padding:12px 14px;border-radius:10px;background:#f7faf8;color:var(--muted);font-size:13.5px;line-height:1.55}
+.qa code{background:#e6ece8;padding:1px 5px;border-radius:4px;font-size:12.5px;color:var(--navy)}
+.item.open .qa{display:block}
 
-/* Right Inspector Panel */
-.inspector{background:var(--surface);border-left:1px solid var(--border);padding:18px 16px;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;display:flex;flex-direction:column;gap:16px}
-.ring-card{padding:16px;border-radius:12px;background:linear-gradient(145deg,#07182f 0%,#0b2842 100%);color:#fff;display:flex;align-items:center;gap:14px}
-.ring{width:76px;height:76px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#22c55e calc(var(--pct,0)*1%),rgba(255,255,255,.14) 0)}
-.ring-in{width:60px;height:60px;border-radius:50%;background:#07182f;display:grid;place-items:center;font-size:19px;font-weight:850;color:#fff;font-variant-numeric:tabular-nums}
-.ring-meta small{font-size:10.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#86efac}
-.ring-meta b{display:block;font-size:17px;line-height:1.2;margin-top:2px}
-.ring-meta span{display:block;font-size:12px;color:#cbd5e1;margin-top:2px}
-.health-block h4,.report-block h4{margin:0 0 10px;font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2)}
-.bar-row{margin-bottom:10px}
-.bar-row:last-child{margin-bottom:0}
-.bar-top{display:flex;justify-content:space-between;font-size:12px;font-weight:650;color:var(--navy);margin-bottom:4px}
-.bar-top span{color:var(--muted-2);font-variant-numeric:tabular-nums}
-.bar-track{height:6px;border-radius:999px;background:#e2e8f0;overflow:hidden}
-.bar-fill{height:100%;border-radius:999px;background:var(--green-dark);transition:width .2s}
-.report-ta{width:100%;height:165px;padding:10px 12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-2);color:#0f172a;font:11.5px/1.5 Consolas,"SFMono-Regular",Menlo,monospace;resize:vertical;outline:none}
-.ins-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.ins-cta{margin-top:auto;padding:12px;border-radius:10px;background:var(--green-soft);border:1px solid #bbf7d0}
-.ins-cta b{display:block;font-size:12.5px;color:var(--navy)}
-.ins-cta p{margin:3px 0 8px;font-size:12px;color:var(--muted)}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:650;box-shadow:var(--shadow-md);opacity:0;pointer-events:none;transition:opacity .18s;z-index:60}
-.toast.show{opacity:1}
+/* Calm quiet footer links */
+.more-tools{margin-top:44px;padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.more-tools span{font-size:13.5px;color:var(--muted);font-weight:600}
+.more-links{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;font-weight:650;color:var(--green)}
+.more-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.reset-link{border:0;background:transparent;color:var(--subtle);font-size:12.5px;font-weight:600;cursor:pointer;padding:6px 0;margin-top:14px;text-decoration:underline;text-underline-offset:3px}
+.reset-link:hover{color:var(--navy)}
 
-@media(max-width:1180px){
-  .app{grid-template-columns:220px minmax(0,1fr)}
-  .inspector{grid-column:1 / -1;position:static;height:auto;border-left:0;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(3,1fr);align-items:start}
-  .ins-cta{margin-top:0}
-}
-@media(max-width:860px){
-  .app{grid-template-columns:1fr}
-  .sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border)}
-  .kpi-strip{grid-template-columns:1fr 1fr}
-  .inspector{grid-template-columns:1fr}
-  .board-head{display:none}
-  .row-main{grid-template-columns:28px minmax(0,1fr) 30px;gap:10px}
-  .row-main .pill,.row-main .stack-tag{display:none}
-  .row-drawer{padding-left:16px}
-  .tb-save,.tb-badge{display:none}
-}
-@media print{
-  .topbar,.sidebar,.toolbar,.chev,.ins-actions,.ins-cta,.toast{display:none!important}
-  .app{display:block}
-  .inspector{position:static;height:auto;border:0}
-  .row-drawer{display:block!important;padding-left:16px}
+/* Single clean sticky bottom action bar (CRO!) */
+.dock{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:min(712px,calc(100% - 28px));background:rgba(11,25,44,.95);backdrop-filter:blur(10px);color:#fff;border-radius:999px;padding:10px 12px 10px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 16px 40px rgba(11,25,44,.22);z-index:40}
+.dock-info{font-size:13.5px;font-weight:650;color:#e2e8f0;white-space:nowrap}
+.dock-info b{color:#fff;font-variant-numeric:tabular-nums}
+.dock-btns{display:flex;align-items:center;gap:8px}
+.d-btn{height:40px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:750;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:.15s}
+.d-btn.copy{background:rgba(255,255,255,.14);color:#fff}
+.d-btn.copy:hover{background:rgba(255,255,255,.22)}
+.d-btn.cta{background:#16a34a;color:#fff}
+.d-btn.cta:hover{background:#15803d}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){
+  .wrap{padding:24px 16px 136px}
+  .progress-card{padding:18px}
+  .prog-top{flex-direction:column;gap:4px}
+  .qa{margin-left:0}
+  .dock{border-radius:18px;padding:12px 14px;flex-direction:column;align-items:stretch;gap:10px;text-align:center}
+  .dock-btns{display:grid;grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="tb-left">
-    <a class="tb-logo" href="/" aria-label="MoveX Digital Home"><img src="/assets/movex-digital-logo.webp" alt="MoveX Digital" width="110" height="31"></a>
-    <div class="tb-title">Tracking Audit Studio <span class="tb-badge">Free · v2027</span></div>
-    <div class="tb-save"><span class="save-dot"></span>Auto-saved locally</div>
-  </div>
-  <div class="tb-right">
-    <button type="button" class="tb-btn" id="btn-print">Print / PDF</button>
-    <button type="button" class="tb-btn green" id="btn-export-top">Export .md</button>
-    <a class="tb-btn primary" href="/#contact">Book Fix ↗</a>
-  </div>
+<header class="top">
+  <a class="brand" href="/" aria-label="MoveX Digital home"><img src="/assets/movex-digital-logo.webp" alt="MoveX Digital" width="110" height="31"></a>
+  <a class="back-link" href="/">← Back to site</a>
 </header>
 
-<div class="app">
-  <!-- Left Product Sidebar -->
-  <aside class="sidebar" aria-label="Audit workspace navigation">
-    <div class="ws-box">
-      <div class="ws-label">Client Workspace</div>
-      <input type="text" id="ws-name" class="ws-input" placeholder="e.g. Acme Law Firm" aria-label="Client workspace name">
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Free 2-Minute Check · No signup needed</span>
+    <h1>Is your conversion tracking leaking ad spend?</h1>
+    <p>Check off what’s already working on your site. We’ll calculate your score and show which fixes matter most.</p>
+  </section>
+
+  <section class="progress-card" aria-label="Audit progress">
+    <div class="prog-top">
+      <div class="prog-score" id="score-pct">0% <span id="score-count">0 of 24 checked</span></div>
+      <div class="prog-status" id="score-grade">Let’s get started</div>
     </div>
-
-    <div class="sb-group">
-      <h3>Audit Stack</h3>
-      <button type="button" class="sb-item active" data-cat="all"><span>All Checks</span><span class="sb-count" id="nav-all">0/24</span></button>
-      <button type="button" class="sb-item" data-cat="ga4"><span>GA4 &amp; GTM</span><span class="sb-count" id="nav-ga4">0/6</span></button>
-      <button type="button" class="sb-item" data-cat="gads"><span>Google Ads &amp; OCI</span><span class="sb-count" id="nav-gads">0/6</span></button>
-      <button type="button" class="sb-item" data-cat="sgtm"><span>Server-Side GTM</span><span class="sb-count" id="nav-sgtm">0/6</span></button>
-      <button type="button" class="sb-item" data-cat="meta"><span>Meta Pixel &amp; CAPI</span><span class="sb-count" id="nav-meta">0/6</span></button>
+    <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-bar">
+      <div class="prog-fill" id="prog-fill"></div>
     </div>
-
-    <div class="sb-group">
-      <h3>Priority Filter</h3>
-      <div class="sev-pills">
-        <button type="button" class="mini-pill active" data-sev="all">All</button>
-        <button type="button" class="mini-pill" data-sev="critical">Critical</button>
-        <button type="button" class="mini-pill" data-sev="high">High</button>
-        <button type="button" class="mini-pill" data-sev="recommended">Rec.</button>
-      </div>
+    <div class="tabs" role="tablist" aria-label="Filter by platform">
+      <button type="button" class="tab active" data-cat="all">All (24)</button>
+      <button type="button" class="tab" data-cat="ga4">GA4 &amp; GTM</button>
+      <button type="button" class="tab" data-cat="gads">Google Ads</button>
+      <button type="button" class="tab" data-cat="sgtm">Server-Side</button>
+      <button type="button" class="tab" data-cat="meta">Meta CAPI</button>
     </div>
+  </section>
 
-    <div class="sb-tools">
-      <a class="sb-link" href="/google-ads-roi-calculator/"><span>ROI Calculator</span><span>↗</span></a>
-      <a class="sb-link" href="/negative-keyword-library/"><span>Negative Keywords</span><span>↗</span></a>
-      <a class="sb-link" href="/insights/google-ads-enhanced-conversions-gtm-setup-guide/"><span>Enhanced Conv. Guide</span><span>↗</span></a>
-      <a class="sb-link" href="/"><span>movexagency.com</span><span>↗</span></a>
+  <div class="list" id="list" aria-live="polite"></div>
+
+  <div style="text-align:center">
+    <button type="button" class="reset-link" id="btn-reset">Reset checklist</button>
+  </div>
+
+  <section class="more-tools" aria-label="Related free tools">
+    <span>More free tools:</span>
+    <div class="more-links">
+      <a href="/google-ads-roi-calculator/">Google Ads ROI Calculator →</a>
+      <a href="/negative-keyword-library/">Negative Keyword Library →</a>
+      <a href="/insights/google-ads-enhanced-conversions-gtm-setup-guide/">Enhanced Conversions Guide →</a>
     </div>
-  </aside>
+  </section>
+</main>
 
-  <!-- Center App Workspace -->
-  <main class="main">
-    <div class="page-head">
-      <div>
-        <h1>Conversion Tracking Audit</h1>
-        <p>Click any row to inspect the DevTools QA verification step. Weighted: Critical (3pt) · High (2pt) · Rec (1pt).</p>
-      </div>
-    </div>
-
-    <section class="kpi-strip" aria-label="Audit metrics">
-      <div class="kpi ok"><span>Readiness Score</span><b id="kpi-pct">0%</b><small id="kpi-grade">Critical Leaks</small></div>
-      <div class="kpi crit"><span>Critical Open</span><b id="kpi-crit-open">8</b><small>Must fix before scaling</small></div>
-      <div class="kpi"><span>Checks Passed</span><b id="kpi-passed">0/24</b><small>Across 4 tracking layers</small></div>
-      <div class="kpi"><span>Weighted Points</span><b id="kpi-pts">0/51</b><small>Impact-weighted total</small></div>
-    </section>
-
-    <div class="toolbar">
-      <div class="search-wrap">
-        <span class="search-ico">⌕</span>
-        <input type="search" id="search-in" placeholder="Search checks (e.g. event_id, gclid, Consent, ITP)…" aria-label="Search audit checks">
-      </div>
-      <div class="tb-actions">
-        <div class="seg" role="group" aria-label="Status filter">
-          <button type="button" class="active" data-status="all">All</button>
-          <button type="button" data-status="open">Remaining</button>
-          <button type="button" data-status="done">Passed</button>
-        </div>
-        <button type="button" class="tb-btn" id="btn-expand-all">Expand QA</button>
-        <button type="button" class="tb-btn" id="btn-reset">Reset</button>
-      </div>
-    </div>
-
-    <section class="board" aria-label="Audit checklist table">
-      <div class="board-head">
-        <div></div>
-        <div>Check &amp; Diagnostic</div>
-        <div>Priority</div>
-        <div>Layer</div>
-        <div></div>
-      </div>
-      <div id="rows-container"></div>
-    </section>
-  </main>
-
-  <!-- Right Live Inspector Panel -->
-  <aside class="inspector" aria-label="Live score and export panel">
-    <div class="ring-card">
-      <div class="ring" id="score-ring" style="--pct:0">
-        <div class="ring-in" id="score-pct">0%</div>
-      </div>
-      <div class="ring-meta">
-        <small>Health Status</small>
-        <b id="score-grade">Critical Leaks</b>
-        <span id="score-sub">0 of 24 checks passed</span>
-      </div>
-    </div>
-
-    <div class="health-block">
-      <h4>Layer Health Breakdown</h4>
-      <div id="health-bars"></div>
-    </div>
-
-    <div class="report-block">
-      <h4>Client-Ready Report (.md)</h4>
-      <textarea id="report-box" class="report-ta" readonly aria-label="Markdown audit report preview"></textarea>
-      <div class="ins-actions">
-        <button type="button" class="tb-btn green" id="btn-copy">Copy Report</button>
-        <button type="button" class="tb-btn" id="btn-dl-md">Download .md</button>
-      </div>
-    </div>
-
-    <div class="ins-cta">
-      <b>Want our engineers to fix leaks?</b>
-      <p>Copy your report above and send it to MoveX Digital for a hands-on GA4, sGTM &amp; CAPI rebuild.</p>
-      <a class="tb-btn primary" style="width:100%" href="/#contact">Request Tracking Audit ↗</a>
-    </div>
-  </aside>
+<div class="dock" aria-label="Quick actions">
+  <div class="dock-info">Score: <b id="dock-pct">0%</b> · <span id="dock-crit">8 critical open</span></div>
+  <div class="dock-btns">
+    <button type="button" class="d-btn copy" id="btn-copy">Copy Summary</button>
+    <a class="d-btn cta" href="/#contact">Get Free Fix Help ↗</a>
+  </div>
 </div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
   const STORAGE_KEY = "movex_gtm_audit_v1";
-  const WS_KEY = "movex_gtm_audit_ws_v1";
   const WEIGHTS = { critical: 3, high: 2, recommended: 1 };
   const CAT_LABELS = { ga4: "GA4 & GTM", gads: "Google Ads", sgtm: "Server-Side", meta: "Meta CAPI" };
 
   const CHECKS = [
     { id:"ga1", cat:"ga4", sev:"critical", title:"Single GTM Container & Zero Duplicate GA4 Configs", qa:"Check Chrome DevTools → Network for <code>collect?v=2</code>. Each page load must send exactly 1 <code>page_view</code> per Measurement ID." },
-    { id:"ga2", cat:"ga4", sev:"critical", title:"Key Events Fire Only on Confirmed Submissions", qa:"Trigger a blank form submit in GTM Preview; confirm the lead/booking event does NOT fire on validation errors." },
-    { id:"ga3", cat:"ga4", sev:"high", title:"Clean Cross-Domain & Unwanted Referral Exclusions", qa:"Exclude payment gateways (Stripe, PayPal) and booking iframes (Calendly) inside GA4 Data Stream settings." },
-    { id:"ga4", cat:"ga4", sev:"high", title:"Consent Mode v2 Signals Mapped Correctly", qa:"Inspect GTM Preview → Consent tab for <code>ad_storage</code>, <code>analytics_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code>." },
-    { id:"ga5", cat:"ga4", sev:"recommended", title:"Internal Staff & Dev Traffic Filtered Out", qa:"Add office IPs or internal query flags in GA4 Data Filters so testing never pollutes conversion rates." },
-    { id:"ga6", cat:"ga4", sev:"recommended", title:"Consistent UTM Naming Convention Documented", qa:"Keep lowercase <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code> across email, LinkedIn, and X links." },
-    { id:"ad1", cat:"gads", sev:"critical", title:"Primary Goals Limited to Real Revenue / Qualified Leads", qa:"Move page views, scroll depth, and newsletter signups to Secondary so Smart Bidding optimizes strictly for calls/bookings/sales." },
-    { id:"ad2", cat:"gads", sev:"critical", title:"Enhanced Conversions Active (SHA-256 User-Provided Data)", qa:"Verify Google Ads Diagnostics shows 'Recording Enhanced Conversions' with normalized lowercase email/E.164 phone." },
-    { id:"ad3", cat:"gads", sev:"high", title:"Zero Double-Counting Between GA4 Imports & Native Tags", qa:"Never keep both a GA4 imported purchase/lead AND a native Google Ads tag set to Primary for the same action." },
-    { id:"ad4", cat:"gads", sev:"high", title:"Qualified Phone Call Tracking (CallRail / DNI) Connected", qa:"Confirm call duration threshold (e.g. 60s+) prevents wrong-number or hang-up calls from counting as conversions." },
-    { id:"ad5", cat:"gads", sev:"high", title:"GCLID Captured & Stored in CRM for Offline Import (OCI)", qa:"Submit a test lead and verify the <code>gclid</code> value persists inside GoHighLevel, HubSpot, Clio, or Salesforce." },
-    { id:"ad6", cat:"gads", sev:"recommended", title:"Dynamic Conversion Value Passed for Purchases / Tiers", qa:"Pass exact order value + currency (e.g. <code>USD</code>) or estimated lead values for value-based bidding." },
-    { id:"sg1", cat:"sgtm", sev:"critical", title:"First-Party Custom Subdomain Mapped (e.g. sst.domain.com)", qa:"Confirm DNS A/CNAME points to your sGTM host (Stape.io / Cloud Run) with valid HTTPS certificate—not default provider URL." },
-    { id:"sg2", cat:"sgtm", sev:"high", title:"Web & Server Container Transport URL Verified", qa:"Check DevTools Network to confirm GA4 hits route to your first-party subdomain with HTTP 200 responses." },
-    { id:"sg3", cat:"sgtm", sev:"high", title:"Cookie Keeper / First-Party Cookie Persistence Active", qa:"Verify client-side cookies survive Safari ITP 7-day resets via server-set <code>Set-Cookie</code> headers." },
-    { id:"sg4", cat:"sgtm", sev:"critical", title:"PII & Sensitive Health Data Stripped Before Forwarding", qa:"For medical/psychology/legal sites, block diagnosis names, form notes, and sensitive URL paths from leaving the server container." },
-    { id:"sg5", cat:"sgtm", sev:"high", title:"Debug Preview Header & Health Monitoring Active", qa:"Test both Web and Server Preview containers side by side and enable uptime alerts on your hosting tier." },
-    { id:"sg6", cat:"sgtm", sev:"recommended", title:"Hosting Cost Sized to Actual Monthly Hit Volume", qa:"Compare Stape.io vs. Google Cloud Run monthly billing against real server request volume before upgrading." },
-    { id:"mt1", cat:"meta", sev:"critical", title:"Shared event_id Deduplication on Browser + Server Events", qa:"In Meta Events Manager → Test Events, confirm matching <code>event_id</code> shows 'Deduplicated' (never 2x counted)." },
-    { id:"mt2", cat:"meta", sev:"critical", title:"Domain Verification & Aggregated Event Check Clean", qa:"Verify your sending domain shows 'Verified' inside Meta Business Settings with zero pixel ownership conflicts." },
-    { id:"mt3", cat:"meta", sev:"high", title:"Event Match Quality (EMQ) >= 7.0 on Lead / Purchase", qa:"Inspect Events Manager parameters: pass hashed email, phone, <code>fbp</code>, <code>fbc</code>, IP, and User-Agent." },
-    { id:"mt4", cat:"meta", sev:"high", title:"fbc Cookie & fbclid Preserved Across Redirects", qa:"Open a test URL with <code>?fbclid=test123</code> and verify <code>_fbc</code> writes cleanly to first-party cookies." },
-    { id:"mt5", cat:"meta", sev:"high", title:"Purchase / Lead Value & Currency Parameters Valid", qa:"Check Events Manager Diagnostics for zero 'Invalid currency' or 'Missing value' warnings." },
-    { id:"mt6", cat:"meta", sev:"recommended", title:"Automatic Advanced Matching & Event Setup Tool Audited", qa:"Disable unwanted auto-detected button rules that accidentally trigger duplicate Lead events." }
+    { id:"ga2", cat:"ga4", sev:"critical", title:"Key Events Fire Only on Confirmed Submissions", qa:"Submit a blank form in GTM Preview and confirm the lead event does NOT fire on validation errors." },
+    { id:"ga3", cat:"ga4", sev:"high", title:"Clean Cross-Domain & Unwanted Referral Exclusions", qa:"Exclude payment gateways (Stripe, PayPal) and booking iframes (Calendly) in GA4 Data Stream settings." },
+    { id:"ga4", cat:"ga4", sev:"high", title:"Consent Mode v2 Signals Mapped Correctly", qa:"Check GTM Preview → Consent tab for <code>ad_storage</code>, <code>analytics_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code>." },
+    { id:"ga5", cat:"ga4", sev:"recommended", title:"Internal Staff & Dev Traffic Filtered Out", qa:"Add office IPs or internal query flags in GA4 Data Filters so team tests never skew conversion rates." },
+    { id:"ga6", cat:"ga4", sev:"recommended", title:"Consistent UTM Naming Convention Documented", qa:"Keep lowercase <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code> across ads, email, and social links." },
+    { id:"ad1", cat:"gads", sev:"critical", title:"Primary Goals Limited to Real Revenue / Qualified Leads", qa:"Move page views, scroll depth, and newsletter signups to Secondary so Smart Bidding focuses on real calls, bookings, or sales." },
+    { id:"ad2", cat:"gads", sev:"critical", title:"Enhanced Conversions Active (SHA-256 User Data)", qa:"Confirm Google Ads Diagnostics shows 'Recording Enhanced Conversions' with lowercase email / E.164 phone." },
+    { id:"ad3", cat:"gads", sev:"high", title:"Zero Double-Counting Between GA4 Imports & Native Tags", qa:"Never keep both a GA4 imported action AND a native Google Ads tag set to Primary for the same conversion." },
+    { id:"ad4", cat:"gads", sev:"high", title:"Qualified Phone Call Tracking (CallRail / DNI) Connected", qa:"Use a duration rule (e.g. 60s+) so hang-ups and wrong numbers never count as conversions." },
+    { id:"ad5", cat:"gads", sev:"high", title:"GCLID Captured & Stored in CRM for Offline Import (OCI)", qa:"Submit a test lead and verify the <code>gclid</code> saves inside GoHighLevel, HubSpot, Clio, or Salesforce." },
+    { id:"ad6", cat:"gads", sev:"recommended", title:"Dynamic Conversion Value Passed for Purchases / Tiers", qa:"Pass exact value + currency (e.g. <code>USD</code>) so value-based bidding prioritizes higher-value clients." },
+    { id:"sg1", cat:"sgtm", sev:"critical", title:"First-Party Custom Subdomain Mapped (sst.yourdomain.com)", qa:"Point DNS A/CNAME to your sGTM host (Stape.io / Cloud Run) with HTTPS enabled." },
+    { id:"sg2", cat:"sgtm", sev:"high", title:"Web & Server Container Transport URL Verified", qa:"Check DevTools Network to confirm hits route to your first-party subdomain with HTTP 200." },
+    { id:"sg3", cat:"sgtm", sev:"high", title:"Cookie Keeper / First-Party Cookie Persistence Active", qa:"Verify cookies survive Safari ITP 7-day resets via server-set <code>Set-Cookie</code> headers." },
+    { id:"sg4", cat:"sgtm", sev:"critical", title:"PII & Sensitive Health Data Stripped Before Forwarding", qa:"For medical, therapy, or legal sites, block diagnosis names and sensitive form notes from leaving the server container." },
+    { id:"sg5", cat:"sgtm", sev:"high", title:"Debug Preview Header & Health Monitoring Active", qa:"Test Web + Server Preview side by side and enable uptime alerts on your hosting tier." },
+    { id:"sg6", cat:"sgtm", sev:"recommended", title:"Hosting Cost Sized to Actual Monthly Hit Volume", qa:"Compare Stape.io vs. Google Cloud Run billing against real request volume before upgrading." },
+    { id:"mt1", cat:"meta", sev:"critical", title:"Shared event_id Deduplication on Browser + Server Events", qa:"In Meta Events Manager → Test Events, confirm matching <code>event_id</code> shows 'Deduplicated'." },
+    { id:"mt2", cat:"meta", sev:"critical", title:"Domain Verification & Aggregated Event Check Clean", qa:"Verify your domain shows 'Verified' in Meta Business Settings with no pixel ownership conflicts." },
+    { id:"mt3", cat:"meta", sev:"high", title:"Event Match Quality (EMQ) >= 7.0 on Lead / Purchase", qa:"Pass hashed email, phone, <code>fbp</code>, <code>fbc</code>, IP, and User-Agent." },
+    { id:"mt4", cat:"meta", sev:"high", title:"fbc Cookie & fbclid Preserved Across Redirects", qa:"Open a test URL with <code>?fbclid=test123</code> and verify <code>_fbc</code> writes to first-party cookies." },
+    { id:"mt5", cat:"meta", sev:"high", title:"Purchase / Lead Value & Currency Parameters Valid", qa:"Check Events Manager Diagnostics for zero currency or missing value warnings." },
+    { id:"mt6", cat:"meta", sev:"recommended", title:"Automatic Advanced Matching & Event Setup Tool Audited", qa:"Turn off unwanted auto-detected button rules that double-fire Lead events." }
   ];
 
   let activeCat = "all";
-  let activeSev = "all";
-  let activeStatus = "all";
-  let query = "";
   let checked = new Set();
-  let expanded = new Set();
-  let expandAll = false;
+  let openIds = new Set();
 
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
     if (Array.isArray(saved)) saved.forEach(id => checked.add(id));
-    document.getElementById("ws-name").value = localStorage.getItem(WS_KEY) || "";
   } catch (_) {}
 
   const save = () => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...checked]));
-      localStorage.setItem(WS_KEY, document.getElementById("ws-name").value || "");
-    } catch (_) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...checked])); } catch (_) {}
   };
 
   const getGrade = (pct) => {
-    if (pct >= 90) return ["Enterprise Ready", "Clean attribution across web, server & ads."];
-    if (pct >= 70) return ["Tracking Solid", "Strong setup—fix remaining high leaks."];
-    if (pct >= 40) return ["Needs Cleanup", "Gaps are likely skewing Smart Bidding."];
-    return ["Critical Leaks", "Fix critical checks before scaling spend."];
-  };
-
-  const buildReport = (pct, grade, missingCrit, missingHigh) => {
-    const ws = (document.getElementById("ws-name").value || "Client Account").trim();
-    const lines = [
-      `# Tracking Audit Report — ${ws}`,
-      `Score: ${pct}% (${grade}) · ${checked.size}/${CHECKS.length} passed`,
-      `Date: ${new Date().toISOString().slice(0, 10)}`,
-      ``
-    ];
-    if (missingCrit.length) {
-      lines.push(`## Critical Fixes (${missingCrit.length})`);
-      missingCrit.forEach(c => lines.push(`- [ ] ${c.title}`));
-      lines.push(``);
-    }
-    if (missingHigh.length) {
-      lines.push(`## High Priority (${missingHigh.length})`);
-      missingHigh.forEach(c => lines.push(`- [ ] ${c.title}`));
-    }
-    if (!missingCrit.length && !missingHigh.length) {
-      lines.push(`All Critical & High priority checks passed!`);
-    }
-    return lines.join("\n").trim();
-  };
-
-  const toast = (msg) => {
-    const el = document.getElementById("toast");
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(window.__mxToast);
-    window.__mxToast = setTimeout(() => el.classList.remove("show"), 2200);
+    if (checked.size === 0) return "Let’s get started";
+    if (pct >= 90) return "Looking great!";
+    if (pct >= 70) return "Almost solid";
+    if (pct >= 40) return "Needs a few fixes";
+    return "Critical leaks open";
   };
 
   const render = () => {
-    const q = query.trim().toLowerCase();
-    const filtered = CHECKS.filter(c => {
-      if (activeCat !== "all" && c.cat !== activeCat) return false;
-      if (activeSev !== "all" && c.sev !== activeSev) return false;
-      if (activeStatus === "open" && checked.has(c.id)) return false;
-      if (activeStatus === "done" && !checked.has(c.id)) return false;
-      if (q && !(c.title + " " + c.qa + " " + CAT_LABELS[c.cat]).toLowerCase().includes(q)) return false;
-      return true;
-    });
+    const listEl = document.getElementById("list");
+    listEl.innerHTML = "";
+    const items = activeCat === "all" ? CHECKS : CHECKS.filter(c => c.cat === activeCat);
 
-    const cont = document.getElementById("rows-container");
-    cont.innerHTML = "";
-    if (!filtered.length) {
-      cont.innerHTML = `<div class="empty-state">No checks match the active filters. Clear search or switch back to <strong>All Checks</strong>.</div>`;
-    } else {
-      filtered.forEach(item => {
-        const isDone = checked.has(item.id);
-        const isOpen = expandAll || expanded.has(item.id);
-        const row = document.createElement("div");
-        row.className = "row" + (isDone ? " done" : "") + (isOpen ? " open" : "");
+    items.forEach(item => {
+      const done = checked.has(item.id);
+      const isOpen = openIds.has(item.id);
+      const el = document.createElement("div");
+      el.className = "item" + (done ? " done" : "") + (isOpen ? " open" : "");
 
-        const main = document.createElement("div");
-        main.className = "row-main";
+      const row = document.createElement("div");
+      row.className = "item-row";
 
-        const chk = document.createElement("button");
-        chk.type = "button";
-        chk.className = "chk";
-        chk.setAttribute("aria-label", (isDone ? "Uncheck " : "Check ") + item.title);
-        chk.setAttribute("aria-pressed", String(isDone));
-        chk.innerHTML = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3"/></svg>`;
-        chk.addEventListener("click", (e) => {
-          e.stopPropagation();
-          checked.has(item.id) ? checked.delete(item.id) : checked.add(item.id);
-          save();
-          render();
-        });
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "check-btn";
+      btn.setAttribute("aria-label", (done ? "Uncheck " : "Check ") + item.title);
+      btn.setAttribute("aria-pressed", String(done));
+      btn.innerHTML = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3"/></svg>`;
 
-        const textWrap = document.createElement("div");
-        textWrap.innerHTML = `<div class="row-title">${item.title}</div><div class="row-sub">${WEIGHTS[item.sev]} pts · Click row for DevTools QA step</div>`;
+      const toggleCheck = () => {
+        checked.has(item.id) ? checked.delete(item.id) : checked.add(item.id);
+        save();
+        render();
+      };
+      btn.addEventListener("click", toggleCheck);
 
-        const sev = document.createElement("span");
-        sev.className = `pill ${item.sev}`;
-        sev.textContent = item.sev === "recommended" ? "Rec." : item.sev;
+      const text = document.createElement("div");
+      text.className = "item-text";
+      text.addEventListener("click", toggleCheck);
+      const critTag = item.sev === "critical" ? `<span class="crit-dot">Critical</span>` : "";
+      text.innerHTML = `<div class="item-title">${item.title}</div><div class="item-meta">${critTag}<span>${CAT_LABELS[item.cat]}</span></div>`;
 
-        const stack = document.createElement("span");
-        stack.className = "stack-tag";
-        stack.textContent = CAT_LABELS[item.cat];
-
-        const chev = document.createElement("button");
-        chev.type = "button";
-        chev.className = "chev";
-        chev.setAttribute("aria-label", "Toggle QA guide");
-        chev.textContent = "▾";
-
-        main.addEventListener("click", () => {
-          if (expanded.has(item.id)) expanded.delete(item.id); else expanded.add(item.id);
-          expandAll = false;
-          document.getElementById("btn-expand-all").textContent = "Expand QA";
-          render();
-        });
-
-        main.append(chk, textWrap, sev, stack, chev);
-
-        const drawer = document.createElement("div");
-        drawer.className = "row-drawer";
-        drawer.innerHTML = `<div class="qa-box"><b>How to verify:</b> ${item.qa}</div>`;
-
-        row.append(main, drawer);
-        cont.appendChild(row);
+      const help = document.createElement("button");
+      help.type = "button";
+      help.className = "help-toggle";
+      help.textContent = isOpen ? "Hide guide" : "How to check";
+      help.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openIds.has(item.id) ? openIds.delete(item.id) : openIds.add(item.id);
+        render();
       });
-    }
 
-    // Sidebar counts
-    document.getElementById("nav-all").textContent = `${checked.size}/${CHECKS.length}`;
-    ["ga4","gads","sgtm","meta"].forEach(cat => {
-      const grp = CHECKS.filter(c => c.cat === cat);
-      const passed = grp.filter(c => checked.has(c.id)).length;
-      document.getElementById("nav-" + cat).textContent = `${passed}/${grp.length}`;
+      row.append(btn, text, help);
+
+      const qa = document.createElement("div");
+      qa.className = "qa";
+      qa.innerHTML = item.qa;
+
+      el.append(row, qa);
+      listEl.appendChild(el);
     });
 
-    // Layer health bars
-    const hb = document.getElementById("health-bars");
-    hb.innerHTML = "";
-    ["ga4","gads","sgtm","meta"].forEach(cat => {
-      const grp = CHECKS.filter(c => c.cat === cat);
-      const passed = grp.filter(c => checked.has(c.id)).length;
-      const p = Math.round((passed / grp.length) * 100);
-      hb.innerHTML += `<div class="bar-row"><div class="bar-top"><strong>${CAT_LABELS[cat]}</strong><span>${p}% (${passed}/${grp.length})</span></div><div class="bar-track"><div class="bar-fill" style="width:${p}%"></div></div></div>`;
-    });
-
-    // Weighted KPIs
     const totalW = CHECKS.reduce((s, c) => s + WEIGHTS[c.sev], 0);
     const gotW = CHECKS.reduce((s, c) => s + (checked.has(c.id) ? WEIGHTS[c.sev] : 0), 0);
     const pct = Math.round((gotW / totalW) * 100);
-    const [grade, sub] = getGrade(pct);
-    const critAll = CHECKS.filter(c => c.sev === "critical");
-    const highAll = CHECKS.filter(c => c.sev === "high");
-    const critOpen = critAll.filter(c => !checked.has(c.id)).length;
+    const critOpen = CHECKS.filter(c => c.sev === "critical" && !checked.has(c.id)).length;
 
-    document.getElementById("kpi-pct").textContent = pct + "%";
-    document.getElementById("kpi-grade").textContent = grade;
-    document.getElementById("kpi-crit-open").textContent = String(critOpen);
-    document.getElementById("kpi-passed").textContent = `${checked.size}/${CHECKS.length}`;
-    document.getElementById("kpi-pts").textContent = `${gotW}/${totalW}`;
-
-    document.getElementById("score-ring").style.setProperty("--pct", pct);
-    document.getElementById("score-pct").textContent = pct + "%";
-    document.getElementById("score-grade").textContent = grade;
-    document.getElementById("score-sub").textContent = `${checked.size} of ${CHECKS.length} checks passed`;
-
-    document.getElementById("report-box").value = buildReport(
-      pct, grade,
-      critAll.filter(c => !checked.has(c.id)),
-      highAll.filter(c => !checked.has(c.id))
-    );
+    document.getElementById("score-pct").innerHTML = `${pct}% <span id="score-count">${checked.size} of ${CHECKS.length} checked</span>`;
+    document.getElementById("score-grade").textContent = getGrade(pct);
+    document.getElementById("prog-fill").style.width = pct + "%";
+    document.getElementById("prog-bar").setAttribute("aria-valuenow", String(pct));
+    document.getElementById("dock-pct").textContent = pct + "%";
+    document.getElementById("dock-crit").textContent = critOpen === 0 ? "All critical passed" : `${critOpen} critical open`;
   };
 
-  // Wire events
-  document.querySelectorAll(".sb-item").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".sb-item").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCat = btn.dataset.cat;
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      activeCat = tab.dataset.cat;
       render();
     });
-  });
-
-  document.querySelectorAll(".mini-pill").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".mini-pill").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeSev = btn.dataset.sev;
-      render();
-    });
-  });
-
-  document.querySelectorAll(".seg button").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".seg button").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeStatus = btn.dataset.status;
-      render();
-    });
-  });
-
-  document.getElementById("search-in").addEventListener("input", e => { query = e.target.value; render(); });
-  document.getElementById("ws-name").addEventListener("input", () => { save(); render(); });
-
-  document.getElementById("btn-expand-all").addEventListener("click", () => {
-    expandAll = !expandAll;
-    document.getElementById("btn-expand-all").textContent = expandAll ? "Collapse QA" : "Expand QA";
-    render();
   });
 
   document.getElementById("btn-reset").addEventListener("click", () => {
     checked.clear();
-    expanded.clear();
+    openIds.clear();
     save();
     render();
-    toast("Audit reset to 0%.");
   });
 
-  const downloadMd = () => {
-    const ws = (document.getElementById("ws-name").value || "movex-tracking-audit").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "movex-tracking-audit";
-    const blob = new Blob([document.getElementById("report-box").value], { type: "text/markdown;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = ws + "-audit-report.md";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    toast("Downloaded " + a.download);
-  };
-
-  document.getElementById("btn-dl-md").addEventListener("click", downloadMd);
-  document.getElementById("btn-export-top").addEventListener("click", downloadMd);
-  document.getElementById("btn-print").addEventListener("click", () => window.print());
-
   document.getElementById("btn-copy").addEventListener("click", async () => {
-    const text = document.getElementById("report-box").value;
+    const totalW = CHECKS.reduce((s, c) => s + WEIGHTS[c.sev], 0);
+    const gotW = CHECKS.reduce((s, c) => s + (checked.has(c.id) ? WEIGHTS[c.sev] : 0), 0);
+    const pct = Math.round((gotW / totalW) * 100);
+    const missingCrit = CHECKS.filter(c => c.sev === "critical" && !checked.has(c.id));
+    const lines = [
+      `MoveX Conversion Tracking Score: ${pct}% (${checked.size}/${CHECKS.length} checked)`,
+      missingCrit.length ? `\nCritical fixes open:\n` + missingCrit.map(c => `- ${c.title}`).join("\n") : `\nAll Critical checks passed!`
+    ];
+    const text = lines.join("\n");
+    const btn = document.getElementById("btn-copy");
     try {
       await navigator.clipboard.writeText(text);
-      toast("Markdown report copied!");
     } catch (_) {
-      const ta = document.getElementById("report-box");
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
       ta.select();
       document.execCommand("copy");
-      toast("Report copied!");
+      document.body.removeChild(ta);
     }
+    const old = btn.textContent;
+    btn.textContent = "Copied ✓";
+    setTimeout(() => btn.textContent = old, 1800);
   });
 
   render();
