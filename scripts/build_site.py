@@ -1474,6 +1474,9 @@ def build() -> None:
     admin_source = ROOT / "admin"
     if admin_source.is_dir():
         shutil.copytree(admin_source, DIST / "admin")
+    playbooks_source = ROOT / "playbooks"
+    if playbooks_source.is_dir():
+        shutil.copytree(playbooks_source, DIST / "playbooks")
     legacy_origin = "https://ferduswahidfahim200624-rgb.github.io/movexdigital-site/"
     for page in DIST.glob("*.html"):
         content = page.read_text(encoding="utf-8")
@@ -1626,6 +1629,8 @@ def build() -> None:
         if page.name in {"index.html", "thank-you.html", "article.html", "portfolio-item.html", "service.html"}:
             continue
         urls[pretty_url(page)] = None
+    if (ROOT / "playbooks" / "index.html").exists():
+        urls[urljoin(ORIGIN, "playbooks/")] = None
     for slug, _country, _audience, _intro in MARKETS:
         urls[urljoin(ORIGIN, slug + "/")] = None
     for post in posts:
