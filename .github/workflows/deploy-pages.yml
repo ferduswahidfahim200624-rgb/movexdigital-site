@@ -38,3 +38,37 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Notify IndexNow (Bing, DuckDuckGo, Yandex & AI Search)
+        continue-on-error: true
+        run: |
+          python3 - <<'EOF'
+          import json, re, urllib.request, urllib.error
+
+          KEY = "27d7f685f1856f9219ddfbcb279e2174"
+          HOST = "movexagency.com"
+          SITEMAP = f"https://{HOST}/sitemap.xml"
+
+          xml = urllib.request.urlopen(SITEMAP, timeout=20).read().decode("utf-8", errors="ignore")
+          urls = sorted(set(re.findall(r"<loc>(https://[^<]+)</loc>", xml)))
+          print(f"Found {len(urls)} URLs in sitemap.xml")
+          if not urls:
+              raise SystemExit(0)
+
+          payload = {
+              "host": HOST,
+              "key": KEY,
+              "keyLocation": f"https://{HOST}/{KEY}.txt",
+              "urlList": urls[:10000],
+          }
+          req = urllib.request.Request(
+              "https://api.indexnow.org/IndexNow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  print(f"IndexNow HTTP {resp.status}")
+          except urllib.error.HTTPError as e:
+              print(f"IndexNow HTTPError {e.code}: {e.read().decode('utf-8', 'ignore')}")
+          EOF
