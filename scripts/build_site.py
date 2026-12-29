@@ -361,7 +361,11 @@ def render_post(post: dict, header: str, footer: str) -> str:
                         "sameAs": ["https://www.linkedin.com/in/ferdous-wahid-fahim/"],
                     }
                     if "ferdous wahid fahim" in author_name.lower()
-                    else {}
+                    else (
+                        {"url": "https://movexagency.com/tanvir-ahmed-roni/"}
+                        if "tanvir ahmed roni" in author_name.lower()
+                        else {}
+                    )
                 ),
             }
             if has_custom_author
@@ -392,7 +396,7 @@ def render_post(post: dict, header: str, footer: str) -> str:
 <link rel="icon" type="image/png" sizes="48x48" href="assets/movex-x-mark-48.png">
 <link rel="stylesheet" href="assets/movex-header.css"><link rel="stylesheet" href="assets/movex-footer.css">
 <link rel="stylesheet" href="assets/movex-mobile.css"><link rel="stylesheet" href="assets/movex-article.css">
-<style>.post-topic-tags{{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}}.post-topic-tag{{padding:6px 10px;border-radius:999px;background:#edf3ed;color:#176b40;font-size:10px;font-weight:800}}.post-cover{{min-height:clamp(250px,38vw,470px)}}.post-cover>img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}.post-cover:after{{position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#07152d55);content:""}}</style>
+<style>.mx-article-page .post-top h1.post-title,h1.post-title{{font-family:"Segoe UI Variable","Aptos","Segoe UI",Arial,sans-serif;font-size:clamp(30px,3.8vw,44px);line-height:1.12;letter-spacing:-0.03em;font-weight:850}}.post-topic-tags{{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}}.post-topic-tag{{padding:6px 10px;border-radius:999px;background:#edf3ed;color:#176b40;font-size:10px;font-weight:800}}.post-cover{{min-height:clamp(250px,38vw,470px)}}.post-cover>img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}.post-cover:after{{position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#07152d55);content:""}}</style>
 <script type="application/ld+json">{escaped_schema}</script>
 </head><body class="mx-article-page">
 <div class="reading-progress" role="progressbar" aria-label="Article reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
@@ -400,7 +404,7 @@ def render_post(post: dict, header: str, footer: str) -> str:
 <main>
 <header class="post-shell post-top"><nav class="post-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/our-media/">MoveX Media</a><span aria-hidden="true">/</span><span>{esc(post['category'])}</span></nav>
 <span class="post-label">{esc(post['category'])} · MoveX Media</span><h1 class="post-title">{esc(post['title'])}</h1>
-<p class="post-deck">{esc(post['excerpt'])}</p><div class="post-meta"><span class="post-author">{author_avatar_html} {f'<a href="/ferdous-wahid-fahim/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">{esc(author_name)}</a>' if "ferdous wahid fahim" in author_name.lower() else esc(author_name)}</span><i class="post-meta-dot"></i><time datetime="{published}">{post['published'].strftime('%B %d, %Y').replace(' 0', ' ')}</time><i class="post-meta-dot"></i><span>{int(post.get('read_minutes', 6))} min read</span></div><div class="post-topic-tags">{tag_html}</div></header>
+<p class="post-deck">{esc(post['excerpt'])}</p><div class="post-meta"><span class="post-author">{author_avatar_html} {f'<a href="/ferdous-wahid-fahim/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">{esc(author_name)}</a>' if "ferdous wahid fahim" in author_name.lower() else (f'<a href="/tanvir-ahmed-roni/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">{esc(author_name)}</a>' if "tanvir ahmed roni" in author_name.lower() else esc(author_name))}</span><i class="post-meta-dot"></i><time datetime="{published}">{post['published'].strftime('%B %d, %Y').replace(' 0', ' ')}</time><i class="post-meta-dot"></i><span>{int(post.get('read_minutes', 6))} min read</span></div><div class="post-topic-tags">{tag_html}</div></header>
 <figure class="post-shell post-cover"><img src="{esc(image)}" alt="{esc(post['image_alt'])}" loading="eager"><figcaption>{esc(post['image_alt'])}</figcaption></figure>
 <div class="post-shell post-layout"><article class="post-content"><p class="post-intro">{esc(post['excerpt'])}</p>{body_html}
 <section class="post-end-cta"><div class="post-cta-lead"><img class="post-cta-avatar" src="/assets/team/ferdous-wahid-fahim.webp" alt="Ferdous Wahid Fahim, Founder at MoveX Digital" width="64" height="64" loading="lazy" decoding="async"><div><h2>Put the next move into practice.</h2><p>Tell MoveX what you want to improve and we’ll help you choose a practical next step.</p></div></div><a href="/#contact">Talk with MoveX ↗</a></section>
