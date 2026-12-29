@@ -1631,6 +1631,9 @@ def build() -> None:
         urls[pretty_url(page)] = None
     if (ROOT / "playbooks" / "index.html").exists():
         urls[urljoin(ORIGIN, "playbooks/")] = None
+    if (ROOT / "playbooks").is_dir():
+        for pb in sorted((ROOT / "playbooks").glob("*/index.html")):
+            urls[urljoin(ORIGIN, f"playbooks/{pb.parent.name}/")] = None
     for slug, _country, _audience, _intro in MARKETS:
         urls[urljoin(ORIGIN, slug + "/")] = None
     for post in posts:
