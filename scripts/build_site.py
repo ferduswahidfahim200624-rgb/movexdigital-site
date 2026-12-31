@@ -1331,19 +1331,6 @@ def optimize_performance_html(content: str, inline_css: dict[str, str]) -> str:
         bing_meta = '<meta name="msvalidate.01" content="1B28EA15F93BB9D1BF9CDBFCF28C4C01">'
         content = content.replace("</head>", f"  {bing_meta}\n</head>", 1)
 
-    # 13. Inject Microsoft Clarity tracking snippet (Project ID: 101qppvpaak)
-    if "101qppvpaak" not in content and 'http-equiv="refresh"' not in content.lower() and "</head>" in content:
-        clarity_snippet = (
-            "<!-- Microsoft Clarity -->\n"
-            "<script>\n"
-            "(function(c,l,a,r,i,t,y){\n"
-            "c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n"
-            "t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i+\"?ref=bwt\";\n"
-            "y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n"
-            "})(window,document,\"clarity\",\"script\",\"101qppvpaak\");\n"
-            "</script>\n"
-        )
-        content = content.replace("</head>", f"{clarity_snippet}</head>", 1)
 
     return content
 
